@@ -49,13 +49,21 @@
     return `<g fill="${fill}" stroke="${stroke}" stroke-width="3" ${extra}><path d="${smoothD(pts)}"/>${drops}</g>`;
   }
   function txt(g, s, x, y, size, fill, o = {}) {
-    g.font = `${size}px ${o.font || "'Luckiest Guy', Impact, sans-serif"}`;
+    g.font = `${o.w || ''} ${size}px ${o.font || "'Luckiest Guy', Impact, sans-serif"}`;
     g.textAlign = o.align || 'center'; g.textBaseline = 'middle'; g.lineJoin = 'round';
-    g.lineWidth = o.lw != null ? o.lw : Math.max(3, size / 5);
-    if (g.lineWidth) { g.strokeStyle = o.stroke || '#1b1b1b'; g.strokeText(s, x, y); }
+    const lw = o.lw != null ? o.lw : Math.max(3, size / 5);
+    if (lw > 0) { g.lineWidth = lw; g.strokeStyle = o.stroke || '#000'; g.strokeText(s, x, y); }
     g.fillStyle = fill; g.fillText(s, x, y);
   }
   function emo(g, e, x, y, size) { g.font = `${size}px ${EMOJI}`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillStyle = '#000'; g.fillText(e, x, y); }
+  /* 2003-Flash HUD panel: flat fill, white keyline, hard black outline + offset shadow */
+  function hud(g, x, y, w, h, fill = '#330099') {
+    g.fillStyle = '#000'; g.fillRect(x + 3, y + 3, w, h);
+    g.fillStyle = fill; g.fillRect(x, y, w, h);
+    g.fillStyle = 'rgba(255,255,255,.22)'; g.fillRect(x, y, w, h / 2);
+    g.lineWidth = 2; g.strokeStyle = '#fff'; g.strokeRect(x + 2, y + 2, w - 4, h - 4);
+    g.strokeStyle = '#000'; g.strokeRect(x, y, w, h);
+  }
   function rrect(g, x, y, w, h, r) { g.beginPath(); g.moveTo(x + r, y); g.arcTo(x + w, y, x + w, y + h, r); g.arcTo(x + w, y + h, x, y + h, r); g.arcTo(x, y + h, x, y, r); g.arcTo(x, y, x + w, y, r); g.closePath(); }
 
   /* ---------- canvas goo particles ---------- */
@@ -135,45 +143,149 @@
     <rect x="58" y="62" width="14" height="32" fill="#ffd94d" stroke="#7a4a00" stroke-width="3"/>
     <path d="M14 34 L2 18 L18 26 Z M14 46 L2 62 L18 54 Z" fill="#ff7a00" stroke="#7a3300" stroke-width="3"/>
     <ellipse cx="66" cy="40" rx="54" ry="27" fill="#ff7a00" stroke="#7a3300" stroke-width="3.5"/>
-    <ellipse cx="74" cy="29" rx="30" ry="8" fill="#fff" opacity=".35"/>
+    <path d="M50 24 Q70 18 92 24" stroke="#ffcc99" stroke-width="5" fill="none"/>
     <rect x="56" y="64" width="20" height="9" rx="3" fill="#7ee81f" stroke="#7a3300" stroke-width="2"/>
     <text x="66" y="47" font-family="Luckiest Guy, Impact" font-size="17" text-anchor="middle" fill="#fff" stroke="#7a3300" stroke-width="1">KIDS' PICK</text>
     <path d="M30 106 h70" stroke="#7a4a00" stroke-width="3"/>
   </svg>`;
-  const LOGO = `<svg viewBox="-110 -46 220 92" class="st-logo-svg">
-    ${splatSVG(42, 40, '#ff7a00', '#a84400', 2.2)}
-    <text x="0" y="-2" text-anchor="middle" font-family="Luckiest Guy, Impact" font-size="34" fill="#fff" stroke="#3a1600" stroke-width="7" paint-order="stroke" transform="rotate(-6)">SLIME</text>
-    <text x="10" y="28" text-anchor="middle" font-family="Luckiest Guy, Impact" font-size="30" fill="#8dff2a" stroke="#123a00" stroke-width="7" paint-order="stroke" transform="rotate(-6)">TIME!</text>
+  /* orange splat logo: the splat shape changes on every page load, like the real thing did */
+  const LOGO_SHAPES = [[42, 2.2, 40], [7, 2.0, 42], [131, 2.3, 38], [77, 2.1, 41], [555, 2.25, 39]];
+  function logo() {
+    const [seed, sx, r] = pick(LOGO_SHAPES);
+    return `<svg viewBox="-112 -48 224 96" class="st-logo-svg">
+    ${splatSVG(seed, r, '#ff6600', '#000', sx)}
+    <text x="-4" y="-2" text-anchor="middle" font-family="Luckiest Guy, Impact" font-size="31" fill="#fff" stroke="#000" stroke-width="6" paint-order="stroke" transform="rotate(-5)">SLIME</text>
+    <text x="8" y="27" text-anchor="middle" font-family="Luckiest Guy, Impact" font-size="31" fill="#fff" stroke="#000" stroke-width="6" paint-order="stroke" transform="rotate(-5)">TIME</text>
   </svg>`;
+  }
+
+  /* ---------- clip-art icons (flat fills, thick black outlines) ---------- */
+  const K = 'stroke="#000" stroke-width="2" stroke-linejoin="round"';
+  const ICONS = {
+    home: `<path d="M2 12 L12 3 L22 12" fill="none" stroke="#000" stroke-width="4"/><path d="M5 11 L12 5 L19 11 V22 H5 Z" fill="#ffff00" ${K}/><rect x="10" y="15" width="5" height="7" fill="#ff3300" ${K}/><path d="M2 12 L12 3 L22 12" fill="none" stroke="#ff0000" stroke-width="2"/>`,
+    games: `<rect x="2" y="15" width="20" height="7" fill="#9999ff" ${K}/><path d="M11 16 L11 7" stroke="#000" stroke-width="4"/><path d="M11 16 L11 7" stroke="#666" stroke-width="2"/><circle cx="11" cy="6" r="4" fill="#ff0000" ${K}/><circle cx="18" cy="18" r="2" fill="#ffff00" stroke="#000"/>`,
+    gaklab: `<path d="M9 2 H15 V9 L21 20 Q22 22 20 22 H4 Q2 22 3 20 L9 9 Z" fill="#ffffff" ${K}/><path d="M6.5 14 H17.5 L20.5 20.5 H3.5 Z" fill="#66ff00"/><path d="M9 2 H15 V9 L21 20 Q22 22 20 22 H4 Q2 22 3 20 L9 9 Z" fill="none" ${K}/><circle cx="10" cy="18" r="1.5" fill="#fff"/><path d="M8 2 H16" stroke="#000" stroke-width="3"/>`,
+    collection: `<rect x="4" y="7" width="16" height="15" rx="2" fill="#ccffff" ${K}/><path d="M5 13 Q12 10 19 13 V21 H5 Z" fill="#66ff00"/><rect x="4" y="7" width="16" height="15" rx="2" fill="none" ${K}/><rect x="3" y="2" width="18" height="5" fill="#ff6600" ${K}/>`,
+    awards: `<path d="M6 3 H18 V9 Q18 15 12 15 Q6 15 6 9 Z" fill="#ffcc00" ${K}/><path d="M6 5 H2 Q2 11 7 11 M18 5 H22 Q22 11 17 11" fill="none" stroke="#000" stroke-width="2"/><rect x="10" y="15" width="4" height="4" fill="#ffcc00" ${K}/><rect x="6" y="19" width="12" height="3" fill="#996600" ${K}/><path d="M9 6 V10" stroke="#fff" stroke-width="2"/>`,
+    getslimed: `<path d="M3 5 H21 L18 22 H6 Z" fill="#cccccc" ${K}/><ellipse cx="12" cy="5" rx="9" ry="2.5" fill="#66ff00" ${K}/><path d="M7 5 Q7 13 9 13 Q10 9 10 6" fill="#66ff00" stroke="#000" stroke-width="1.5"/><path d="M5 9 H19" stroke="#888" stroke-width="2"/>`,
+    shows: `<rect x="2" y="6" width="20" height="14" rx="2" fill="#666" ${K}/><rect x="4.5" y="8.5" width="12" height="9" fill="#33ccff" stroke="#000"/><path d="M8 6 L5 1 M14 6 L17 1" stroke="#000" stroke-width="2"/><circle cx="19" cy="11" r="1.5" fill="#ff0"/><circle cx="19" cy="16" r="1.5" fill="#f00"/><rect x="5" y="20" width="3" height="3" fill="#000"/><rect x="16" y="20" width="3" height="3" fill="#000"/>`,
+    slime: `<path d="M3 10 Q3 3 12 3 Q21 3 21 10 L21 15 Q19 18 18 15 Q17 21 15 21 Q13 21 13 16 Q11 19 9 16 Q8 22 6 20 Q5 17 5 15 Q3 17 3 14 Z" fill="#66ff00" ${K}/><circle cx="9" cy="9" r="2" fill="#fff" stroke="#000"/><circle cx="15" cy="9" r="2" fill="#fff" stroke="#000"/><circle cx="9.5" cy="9.5" r=".9"/><circle cx="15.5" cy="9.5" r=".9"/>`,
+    board: `<path d="M2 3 H18 V13 H9 L5 17 V13 H2 Z" fill="#ffffff" ${K}/><path d="M10 8 H22 V18 H19 V22 L15 18 H10 Z" fill="#ffff00" ${K}/><path d="M5 7 H15 M5 10 H11" stroke="#000" stroke-width="1.5"/>`,
+    shop: `<path d="M4 8 H20 L19 22 H5 Z" fill="#ff3399" ${K}/><path d="M8 10 V6 Q8 2 12 2 Q16 2 16 6 V10" fill="none" stroke="#000" stroke-width="2"/><path d="M9 14 Q12 20 15 14" fill="#66ff00" stroke="#000" stroke-width="1.5"/>`,
+    star: `<path d="M12 1 L15 9 L23 9 L17 14 L19 22 L12 17 L5 22 L7 14 L1 9 L9 9 Z" fill="#ffff00" ${K}/>`
+  };
+  const ico = (k, s = 18, cls = 'st-ico') => `<svg class="${cls}" viewBox="0 0 24 24" width="${s}" height="${s}">${ICONS[k]}</svg>`;
+  /* bigger game box-art for the cards (48x48) */
+  const GART = {
+    principal: `<rect width="48" height="48" fill="#3399ff"/><rect y="38" width="48" height="10" fill="#33cc00"/><rect x="6" y="18" width="36" height="22" fill="#cc3300" stroke="#000" stroke-width="2"/><rect x="12" y="24" width="10" height="10" fill="#ffff99" stroke="#000" stroke-width="2"/><rect x="26" y="24" width="10" height="10" fill="#ffff99" stroke="#000" stroke-width="2"/><path d="M17 4 H33 L31 16 H19 Z" fill="#cccccc" stroke="#000" stroke-width="2" transform="rotate(-25 25 10)"/><path d="M14 13 Q13 22 17 27 Q18 22 21 20 Q20 15 22 12 Z" fill="#66ff00" stroke="#000" stroke-width="1.5"/>`,
+    burger: `<rect width="48" height="48" fill="#ff66cc"/><path d="M8 22 Q8 8 24 8 Q40 8 40 22 Z" fill="#ff9933" stroke="#000" stroke-width="2"/><rect x="6" y="22" width="36" height="5" fill="#66ff00" stroke="#000" stroke-width="2"/><path d="M6 27 H42 L38 33 L33 28 L27 33 L21 28 L15 33 L10 28 Z" fill="#ffff00" stroke="#000" stroke-width="2"/><rect x="7" y="31" width="34" height="6" rx="2" fill="#663300" stroke="#000" stroke-width="2"/><path d="M8 37 H40 Q40 43 34 43 H14 Q8 43 8 37 Z" fill="#ff9933" stroke="#000" stroke-width="2"/><circle cx="17" cy="14" r="1.5" fill="#fff"/><circle cx="27" cy="12" r="1.5" fill="#fff"/>`,
+    goop: `<rect width="48" height="48" fill="#6633cc"/><g fill="#ccccff"><circle cx="8" cy="10" r="2.5"/><circle cx="24" cy="10" r="2.5"/><circle cx="40" cy="10" r="2.5"/><circle cx="16" cy="20" r="2.5"/><circle cx="32" cy="20" r="2.5"/></g><rect y="38" width="16" height="10" fill="#ffcc00" stroke="#000"/><rect x="16" y="38" width="16" height="10" fill="#33ccff" stroke="#000"/><rect x="32" y="38" width="16" height="10" fill="#ffcc00" stroke="#000"/><path d="M14 30 Q14 21 24 21 Q34 21 34 30 Q34 37 24 37 Q14 37 14 30 Z" fill="#66ff00" stroke="#000" stroke-width="2"/><circle cx="21" cy="28" r="2" fill="#000"/><circle cx="28" cy="28" r="2" fill="#000"/><circle cx="19" cy="24" r="1.5" fill="#fff"/>`,
+    pie: `<rect width="48" height="48" fill="#3366ff"/><path d="M0 0 H48 V8 Q42 14 36 8 Q30 14 24 8 Q18 14 12 8 Q6 14 0 8 Z" fill="#ff0000"/><circle cx="24" cy="26" r="14" fill="#ffcc99" stroke="#000" stroke-width="2"/><circle cx="20" cy="24" r="2" fill="#000"/><circle cx="29" cy="24" r="2" fill="#000"/><path d="M8 16 Q18 10 24 20 Q30 30 22 34 Q12 34 8 26 Z" fill="#ffffcc" stroke="#000" stroke-width="2"/><circle cx="15" cy="18" r="2" fill="#ff0000" stroke="#000"/><rect x="21" y="40" width="6" height="8" fill="#996633" stroke="#000"/>`
+  };
+  const gart = (id, s = 48) => `<svg class="st-gsvg" viewBox="0 0 48 48" width="${s}" height="${s}">${GART[id]}</svg>`;
 
   /* ---------- header / footer ---------- */
-  const NAV = [['/', 'Home', '🏠'], ['/games', 'Games', '🎮'], ['/gaklab', 'Gak Lab', '🧪'], ['/collection', 'My Slimes', '🫙'], ['/awards', "Kids' Pick", '🏆'], ['/getslimed', 'Get Slimed!', '🪣']];
+  const NAV = [['/games', 'Games', 'games'], ['/shows', 'Shows', 'shows'], ['/awards', "Kids' Pick Awards", 'awards'], ['/gaklab', 'Slime', 'slime'], ['/board', 'Message Board', 'board'], ['/shop', 'Shop', 'shop']];
+  const NAV_ALIAS = { '/collection': '/gaklab', '/getslimed': '/gaklab' };
+  const JOKES_FAKE = {
+    parents: 'PARENTS: SlimeTime.com is a GROWN-UP FREE ZONE. Please go back to reading the newspaper. Thank you!',
+    help: 'HELP! Mister Goop is stuck in a bucket of slime again! (Try tapping things. Everything is tappable!)',
+    privacy: 'Our Privacy Policy: we will NEVER tell anybody that you picked your nose today. Promise.',
+    tv: 'TODAY ON SLIMETIME TV: 4:00 Captain Underbite &bull; 4:30 The Burp Patrol &bull; 5:00 Slime Fight LIVE!',
+    link: 'LINK TO US! Copy our cool button onto YOUR homepage and tell all your friends!',
+    checkout: 'CHECKOUT is closed! Our cash register got slimed. Ask a grown-up to call 1-800-SLIME-ME (not a real number).',
+    register: 'Sign Up Now! It\'s FREE!<br><br>...just kidding, sign-ups are closed while the server hamster takes a nap. You can still use Quick Post!',
+    rules: 'BOARD RULES: 1. Be nice. 2. No real names or addresses. 3. No ALL CAPS (ok, SOME caps). 4. Slime is always on-topic.',
+    webmaster: 'E-mail the webmaster at webmaster@slimetime.com! He reads every e-mail. Eventually. Probably.'
+  };
+  const JOKES_T = { parents: 'Parents', help: 'Help', privacy: 'Privacy Policy', tv: 'TV Schedule', link: 'Link to Us!', checkout: 'Checkout', register: 'Register', rules: 'Board Rules', webmaster: 'E-mail' };
   function drips() {
     const R = rng(7); let s = '';
     for (let i = 0; i < 24; i++) {
-      const x = i * 34 + R() * 18, w = 8 + R() * 12, h = 8 + R() * 26, d = (R() * 5).toFixed(2), dur = (2.5 + R() * 3).toFixed(2);
+      const x = i * 34 + R() * 18, w = 8 + R() * 12, h = 4 + R() * (i < 5 ? 30 : 9), d = (R() * 5).toFixed(2), dur = (2.5 + R() * 3).toFixed(2);
       s += `<i style="left:${x.toFixed(0)}px;width:${w.toFixed(0)}px;height:${h.toFixed(0)}px;animation-delay:-${d}s;animation-duration:${dur}s"></i>`;
       if (R() < 0.45) s += `<b style="left:${(x + w / 2 - 4).toFixed(0)}px;top:${(h + 6).toFixed(0)}px;animation-delay:-${(R() * 4).toFixed(2)}s;animation-duration:${(2.2 + R() * 2.5).toFixed(2)}s"></b>`;
     }
     return s;
   }
-  function header(active) {
+  const NAV_TIP = { '/games': 'GAMES - play slime games!', '/shows': 'SHOWS - what\'s on SlimeTime TV', '/awards': "KIDS' PICK AWARDS - vote now!", '/gaklab': 'SLIME - Gak Lab, Get Slimed & more', '/board': 'MESSAGE BOARD - talk to other kids', '/shop': 'SHOP - SlimeTime stuff!' };
+  const MICRO = { '/games': 'games', '/shop': 'shop', '/board': 'board' };
+  const SEC_NAME = { main: 'SlimeTime.com', games: 'SlimeTime GAMES', shop: 'the Slime Shop', board: 'the Message Boards' };
+  function header(active, micro, ctx) {
+    const back = `<span class="st-a st-back" data-go="/">&laquo; Back to Main Page</span>`;
+    if (micro === 'games') return `<div class="st-mhead mh-games">
+        <div class="mh-logo" data-go="/games"><b>SLIME GAMES</b><i>ARCADE</i></div>
+        <div class="mh-gnav">${GAMES.map(gm => `<div class="mh-gbtn" data-go="/games/${gm.slug}" data-tip="${gm.name}">${gart(gm.id, 34)}</div>`).join('')}</div>
+        <div class="mh-side"><div class="st-logo mh-mini" data-go="/">${logo()}</div>${back}</div>
+      </div>`;
+    if (micro === 'shop') return `<div class="st-mhead mh-shop">
+        <div class="mh-logo" data-go="/shop"><b>The Slime Shop</b><i>Official SlimeTime Stuff!</i></div>
+        <div class="mh-cart">${ico('shop', 20)} Cart: <b>0 items</b> &nbsp; <span class="st-a" data-joke="checkout">Checkout</span></div>
+        <div class="mh-side">${back}</div>
+      </div>`;
+    if (micro === 'board') return `<div class="st-mhead mh-board">
+        <div class="mh-logo" data-go="/board"><b>SlimeTime BOARDS</b><i>v2.0 &bull; Powered by GoopBB</i></div>
+        <div class="mh-links"><span class="st-a" data-go="/board">Topics</span> | <span class="st-a" data-joke="register">Register</span> | <span class="st-a" data-joke="register">Log in</span> | <span class="st-a" data-joke="rules">Rules</span> | <span class="st-a" data-joke="help">FAQ</span></div>
+        <div class="mh-side">${back}</div>
+      </div>`;
     return `<div class="st-drips">${drips()}</div>
       <div class="st-head">
-        <div class="st-logo" data-go="/">${LOGO}</div>
-        <nav class="st-nav">${NAV.map((n, i) => `<div class="st-navb c${i % 3}${active === n[0] ? ' on' : ''}" data-go="${n[0]}" style="--d:${(i * -0.37).toFixed(2)}s;--r:${[-3, 2, -2, 3, -1, 2][i]}deg"><svg viewBox="-50 -30 100 60" preserveAspectRatio="none">${splatSVG(100 + i * 7, 22, 'currentColor', 'rgba(0,0,0,.6)', 2)}</svg><span><em>${n[2]}</em>${n[1]}</span></div>`).join('')}</nav>
+        <div class="st-logo" data-go="/">${logo()}</div>
+        <div class="st-headr">
+          <div class="st-topbar"><span class="st-tbl"><span class="st-blink">NEW!</span> <b>Goop Drop</b> is HERE!</span> <span class="st-navlbl">&laquo; point at a button!</span></div>
+          <nav class="st-nav">${NAV.map((n, i) => `<div class="st-navb${(NAV_ALIAS[active] || active) === n[0] ? ' on' : ''}" data-go="${n[0]}" data-tip="${NAV_TIP[n[0]]}">${ico(n[2], 30)}</div>`).join('')}</nav>
+        </div>
       </div>`;
   }
+  const BADGES = `<span class="st-88 b1"><b>SLIME</b><i>APPROVED</i></span><span class="st-88 b2"><b>800x600</b><i>best viewed</i></span><span class="st-88 b3"><b>KIDS</b><i>RULE!!</i></span><span class="st-88 b4"><b>Flash</b><i>Play 6</i></span>`;
+  const TEXTNAV = [['/', 'Home'], ['/games', 'Games'], ['/shows', 'Shows'], ['/awards', "Kids' Pick"], ['/gaklab', 'Slime'], ['/board', 'Message Board'], ['/shop', 'Shop'], ['/sitemap', 'Site Map']];
   function footer(ctx) {
     return `<div class="st-foot">
-      <marquee scrollamount="4">&#9679; KIDS RULE! &#9679; NEW GAME: Goop Drop! &#9679; Vote NOW in the Kids' Pick Awards! &#9679; Mister Goop says: wash your hands... or DON'T! &#9679; Make your own slime in the Gak Lab! &#9679; Grown-ups DROOL! &#9679;</marquee>
-      <div>You are slimer #${ctx.counter(23817)} &nbsp;&bull;&nbsp; &copy; 2002 SlimeTime Networks &nbsp;&bull;&nbsp; <span class="st-tiny">Grown-ups: this website is not for you. Go do your taxes.</span></div>
+      <div class="st-marq"><marquee scrollamount="4">&#9733; KIDS RULE! &#9733; NEW GAME: Goop Drop! &#9733; Vote NOW in the Kids' Pick Awards! &#9733; Mister Goop says: wash your hands... or DON'T! &#9733; Make your own slime in the Gak Lab! &#9733; Grown-ups DROOL! &#9733;</marquee></div>
+      <div class="st-textnav">[ ${TEXTNAV.map(t => `<span class="st-a" data-go="${t[0]}">${t[1]}</span>`).join(' | ')} ]</div>
+      <div class="st-footrow">
+        <div class="st-badges">${BADGES}</div>
+        <div class="st-footc">You are slimer # ${ctx.counter(23817)}<br>
+          &copy; 2003 SlimeTime Network. All Rights Reserved.<br>
+          <span class="st-a" data-joke="privacy">Privacy Policy</span> | <span class="st-a" data-joke="parents">Parents</span> | <span class="st-a" data-joke="help">Help</span> | <span class="st-a" data-joke="link">Link to Us!</span> | <span class="st-a" data-friend="1">Send this page to a friend</span> | <span class="st-a" data-joke="webmaster">E-mail the Webmaster</span><br>
+          <span class="st-tiny">Best viewed in 800x600 with SkyWave Explorer 5 and FlashPlay 6. Grown-ups: go do your taxes.</span></div>
+      </div>
     </div>`;
   }
-  function frame(page, ctx, active, body, cls = '') {
-    page.innerHTML = header(active) + `<div class="st-body ${cls}">${body}</div>` + footer(ctx);
-    ctx.on(page, 'pointerdown', e => { if (e.target.closest('.st-navb, .st-logo')) squish(ctx, 1.3); });
+  /* "pop-up window", like window.open() used to do */
+  function popup(ctx, title, html, width = 300) {
+    ctx.sfx.pop();
+    return ctx.window({ title: title + ' - SlimeTime.com', html: `<div class="st-popin">${html}</div>`, width, cls: 'site-slimetime st-pop' });
   }
+  function frame(page, ctx, active, body, cls = '') {
+    const micro = MICRO[active] || 'main';
+    page.innerHTML = header(active, micro, ctx) + `<div class="st-body mb-${micro} ${cls}">${body}</div>` + footer(ctx);
+    page.classList.toggle('st-micro', micro !== 'main');
+    // "Loading..." interstitial when you hop between sections
+    let last = null; try { last = sessionStorage.getItem('sw.slimetime.sec'); sessionStorage.setItem('sw.slimetime.sec', micro); } catch (e) { }
+    if (last && last !== micro) {
+      const ld = document.createElement('div'); ld.className = 'st-loading';
+      ld.innerHTML = `<div><b>Loading ${SEC_NAME[micro]}...</b><span><i></i></span><small>Please wait. Do NOT pick your nose.</small></div>`;
+      page.appendChild(ld); ctx.timeout(() => ld.remove(), 900);
+    }
+    ctx.on(page, 'pointerdown', e => { if (e.target.closest('.st-navb, .st-logo, .mh-gbtn')) squish(ctx, 1.3); });
+    // mystery-meat nav: no labels, the name only shows when you point at (or press) a button
+    const lbl = page.querySelector('.st-navlbl');
+    const tip = e => { const t = e.target.closest('[data-tip]'); if (!t) return; ctx.setStatus('http://www.slimetime.com' + t.dataset.go + '  -  ' + t.dataset.tip); if (lbl) lbl.textContent = '>> ' + t.dataset.tip; };
+    ctx.on(page, 'pointerover', tip); ctx.on(page, 'pointerdown', tip);
+    ctx.on(page, 'click', e => {
+      const j = e.target.closest('[data-joke]');
+      if (j) popup(ctx, JOKES_T[j.dataset.joke] || 'SlimeTime', `<p>${JOKES_FAKE[j.dataset.joke]}</p><div class="st-popc"><button class="st-btn st-popx">CLOSE WINDOW</button></div>`).body.querySelector('.st-popx').onclick = function () { this.closest('.mini-win').remove(); };
+      if (e.target.closest('[data-friend]')) sendFriend(ctx);
+    });
+  }
+  function sendFriend(ctx) {
+    const w = popup(ctx, 'Send to a Friend', `<p><b>Send this page to a friend!</b></p><p>Pick your friend:</p>
+      <div class="st-popf">${['My best friend', 'My cousin', 'My whole class', 'Mister Goop'].map(n => `<button class="st-btn">${n}</button>`).join('')}</div><p class="st-tiny">We will never sell your friend's e-mail. They are not for sale.</p>`, 280);
+    w.body.querySelectorAll('.st-popf button').forEach(b => b.onclick = () => { w.close(); ctx.sfx.whoosh(); ctx.toast('<b>E-mail sent!</b> to ' + b.textContent + ' (pretend)'); });
+  }
+  /* GIF-style page banner */
+  const pageh = (icon, title, sub) => `<div class="st-pageh">${icon ? ico(icon, 22) : ''}<h1>${title}</h1>${sub ? `<small>${sub}</small>` : ''}</div>`;
 
   /* ---------- game shell ---------- */
   function makeStage(stage, ctx, id) {
@@ -193,7 +305,7 @@
       best: () => ctx.store.get('hi.' + id, 0),
       submit(score) { const b = S.best(); if (score > b) { ctx.store.set('hi.' + id, score); S.onHi && S.onHi(score); return true; } return false; },
       menu(html, label, cb) {
-        ov.innerHTML = `<div class="st-card">${html}<button class="st-big">${label}</button></div>`;
+        ov.innerHTML = `<div class="st-card">${html}<button class="st-big">${label}</button><div class="st-cardc">&copy; 2003 SlimeTime Network &bull; FlashPlay 6</div></div>`;
         ov.classList.remove('hidden');
         ov.querySelector('.st-big').onclick = (e) => { e.stopPropagation(); squish(ctx); ov.classList.add('hidden'); cb(); };
       },
@@ -241,19 +353,27 @@
     function spawn() {
       const free = holes.filter(h => !h.occ); if (!free.length) return;
       const h = pick(free);
-      const kid = Math.random() < Math.min(0.4, 0.18 + level * 0.035);
-      h.occ = { kid, who: kid ? pick(KIDS) : pick(ADULTS), t: 0, stay: Math.max(0.7, 1.9 - level * 0.14) * rnd(0.85, 1.2), ph: 'rise', off: 0, sl: 0, seed: (Math.random() * 1e9) | 0, talk: !kid && Math.random() < 0.35 };
+      // gentle start: few kids and long stays at level 1-2, ramps up from level 3 on
+      const kid = Math.random() < Math.min(0.38, level < 3 ? 0.1 : 0.06 + level * 0.035);
+      h.occ = { kid, who: kid ? pick(KIDS) : pick(ADULTS), t: 0, stay: Math.max(0.8, 2.6 - level * 0.2) * rnd(0.9, 1.15), ph: 'rise', off: 0, sl: 0, seed: (Math.random() * 1e9) | 0, talk: !kid && Math.random() < 0.35 };
     }
     const headY = (h, o) => { const a = h.y + h.h + 36, b = h.y + (h.door ? 48 : 36); return a + (b - a) * o.off; };
 
-    S.menu(`<h2>Slime the Principal!</h2><p>Grown-ups keep popping out of Slimeville Elementary! <b>TAP</b> them to dump a bucket of slime on their heads!</p><p>&#128683; Don't slime the kids! 3 strikes and you're OUT. Chain hits for a <b>combo</b>!</p>`, 'START SLIMING!', start);
+    S.menu(`<h2>Slime the Principal!</h2><p>Grown-ups keep popping out of Slimeville Elementary! <b>TAP</b> them to dump a bucket of slime on their heads!</p><p><b style="color:#c00">NO!</b> Don't slime the kids! 3 strikes and you're OUT. Chain hits for a <b>combo</b>!</p>`, 'START SLIMING!', start);
 
     ctx.on(S.cv, 'pointerdown', e => {
       if (st !== 'play') return;
       const p = S.pt(e);
-      const h = holes.find(h => p.x > h.x - h.w / 2 - 12 && p.x < h.x + h.w / 2 + 12 && p.y > h.y - 24 && p.y < h.y + h.h + 12);
+      // forgiving hitbox: whole window plus a fat margin, nearest window wins
+      let h = null, hd = 1e9;
+      for (const q of holes) {
+        if (p.x > q.x - q.w / 2 - 22 && p.x < q.x + q.w / 2 + 22 && p.y > q.y - 40 && p.y < q.y + q.h + 22) {
+          const d = Math.hypot(p.x - q.x, p.y - (q.y + q.h / 2)) - (q.occ && q.occ.ph !== 'slimed' ? 40 : 0);
+          if (d < hd) { hd = d; h = q; }
+        }
+      }
       const o = h && h.occ;
-      if (o && (o.ph === 'rise' || o.ph === 'up') && o.off > 0.3) {
+      if (o && (o.ph === 'rise' || o.ph === 'up' || (o.ph === 'fall' && o.off > 0.35 && !o.kid)) && o.off > 0.15) {
         buckets.push({ x: h.x, y: h.y - 6, t: 0, hole: h, hy: headY(h, o) });
         o.ph = 'slimed'; o.t = 0;
         if (o.kid) {
@@ -282,13 +402,13 @@
       time -= dt;
       if (time <= 0) { time = 0; end("TIME'S UP!"); return; }
       spawnT -= dt;
-      if (spawnT <= 0) { spawn(); if (level >= 4 && Math.random() < 0.3) spawn(); spawnT = Math.max(0.35, 1.05 - level * 0.09) * rnd(0.7, 1.2); }
+      if (spawnT <= 0) { spawn(); if (level >= 4 && Math.random() < 0.3) spawn(); spawnT = Math.max(0.4, 1.35 - level * 0.11) * rnd(0.8, 1.15); }
       for (const h of holes) {
         const o = h.occ; if (!o) continue; o.t += dt;
         if (o.ph === 'rise') { o.off = Math.min(1, o.off + dt * 6); if (o.off >= 1) { o.ph = 'up'; o.t = 0; } }
         else if (o.ph === 'up') { if (o.t > o.stay) { o.ph = 'fall'; if (!o.kid) { if (combo >= 3) fl.add(h.x, h.y + 20, 'COMBO LOST', '#ff9a2e', 16); combo = 0; fl.add(h.x, h.y + 4, 'ESCAPED!', '#ffd23f', 18); } } }
         else if (o.ph === 'slimed') { o.sl = Math.min(1, o.sl + dt * 2.5); if (o.t > 1.0) o.ph = 'fall'; }
-        else if (o.ph === 'fall') { o.off -= dt * 4.5; if (o.off <= 0) h.occ = null; }
+        else if (o.ph === 'fall') { o.off -= dt * 3.2; if (o.off <= 0) h.occ = null; }
       }
     }
     function drawBucket(b) {
@@ -354,16 +474,15 @@
       }
     }
     function drawHud() {
-      g.fillStyle = 'rgba(0,0,0,.55)'; rrect(g, 8, 6, 150, 34, 12); g.fill(); rrect(g, W - 128, 6, 120, 34, 12); g.fill();
-      txt(g, 'SCORE ' + score, 83, 24, 18, '#fff');
-      txt(g, '⏰ ' + Math.ceil(time), W - 68, 24, 18, time < 10 ? '#ff5d5d' : '#fff');
-      txt(g, 'LVL ' + level, 40, 54, 14, '#ffd23f');
-      for (let i = 0; i < 3; i++) txt(g, i < strikes ? '✖' : '○', W - 104 + i * 22, 54, 16, i < strikes ? '#ff4d4d' : '#fff');
-      // combo meter
-      g.fillStyle = 'rgba(0,0,0,.55)'; rrect(g, 220, 6, 200, 22, 10); g.fill();
-      const f = Math.min(1, combo / 9);
-      const gr = g.createLinearGradient(222, 0, 418, 0); gr.addColorStop(0, '#b9ff5c'); gr.addColorStop(1, '#2fd100');
-      g.fillStyle = gr; rrect(g, 223, 9, Math.max(14, 194 * f), 16, 8); g.fill();
+      hud(g, 6, 6, 150, 30); hud(g, W - 126, 6, 120, 30, '#cc0000');
+      txt(g, 'SCORE ' + score, 81, 22, 18, '#ffff00');
+      txt(g, 'TIME ' + Math.ceil(time), W - 66, 22, 18, time < 10 && Math.floor(time * 4) % 2 ? '#ffff00' : '#fff');
+      hud(g, 6, 40, 64, 20, '#ff6600'); txt(g, 'LVL ' + level, 38, 51, 13, '#fff', { lw: 3 });
+      hud(g, W - 90, 40, 84, 20, '#000'); for (let i = 0; i < 3; i++) txt(g, i < strikes ? 'X' : '-', W - 72 + i * 24, 51, 15, i < strikes ? '#ff3333' : '#666', { lw: 0 });
+      // combo meter (hard-banded GIF bar)
+      hud(g, 218, 6, 204, 24, '#000');
+      const f = Math.min(1, combo / 9), segs = Math.round(f * 12);
+      for (let i = 0; i < 12; i++) { g.fillStyle = i < segs ? (i < 4 ? '#99ff00' : i < 8 ? '#ffff00' : '#ff3300') : '#333'; g.fillRect(223 + i * 16.2, 10, 14, 16); }
       txt(g, combo >= 9 ? 'SLIME FRENZY x4!' : 'SLIME METER  x' + mult(), 320, 18, 12, '#fff', { lw: 3 });
     }
     ctx.raf((dt) => {
@@ -429,15 +548,15 @@
     stage.insertBefore(root, S.cv);
     S.cv.classList.add('st-cv-over'); S.shakeEl = root;
     root.innerHTML = `
-      <div class="gb-hud"><span>&#128176; <b class="gb-score">0</b></span><span class="gb-logo">GROSS BURGER</span><span>&#127828; <b class="gb-served">0</b></span><span>&#9200; <b class="gb-time">90</b></span></div>
+      <div class="gb-hud"><span class="gb-logo">GROSS BURGER</span><span><small>TIPS $</small><b class="gb-score">0</b></span><span><small>SERVED</small><b class="gb-served">0</b></span><span><small>TIME</small><b class="gb-time">90</b></span></div>
       <div class="gb-cust">
         <div class="gb-bubble"><div class="gb-say">Hungry?</div><div class="gb-ticket"></div></div>
         <div class="gb-face">🧦</div><div class="gb-name">Sockworth</div>
-        <div class="gb-pat"><div></div></div>
+        <div class="gb-patl">PATIENCE</div><div class="gb-pat"><div></div></div>
       </div>
       <div class="gb-grill">
         <div class="gb-plate"></div><div class="gb-stack"></div>
-        <div class="gb-acts"><button class="gb-serve">&#128276;<br>ORDER UP!</button><button class="gb-trash">&#128465;&#65039; Trash</button></div>
+        <div class="gb-acts"><button class="gb-serve">ORDER<br>UP!</button><button class="gb-trash">TRASH IT</button></div>
       </div>
       <div class="gb-bins">${['bunB', 'bunT', ...GROSS].map(k => `<button class="gb-bin" data-k="${k}"><i>${ING[k].e}</i><small>${ING[k].n}</small></button>`).join('')}</div>`;
     const $ = s => root.querySelector(s);
@@ -446,9 +565,9 @@
 
     function newCustomer() {
       cust = pick(CUST.filter(c => c !== cust));
-      const n = Math.min(6, 2 + Math.floor(served / 2));
+      const n = Math.min(6, served < 3 ? 1 + served : 2 + Math.floor(served / 2));
       order = ['bunB', ...Array.from({ length: n }, () => pick(GROSS)), 'bunT'];
-      stack = []; patMax = 12 + n * 3; pat = patMax; busy = false;
+      stack = []; patMax = (served < 3 ? 18 : 12) + n * 3; pat = patMax; busy = false;
       faceEl.textContent = cust.f; $('.gb-name').textContent = cust.n;
       $('.gb-say').textContent = pick(['One Gross Burger, please!', 'Make it EXTRA nasty!', "I'm STARVING!", 'Hurry up, kid!', 'Hold the... no, add EVERYTHING!']);
       faceEl.classList.remove('enter'); void faceEl.offsetWidth; faceEl.classList.add('enter');
@@ -511,7 +630,7 @@
           if (pat <= 0) { pat = 0; fl.add(110, 250, 'TOO SLOW!', '#ff4d4d', 26); ctx.sfx.error(); stack = []; renderStack(); react('😡', 'TOO SLOW! I\'m going to Burger Barn!', 'mad'); }
         }
         const f = pat / patMax;
-        const bar = $('.gb-pat > div'); bar.style.width = (f * 100) + '%'; bar.style.background = f > .5 ? '#5fd400' : f > .25 ? '#ffb400' : '#ff3b3b';
+        const bar = $('.gb-pat > div'); bar.style.width = (Math.ceil(f * 10) * 10) + '%'; bar.style.backgroundColor = f > .5 ? '#33cc00' : f > .25 ? '#ffcc00' : '#ff0000';
         $('.gb-time').textContent = Math.max(0, Math.ceil(time)); $('.gb-score').textContent = score; $('.gb-served').textContent = served;
         if (time <= 0) {
           st = 'over'; busy = true;
@@ -540,7 +659,7 @@
     }
     function start() { build(); blobs = []; score = 0; left = 10; st = 'play'; goo.clear(); ctx.sfx.play('E5 G5 E6', { tempo: 500 }); }
     build();
-    S.menu(`<h2>Goop Drop!</h2><p><b>Drag</b> along the top to aim the slime nozzle, <b>let go</b> to drop a goop blob!</p><p>Bounce it off the pegs into the buckets. Hit the &#128065;&#65039; eyeball pegs for bonus points! You get 10 blobs.</p>`, 'LET IT DROP!', start);
+    S.menu(`<h2>Goop Drop!</h2><p><b>Drag</b> along the top to aim the slime nozzle, <b>let go</b> to drop a goop blob!</p><p>Bounce it off the pegs into the buckets. Hit the <b>eyeball</b> pegs for bonus points! You get 10 blobs.</p>`, 'LET IT DROP!', start);
 
     ctx.on(S.cv, 'pointerdown', e => { if (st !== 'play') return; aiming = true; aimX = clamp(S.pt(e).x, 64, W - 64); try { S.cv.setPointerCapture(e.pointerId); } catch (er) { } });
     ctx.on(S.cv, 'pointermove', e => { if (aiming) aimX = clamp(S.pt(e).x, 64, W - 64); });
@@ -645,10 +764,10 @@
       goo.draw(g, false);
       fl.draw(g, dt);
       if (st !== 'title') {
-        g.fillStyle = 'rgba(0,0,0,.5)'; rrect(g, 6, 26, 140, 30, 10); g.fill();
-        txt(g, 'SCORE ' + score, 76, 42, 17, '#fff');
-        g.fillStyle = 'rgba(0,0,0,.5)'; rrect(g, W - 166, 26, 160, 30, 10); g.fill();
-        for (let i = 0; i < 10; i++) { g.fillStyle = i < left ? COLS[i % COLS.length] : 'rgba(255,255,255,.2)'; g.beginPath(); g.arc(W - 154 + i * 15.5, 41, 6, 0, TAU); g.fill(); }
+        hud(g, 6, 24, 140, 30);
+        txt(g, 'SCORE ' + score, 76, 40, 17, '#ffff00');
+        hud(g, W - 166, 24, 160, 30, '#000');
+        for (let i = 0; i < 10; i++) { g.fillStyle = i < left ? COLS[i % COLS.length] : '#333'; g.strokeStyle = '#000'; g.lineWidth = 1.5; g.beginPath(); g.arc(W - 152 + i * 15.2, 39, 6, 0, TAU); g.fill(); g.stroke(); }
       }
       // nozzle
       g.fillStyle = '#ccc'; g.strokeStyle = '#333'; g.lineWidth = 3;
@@ -674,7 +793,9 @@
     const L = { x: 320, y: 338 };
     let targets = [], pie = null, st = 'title', score = 0, left = 15, hits = 0, aim = null, T = 0, endT = 0, nextPie = pick(PIES);
     function rtype() { const r = Math.random(); return r < 0.1 ? TYPES[5] : r < 0.2 ? TYPES[6] : pick(TYPES.slice(0, 5)); }
-    function mkTarget(rail, x) { const tp = rtype(); const dir = Math.random() < .5 ? 1 : -1; return { rail, x: x != null ? x : (dir > 0 ? -40 : W + 40), dir, sp: rnd(60, 110) * (tp.gold ? 2 : 1) * (1 + (2 - rail) * 0.15), tp, state: 'up', k: 1, t: 0, splats: [] }; }
+    // targets start slow and speed up as you use up pies
+    const ramp = () => 0.6 + 0.5 * Math.min(1, (15 - left) / 10);
+    function mkTarget(rail, x) { const tp = rtype(); const dir = Math.random() < .5 ? 1 : -1; return { rail, x: x != null ? x : (dir > 0 ? -40 : W + 40), dir, sp: rnd(60, 105) * (tp.gold ? 1.7 : 1) * (1 + (2 - rail) * 0.15), tp, state: 'up', k: 1, t: 0, splats: [] }; }
     function reset() { targets = []; RAILS.forEach((_, r) => { targets.push(mkTarget(r, rnd(60, 280))); targets.push(mkTarget(r, rnd(360, 580))); }); }
     function start() { reset(); score = 0; left = 15; hits = 0; pie = null; st = 'play'; goo.clear(); ctx.sfx.play('G4 C5 E5 G5:2', { tempo: 460 }); }
     reset();
@@ -691,7 +812,7 @@
     const fire = () => {
       if (!aim) return;
       const p = pull(); aim = null;
-      if (p.l < 18) return;
+      if (p.l < 14) return;
       if (p.dy >= -5) { fl.add(320, 300, 'PULL BACK!', '#ffd23f', 20); ctx.sfx.error(); return; }
       pie = { x: L.x, y: L.y - 10, vx: p.dx * 5.2, vy: p.dy * 5.6, rot: 0, type: nextPie };
       nextPie = pick(PIES); left--;
@@ -714,7 +835,7 @@
     function update(dt) {
       for (const t of targets) {
         t.t += dt;
-        if (t.state === 'up') { t.x += t.dir * t.sp * dt; if (t.x < -50 || t.x > W + 50) Object.assign(t, mkTarget(t.rail)); }
+        if (t.state === 'up') { t.x += t.dir * t.sp * ramp() * dt; if (t.x < -50 || t.x > W + 50) Object.assign(t, mkTarget(t.rail)); }
         else if (t.state === 'hit') { if (t.t > 0.6) { t.state = 'down'; t.t = 0; } }
         else if (t.state === 'down') { t.k = Math.max(0, 1 - t.t / 0.25); if (t.t > 1.2) Object.assign(t, mkTarget(t.rail)); }
       }
@@ -726,7 +847,7 @@
           for (const t of targets) {
             if (t.rail !== r || t.state !== 'up') continue;
             const b = boardOf(t);
-            if (Math.hypot(pie.x - b.x, pie.y - b.y) < b.r + 10 * ps) { hitTarget(t, pie); pie = null; break; }
+            if (Math.hypot(pie.x - b.x, pie.y - b.y) < b.r + 18 * ps) { hitTarget(t, pie); pie = null; break; }
           }
         }
         if (pie && (pie.y < 66 || pie.x < -30 || pie.x > W + 30 || (pie.vy > 0 && pie.y > L.y))) {
@@ -761,7 +882,7 @@
       for (const sp of t.splats) drawSplat(g, sp.dx * b.r, sp.dy * b.r, 16 * s, sp.c, rng(sp.seed));
       g.restore();
       g.fillStyle = '#fff'; rrect(g, -30 * s, b.r + 2 * s, 60 * s, 13 * s, 3); g.fill();
-      txt(g, t.tp.n, 0, b.r + 9 * s, 9 * s, t.tp.bad ? '#c00' : '#222', { lw: 0, font: "'Fredoka', sans-serif" });
+      txt(g, t.tp.n, 0, b.r + 9 * s, 9 * s, t.tp.bad ? '#c00' : '#222', { lw: 0, w: 'bold', font: 'Verdana, Arial, sans-serif' });
       g.restore();
     }
     ctx.raf((dt) => {
@@ -804,36 +925,83 @@
       goo.draw(g, false);
       fl.draw(g, dt);
       if (st !== 'title') {
-        g.fillStyle = 'rgba(0,0,0,.55)'; rrect(g, W - 158, 312, 150, 40, 10); g.fill();
-        txt(g, 'SCORE ' + score, W - 83, 324, 16, '#fff');
-        txt(g, '🥧 x ' + left, W - 83, 343, 14, '#ffd23f', { lw: 3 });
+        hud(g, W - 158, 310, 150, 44);
+        txt(g, 'SCORE ' + score, W - 83, 323, 16, '#ffff00');
+        txt(g, 'PIES LEFT: ' + left, W - 83, 343, 13, '#fff', { lw: 3 });
       }
     });
   }
 
   const GAMES = [
-    { id: 'principal', slug: 'slime-the-principal', name: 'Slime the Principal', icon: '🪣', run: principalGame, bg: 'radial-gradient(circle at 50% 40%, #ffb347, #e05a00)', blurb: 'Dump buckets of slime on grown-ups. Do NOT slime the kids!', how: 'Tap grown-ups in the windows to dump slime on them. Kids are off-limits! Chain hits to fill the Slime Meter combo.' },
-    { id: 'burger', slug: 'gross-burger', name: 'Gross Burger', icon: '🍔', run: burgerGame, bg: 'radial-gradient(circle at 50% 40%, #ff6fb5, #a3005c)', blurb: 'Build burgers with gummy worms, sock cheese and pickle juice!', how: 'Read the order ticket, tap ingredients from the bottom bun up, then hit ORDER UP! Faster = bigger tips.' },
-    { id: 'goop', slug: 'goop-drop', name: 'Goop Drop', icon: '🟢', run: goopGame, bg: 'radial-gradient(circle at 50% 40%, #9b3dff, #3a0a6a)', blurb: 'Drop slime blobs through the pegs. Go for the 100 buckets!', how: 'Drag along the top to aim, let go to drop. Edge buckets are worth 100! Eyeball pegs give +15.' },
-    { id: 'pie', slug: 'pie-pitch', name: 'Pie Pitch', icon: '🥧', run: pieGame, bg: 'radial-gradient(circle at 50% 40%, #2fb4ff, #0a4a8a)', blurb: 'Slingshot cream pies at cardboard grown-ups!', how: 'Pull back anywhere on the game and release to fling a pie. Back row = double points. Never pie Granny!' }
+    { id: 'principal', slug: 'slime-the-principal', name: 'Slime the Principal', icon: '🪣', run: principalGame, bg: 'repeating-linear-gradient(45deg, #ff6600 0 20px, #ff7f1a 20px 40px)', blurb: 'Dump buckets of slime on grown-ups. Do NOT slime the kids!', how: 'Tap grown-ups in the windows to dump slime on them. Kids are off-limits! Chain hits to fill the Slime Meter combo.' },
+    { id: 'burger', slug: 'gross-burger', name: 'Gross Burger', icon: '🍔', run: burgerGame, bg: 'repeating-linear-gradient(45deg, #cc0066 0 20px, #e0147a 20px 40px)', blurb: 'Build burgers with gummy worms, sock cheese and pickle juice!', how: 'Read the order ticket, tap ingredients from the bottom bun up, then hit ORDER UP! Faster = bigger tips.' },
+    { id: 'goop', slug: 'goop-drop', name: 'Goop Drop', icon: '🟢', run: goopGame, bg: 'repeating-linear-gradient(45deg, #6633cc 0 20px, #7744dd 20px 40px)', blurb: 'Drop slime blobs through the pegs. Go for the 100 buckets!', how: 'Drag along the top to aim, let go to drop. Edge buckets are worth 100! Eyeball pegs give +15.' },
+    { id: 'pie', slug: 'pie-pitch', name: 'Pie Pitch', icon: '🥧', run: pieGame, bg: 'repeating-linear-gradient(45deg, #0066cc 0 20px, #1a7ae0 20px 40px)', blurb: 'Slingshot cream pies at cardboard grown-ups!', how: 'Pull back anywhere on the game and release to fling a pie. Back row = double points. Never pie Granny!' }
   ];
 
   function gamePage(gm) {
     return (page, ctx) => {
       ctx.setTitle(gm.name + ' - SlimeTime.com');
       frame(page, ctx, '/games', `
-        <div class="st-gtitle"><span class="st-gicon">${gm.icon}</span><h1>${gm.name}</h1><span class="st-hibox">HIGH SCORE: <b class="st-hi">${ctx.store.get('hi.' + gm.id, 0)}</b></span></div>
+        <div class="st-gtitle">${gart(gm.id, 30)}<h1>${gm.name}</h1><span class="st-crumb"><span class="st-a" data-go="/">Home</span> &raquo; <span class="st-a" data-go="/games">Games</span> &raquo; ${gm.name}</span><span class="st-hibox">HIGH SCORE: <b class="st-hi">${ctx.store.get('hi.' + gm.id, 0)}</b></span></div>
         <div class="st-flashbox"></div>
-        <div class="st-ghow"><b>HOW TO PLAY:</b> ${gm.how}</div>
-        <div class="st-more"><b>More SLIME games:</b> ${GAMES.filter(x => x !== gm).map(x => `<span class="st-link" data-go="/games/${x.slug}">${x.icon} ${x.name}</span>`).join(' ')}</div>`, 'st-gpage');
+        <table class="st-gfoot"><tr><td class="st-ghow"><b>HOW TO PLAY:</b> ${gm.how}</td>
+        <td class="st-more"><b>More SLIME games:</b><br>${GAMES.filter(x => x !== gm).map(x => `&raquo; <span class="st-a" data-go="/games/${x.slug}">${x.name}</span>`).join('<br>')}</td></tr></table>`, 'st-gpage');
       const fb = page.querySelector('.st-flashbox');
       ctx.timeout(() => fb.scrollIntoView({ block: 'center', behavior: 'smooth' }), 500);
-      ctx.flash(fb, { width: W, height: H, title: gm.icon + ' ' + gm.name + '!', bg: gm.bg, color: '#fff' }).then(stage => {
+      ctx.flash(fb, { width: W, height: H, title: gm.name + '!', bg: gm.bg, color: '#fff' }).then(stage => {
         const S = makeStage(stage, ctx, gm.id);
         S.onHi = v => { const el = page.querySelector('.st-hi'); if (el) el.textContent = v; };
         gm.run(stage, ctx, S);
       });
     };
+  }
+
+  /* ====================== FLASH INTRO (first visit per session) ====================== */
+  function intro(page, ctx) {
+    ctx.setTitle('SlimeTime.com - Kids Rule!');
+    page.innerHTML = `<div class="it-wrap">
+      <div class="it-top"><span class="st-a it-skip">Skip Intro &gt;&gt;</span></div>
+      <div class="it-stage">
+        <div class="it-logo">${logo()}</div>
+        <div class="it-words"><b>GET</b><b>READY</b><b>TO</b><b>GET</b><b>SLIMED!!!</b></div>
+        <div class="it-load"><span>LOADING SLIMETIME... <em>0</em>%</span><div><i></i></div></div>
+        <button class="st-btn big it-enter">CLICK HERE TO ENTER</button>
+      </div>
+      <div class="it-bot">Requires <b>FlashPlay 6</b> or higher. <span class="st-a" data-joke="flash">Get it here!</span> &nbsp;|&nbsp; <span class="st-a it-low">Low bandwidth version</span> &nbsp;|&nbsp; Sound ON! &#9835;<br><span class="st-tiny">&copy; 2003 SlimeTime Network. All Rights Reserved.</span></div>
+    </div>`;
+    page.classList.add('st-intro');
+    const enter = (to) => { try { sessionStorage.setItem('sw.slimetime.intro', '1'); } catch (e) { } page.classList.remove('st-intro'); ctx.go(to || '/', { replace: true }); };
+    page.querySelector('.it-skip').onclick = () => enter();
+    page.querySelector('.it-low').onclick = () => enter('/sitemap');
+    page.querySelector('.it-enter').onclick = () => { squish(ctx, 1.2); enter(); };
+    ctx.on(page, 'click', e => { if (e.target.closest('[data-joke="flash"]')) popup(ctx, 'Get FlashPlay', '<p>You already have FlashPlay 6! You are SO ready. Click ENTER!</p>', 260); });
+    const pct = page.querySelector('.it-load em'), bar = page.querySelector('.it-load i');
+    let p = 0;
+    const iv = ctx.interval(() => {
+      p = Math.min(100, p + 7 + Math.floor(Math.random() * 9));
+      pct.textContent = p; bar.style.width = (Math.floor(p / 10) * 10) + '%';
+      if (p >= 100) { clearInterval(iv); page.querySelector('.it-wrap').classList.add('done'); }
+    }, 160);
+  }
+
+  /* ====================== SITE MAP / UNDER CONSTRUCTION ====================== */
+  function sitemap(page, ctx) {
+    ctx.setTitle('Site Map - SlimeTime.com');
+    const li = (go, t, kids) => `<li><span class="st-a" data-go="${go}">${t}</span>${kids ? `<ul>${kids}</ul>` : ''}</li>`;
+    frame(page, ctx, '/sitemap', `${pageh('', 'SITE MAP', 'Lost? Find it here!')}
+      <div class="st-box sm-box"><h3>EVERYTHING ON SLIMETIME.COM</h3><div class="sm-cols">
+        <ul>${li('/', 'Home Page')}${li('/games', 'Games', GAMES.map(gm => li('/games/' + gm.slug, gm.name)).join(''))}${li('/shows', 'Shows')}</ul>
+        <ul>${li('/gaklab', 'Slime', li('/gaklab', 'The Gak Lab') + li('/collection', 'My Slime Collection') + li('/getslimed', 'Get Slimed!'))}${li('/awards', "Kids' Pick Awards")}</ul>
+        <ul>${li('/board', 'Message Board')}${li('/shop', 'The Slime Shop')}${li('/downloads', 'Downloads', '<li>Screensavers <span class="st-blink">SOON!</span></li><li>Desktop Wallpaper</li>')}<li><span class="st-a" data-joke="parents">Parents</span></li><li><span class="st-a" data-joke="privacy">Privacy Policy</span></li></ul>
+      </div></div>`);
+  }
+  function downloads(page, ctx) {
+    ctx.setTitle('Downloads - SlimeTime.com');
+    frame(page, ctx, '/downloads', `${pageh('', 'DOWNLOADS', 'Screensavers & Wallpaper')}
+      <div class="st-box uc-box"><div class="uc-tape">UNDER CONSTRUCTION &bull; UNDER CONSTRUCTION &bull; UNDER CONSTRUCTION</div>
+      <div class="uc-in"><div class="uc-sign">!</div><div><b>THIS SECTION IS COMING SOON!</b><p>Mister Goop is still building the SlimeTime screensaver. It has flying slime buckets. It is going to be AWESOME.</p><p>Come back soon! &raquo; <span class="st-a" data-go="/">Back to Main Page</span></p></div></div>
+      <div class="uc-tape">UNDER CONSTRUCTION &bull; UNDER CONSTRUCTION &bull; UNDER CONSTRUCTION</div></div>`);
   }
 
   /* ====================== HOME ====================== */
@@ -857,56 +1025,83 @@
   ];
   const SLIMERS = ['Kayla, 9', 'Marcus, 11', 'Tyler, 10', 'Brittany, 8', 'Jamal, 12', 'Ashley, 10', 'Dakota, 9', 'Kevin, 11', 'Brianna, 7', 'a real live GRANDMA', 'Sockworth (again)', 'a substitute teacher'];
   function home(page, ctx) {
+    let seen = false; try { seen = !!sessionStorage.getItem('sw.slimetime.intro'); } catch (e) { seen = true; }
+    if (!seen && !ctx.params.nointro) { intro(page, ctx); return; }
     const sec = (() => { const d = new Date(); return d.getHours() * 3600 + d.getMinutes() * 60 + d.getSeconds(); })();
     let n = 41000 + Math.floor(sec * 1.37);
     let fi = dayIndex(FACTS.length), ji = 0;
-    const POLL = ['Green Slime 🟢', 'Chocolate Pudding 🍫', 'Creamed Corn 🌽', 'Pickle Juice 🥒'];
+    const POLL = ['Green Slime', 'Chocolate Pudding', 'Creamed Corn', 'Pickle Juice'];
+    const PICKS = [
+      { go: '/games/goop-drop', art: gart('goop', 96), bg: '#6633cc', kick: 'BRAND NEW GAME!', h: 'GOOP DROP', p: 'Drop gooey blobs through the peg board and splat them into the 100-point buckets!', b: 'PLAY NOW!' },
+      { go: '/awards', art: BLIMP, bg: '#0066cc', kick: 'VOTING IS OPEN!', h: "KIDS' PICK AWARDS", p: 'YOU pick the winners! Favorite cartoon, grossest snack, best hero... and the losers get SLIMED!', b: 'VOTE NOW!' },
+      { go: '/gaklab', art: ico('gaklab', 96, 'st-pkico'), bg: '#009900', kick: 'MAKE YOUR OWN SLIME!', h: 'THE GAK LAB', p: 'Mix colors, add gummy worms and googly eyes, then STRETCH it till it SNAPS!', b: 'GET GOOPY!' },
+      { go: '/getslimed', art: ico('getslimed', 96, 'st-pkico'), bg: '#cc0066', kick: 'STEP INTO THE BOOTH!', h: 'GET SLIMED!', p: "Put YOUR name on the Wall of Slime. Mister Goop is waiting with a GIANT bucket...", b: 'SLIME ME!' },
+      { go: '/games/gross-burger', art: gart('burger', 96), bg: '#ff3300', kick: 'ORDER UP!', h: 'GROSS BURGER', p: 'Sock cheese! Snot lettuce! Earwax mustard! Build the grossest burgers in town.', b: 'PLAY NOW!' }
+    ];
     frame(page, ctx, '/', `
       <div class="st-col st-left">
         <div class="st-box st-meter">
           <h3>SLIME-O-METER</h3>
           <div class="st-odo"></div>
-          <small>kids SLIMED today!</small>
-          <div class="st-tube"><div class="st-tube-fill"></div><i></i></div>
-          <div class="st-ticker">&#128165; Somebody just got slimed!</div>
+          <div class="st-meterlbl">KIDS SLIMED TODAY!</div>
+          <div class="st-meterrow"><div class="st-tube"><div class="st-tube-fill"></div></div><div class="st-ticker">* Somebody just got slimed!</div></div>
+          <div class="st-tapme">&raquo; tap to add YOUR splat!</div>
+        </div>
+        <div class="st-box st-top">
+          <h3>TOP GAMES</h3>
+          <ol>${GAMES.map((gm, i) => `<li data-go="/games/${gm.slug}">${gart(gm.id, 24)}<span><span class="st-a">${gm.name}</span>${i === 2 ? ' <span class="st-blink">NEW!</span>' : ''}</span></li>`).join('')}</ol>
+          <div class="st-more2"><span class="st-a" data-go="/games">More Games &raquo;</span></div>
+        </div>
+      </div>
+      <div class="st-col st-mid">
+        <div class="st-picks">
+          <div class="st-pickh"><span>SLIME PICKS</span><i>${PICKS.map((_, i) => `<b data-i="${i}">${i + 1}</b>`).join('')}</i></div>
+          <div class="st-pickv"></div>
+        </div>
+        <div class="st-hosts">
+          <div class="st-host">${MR_GOOP}</div>
+          <div class="st-say"><b>Mister Goop says:</b> Welcome to SLIME TIME, where <u>KIDS RULE</u> and grown-ups get GOOPED! <i class="st-clk">(Click on a character to learn more!)</i></div>
+          <div class="st-say st-sockjoke"><b>Sockworth:</b> <span>Psst! Tap me for a GROSS joke!</span></div>
+          <div class="st-host st-sockw">${SOCKWORTH}</div>
         </div>
         <div class="st-box st-fact">
-          <h3>&#129314; GROSS FACT<br>of the Day</h3>
+          <h3>GROSS FACT OF THE DAY</h3>
           <p class="st-fact-t">${FACTS[fi]}</p>
           <button class="st-btn st-fact-b">Another! (ew)</button>
         </div>
       </div>
-      <div class="st-col st-mid">
-        <div class="st-hosts">
-          <div class="st-host">${MR_GOOP}</div>
-          <div class="st-say"><b>Mister Goop says:</b> Welcome to SLIME TIME, where <u>KIDS RULE</u> and grown-ups get GOOPED! Pick a game below!</div>
-          <div class="st-say st-sockjoke"><b>Sockworth:</b> <span>Psst! Tap me for a GROSS joke!</span></div>
-          <div class="st-host st-sockw">${SOCKWORTH}</div>
-        </div>
-        <h2 class="st-h2">&#9733; FEATURED GAMES &#9733;</h2>
-        <div class="st-feat">${GAMES.map((gm, i) => `<div class="st-fcard f${i}" data-go="/games/${gm.slug}"><div class="st-fart">${gm.icon}</div><b>${gm.name}</b><small>${gm.blurb}</small>${i === 2 ? '<span class="st-newbadge">NEW!</span>' : ''}</div>`).join('')}</div>
-        <div class="st-promos">
-          <div class="st-promo p1" data-go="/gaklab"><span>&#129514;</span><b>GAK LAB</b><small>Mix your own slime!</small></div>
-          <div class="st-promo p2" data-go="/getslimed"><span>&#129699;</span><b>GET SLIMED!</b><small>Put YOUR name in the booth</small></div>
-          <div class="st-promo p3" data-go="/collection"><span>&#129529;</span><b>MY SLIMES</b><small>Your slime jar shelf</small></div>
-        </div>
-      </div>
       <div class="st-col st-right">
-        <div class="st-box st-poll"><h3>&#128499;&#65039; SLIME POLL</h3><p>What would YOU rather get slimed with?</p><div class="st-pollb"></div></div>
-        <div class="st-box st-kpa" data-go="/awards">${BLIMP}<b>KIDS' PICK AWARDS</b><small>Voting is OPEN! YOU decide who wins!</small><span class="st-btn">VOTE NOW!</span></div>
+        <div class="st-box st-poll"><h3>POLL OF THE DAY</h3><p>What would YOU rather get slimed with?</p><div class="st-pollb"></div></div>
+        <div class="st-box st-tv"><h3>ON TV TODAY</h3><table><tr><td>4:00</td><td>Captain Underbite</td></tr><tr><td>4:30</td><td>The Burp Patrol</td></tr><tr><td>5:00</td><td><b>Slime Fight LIVE!</b> <span class="st-blink">NEW</span></td></tr><tr><td>5:30</td><td>Ghost Gym Class</td></tr></table><div class="st-more2"><span class="st-a" data-go="/shows">Full Schedule &raquo;</span></div></div>
+        <div class="st-box st-kpa" data-go="/awards"><h3>KIDS' PICK AWARDS</h3>${BLIMP}<small>Voting is OPEN! YOU decide who wins!</small><span class="st-btn">VOTE NOW!</span></div>
       </div>`, 'st-home');
+    // Flash-style rotating feature
+    const pv = page.querySelector('.st-pickv'), ptabs = page.querySelectorAll('.st-pickh b');
+    let pi = 0, hold = 0;
+    const showPick = (i) => {
+      pi = (i + PICKS.length) % PICKS.length; const k = PICKS[pi];
+      pv.style.backgroundColor = k.bg;
+      pv.innerHTML = `<div class="st-pkart">${k.art}</div><div class="st-pktx"><em>${k.kick}</em><h2>${k.h}</h2><p>${k.p}</p><span class="st-btn big" data-go="${k.go}">${k.b}</span></div>`;
+      pv.classList.remove('wipe'); void pv.offsetWidth; pv.classList.add('wipe');
+      ptabs.forEach((t, j) => t.classList.toggle('on', j === pi));
+    };
+    showPick(0);
+    ptabs.forEach(t => t.addEventListener('pointerdown', () => { hold = 3; showPick(+t.dataset.i); ctx.sfx.click(); }));
+    ctx.interval(() => { if (hold > 0) { hold--; return; } showPick(pi + 1); }, 4200);
 
     const odo = page.querySelector('.st-odo'), tube = page.querySelector('.st-tube-fill'), tick = page.querySelector('.st-ticker');
     const drawOdo = (bump) => {
-      odo.innerHTML = String(n).padStart(7, '0').split('').map(d => `<i>${d}</i>`).join('');
-      tube.style.height = (20 + (n % 500) / 500 * 75) + '%';
+      const ds = String(n).padStart(7, '0');
+      odo.style.setProperty('--n', ds.length);   // digits shrink to always fit the frame
+      odo.innerHTML = ds.split('').map(d => `<i>${d}</i>`).join('');
+      tube.style.height = (Math.round((20 + (n % 500) / 500 * 75) / 10) * 10) + '%';
       if (bump) { odo.classList.remove('bump'); void odo.offsetWidth; odo.classList.add('bump'); }
     };
     drawOdo();
     let k = 0;
     ctx.interval(() => {
       n += 1 + Math.floor(Math.random() * 3); drawOdo(true);
-      if (++k % 3 === 0) { tick.innerHTML = `&#128165; <b>${pick(SLIMERS)}</b> just got SLIMED!`; tick.classList.remove('pop'); void tick.offsetWidth; tick.classList.add('pop'); }
+      if (++k % 3 === 0) { tick.innerHTML = `* <b>${pick(SLIMERS)}</b> just got SLIMED!`; tick.classList.remove('pop'); void tick.offsetWidth; tick.classList.add('pop'); }
     }, 1300);
     page.querySelector('.st-meter').addEventListener('pointerdown', () => { n++; drawOdo(true); ctx.sfx.splat(); });
     page.querySelector('.st-fact-b').onclick = () => { fi = (fi + 1) % FACTS.length; page.querySelector('.st-fact-t').textContent = FACTS[fi]; ctx.sfx.tone(140, 0.25, { type: 'sawtooth', slide: 70, vol: 0.12 }); };
@@ -918,17 +1113,20 @@
       else { joke.textContent = JOKES[ji][1]; jstate = 0; ji = (ji + 1) % JOKES.length; ctx.sfx.play('C5 C5 G4', { tempo: 380, type: 'triangle', vol: 0.15 }); }
     };
     sock.addEventListener('pointerdown', tell); page.querySelector('.st-sockjoke').addEventListener('pointerdown', tell);
+    // character profile pops up in its own little window
+    page.querySelector('.st-host:not(.st-sockw)').addEventListener('click', () => popup(ctx, 'Meet Mister Goop', `<div class="cp-pic">${MR_GOOP}</div><p><b>NAME:</b> Mister Goop<br><b>JOB:</b> Head Slimer<br><b>HAIR:</b> 100% slime (do not touch)<br><b>FAVE FOOD:</b> Creamed corn sandwiches<br><b>MOTTO:</b> "KIDS RULE, grown-ups DROOL!"</p>`, 260));
     // poll
     const pb = page.querySelector('.st-pollb');
     const base = [1290, 488, 211, 377];
     const drawPoll = () => {
       const v = ctx.store.get('poll', null);
       if (v == null) {
-        pb.innerHTML = POLL.map((o, i) => `<button class="st-popt" data-i="${i}">${o}</button>`).join('');
+        pb.innerHTML = POLL.map((o, i) => `<label class="st-popt" data-i="${i}"><i></i>${o}</label>`).join('');
         pb.querySelectorAll('.st-popt').forEach(b => b.onclick = () => { ctx.store.set('poll', +b.dataset.i); ctx.sfx.splat(); drawPoll(); });
       } else {
         const c = base.map((b, i) => b + (i === v ? 1 : 0)), tot = c.reduce((a, b) => a + b, 0);
-        pb.innerHTML = POLL.map((o, i) => `<div class="st-pres${i === v ? ' me' : ''}"><span>${o}</span><div><i style="width:${(c[i] / tot * 100).toFixed(1)}%"></i></div><b>${Math.round(c[i] / tot * 100)}%</b></div>`).join('') + `<small>${tot.toLocaleString()} votes!</small>`;
+        pb.innerHTML = POLL.map((o, i) => `<div class="st-pres${i === v ? ' me' : ''}"><span>${o}</span><div><i style="width:${(c[i] / tot * 100).toFixed(1)}%"></i></div><b>${Math.round(c[i] / tot * 100)}%</b></div>`).join('') + `<small>${tot.toLocaleString()} votes! <span class="st-a st-pollre">vote again?</span></small>`;
+        pb.querySelector('.st-pollre').onclick = () => { ctx.store.del('poll'); ctx.sfx.click(); drawPoll(); };
       }
     };
     drawPoll();
@@ -938,14 +1136,14 @@
   function gamesList(page, ctx) {
     ctx.setTitle('Games - SlimeTime.com');
     frame(page, ctx, '/games', `
-      <h1 class="st-pageh">&#127918; SLIME GAMES <small>Free! No grown-ups allowed!</small></h1>
+      <div class="gm-intro"><b>WELCOME TO THE ARCADE!</b> 4 FREE games. No grown-ups allowed! <span class="st-blink">NEW: Goop Drop!</span> <i>Click on a game to play!</i></div>
       <div class="st-glist">${GAMES.map((gm, i) => `
         <div class="st-gcard g${i}" data-go="/games/${gm.slug}">
-          <div class="st-gart">${gm.icon}</div>
-          <div class="st-ginfo"><b>${gm.name}</b><p>${gm.blurb}</p><span class="st-gbest">&#127942; Your best: ${ctx.store.get('hi.' + gm.id, 0)}</span></div>
+          ${gart(gm.id, 64)}
+          <div class="st-ginfo"><b>${gm.name}</b>${i === 2 ? ' <span class="st-blink st-newtxt">NEW!</span>' : ''}<p>${gm.blurb}</p><span class="st-gbest">Your best: <b>${ctx.store.get('hi.' + gm.id, 0)}</b></span></div>
           <span class="st-play">PLAY!</span>
         </div>`).join('')}</div>
-      <div class="st-also"><b>ALSO:</b> <span class="st-link" data-go="/gaklab">&#129514; Gak Lab</span> <span class="st-link" data-go="/getslimed">&#129699; Get Slimed!</span> <span class="st-link" data-go="/awards">&#127942; Kids' Pick Awards</span></div>`, 'st-gamesp');
+      <div class="st-also"><b>ALSO ON SLIMETIME:</b> &raquo; <span class="st-a" data-go="/gaklab">Gak Lab</span> &nbsp;&raquo; <span class="st-a" data-go="/getslimed">Get Slimed!</span> &nbsp;&raquo; <span class="st-a" data-go="/awards">Kids' Pick Awards</span> &nbsp;&raquo; <span class="st-a" data-go="/collection">My Slimes</span></div>`, 'st-gamesp');
   }
 
   /* ====================== GAK LAB ====================== */
@@ -1018,22 +1216,23 @@
     const rec = { cols: [0], adds: {}, seed: (Math.random() * 1e9) | 0 };
     let best = 0;
     frame(page, ctx, '/gaklab', `
-      <h1 class="st-pageh">&#129514; THE GAK LAB <small>Mix it! Stretch it! Name it! Jar it!</small></h1>
       <div class="gk-wrap">
         <div class="st-box gk-l">
-          <h3>1. Pick Colors <small>(mix 2!)</small></h3>
-          <div class="gk-cols">${COLORS.map((c, i) => `<button class="gk-col" data-i="${i}" style="--c:${c.c}"><i></i><small>${c.n}</small></button>`).join('')}</div>
-          <h3>2. Gross Add-Ins</h3>
+          <h3>1. PICK COLORS <small>(mix 2!)</small></h3>
+          <div class="gk-cols">${COLORS.map((c, i) => `<button class="gk-col" data-i="${i}" style="--c:${c.c}" title="${c.n}"><i></i></button>`).join('')}</div>
+          <h3>2. GROSS ADD-INS</h3>
           <div class="gk-adds">${ADDS.map(a => `<button class="gk-add" data-k="${a.k}"><i>${a.e}</i><small>${a.n}</small></button>`).join('')}</div>
         </div>
-        <div class="gk-tank"><canvas width="360" height="250"></canvas><div class="gk-tip">&#128070; POKE it! PULL it! STRETCH it!</div><div class="gk-bubbles"><i></i><i></i><i></i><i></i></div></div>
+        <div class="gk-tank"><div class="gk-tankh">THE GAK LAB <small>Slime-O-Tron 3000</small> <span>&#9679; ON</span></div><canvas width="360" height="250"></canvas><div class="gk-tip">POKE it! PULL it! STRETCH it!</div></div>
         <div class="st-box gk-r">
-          <h3>3. Name It!</h3>
-          <div class="gk-name"><input type="text" maxlength="18" placeholder="Name your slime..."><button class="gk-dice" title="Random name">&#127922;</button></div>
-          <div class="gk-stat">Stretch record: <b class="gk-str">0</b> inches</div>
+          <h3>3. NAME IT!</h3>
+          <div class="gk-name"><input type="text" maxlength="18" placeholder="Name your slime..."><button class="gk-dice" title="Random name">?</button></div>
+          <div class="gk-stat">Mixing: <b class="gk-mix"></b></div>
+          <div class="gk-stat">Stretch record: <b class="gk-str">0</b> in.</div>
           <div class="gk-stat">Gross-o-meter: <b class="gk-gross"></b></div>
-          <button class="st-btn big gk-save">&#129529; JAR IT!</button>
-          <div class="st-link gk-coll" data-go="/collection">My Slime Collection (${ctx.store.get('jars', []).length}) &rarr;</div>
+          <button class="st-btn big gk-save">JAR IT!</button>
+          <div class="st-a gk-coll" data-go="/collection">My Slime Collection (${ctx.store.get('jars', []).length}) &raquo;</div>
+          <div class="gk-more">More SLIME: <span class="st-a" data-go="/getslimed">Get Slimed!</span></div>
         </div>
       </div>`, 'st-lab');
 
@@ -1047,7 +1246,9 @@
       cbtns.forEach(b => b.classList.toggle('on', rec.cols.includes(+b.dataset.i)));
       abtns.forEach(b => b.classList.toggle('on', !!rec.adds[b.dataset.k]));
       const gross = 1 + Object.keys(rec.adds).filter(k => rec.adds[k]).length + (rec.cols.some(c => c === 2 || c === 7) ? 2 : 0);
-      grossEl.innerHTML = '&#129314;'.repeat(Math.min(5, Math.ceil(gross / 1.6))) + ` <small>${['Clean-ish', 'Icky', 'Gross', 'Very Gross', 'TOTALLY GROSS', 'BARF-TASTIC!'][Math.min(5, Math.floor(gross / 1.5))]}</small>`;
+      const lv = Math.min(5, Math.ceil(gross / 1.6));
+      grossEl.innerHTML = `<span class="gk-bar">${Array.from({ length: 5 }, (_, i) => `<i class="${i < lv ? 'on' : ''}"></i>`).join('')}</span> <small>${['Clean-ish', 'Icky', 'Gross', 'Very Gross', 'TOTALLY GROSS', 'BARF-TASTIC!'][Math.min(5, Math.floor(gross / 1.5))]}</small>`;
+      page.querySelector('.gk-mix').textContent = rec.cols.map(c => COLORS[c].n).join(' + ');
       page.querySelector('.gk-tank').classList.toggle('dark', !!rec.adds.glow);
     }
     cbtns.forEach(b => b.onclick = () => {
@@ -1072,15 +1273,16 @@
       ctx.sfx.splat(); ctx.timeout(() => ctx.sfx.win(), 200);
       ctx.toast(`&#129529; <b>${esc(name)}</b> was jarred! See it in My Slimes.`);
       ctx.award('gak', '🧪', 'Gak Lab Scientist');
-      page.querySelector('.gk-coll').innerHTML = `My Slime Collection (${Math.min(30, jars.length)}) &rarr;`;
+      page.querySelector('.gk-coll').innerHTML = `My Slime Collection (${Math.min(30, jars.length)}) &raquo;`;
       jiggle(400);
       rec.seed = (Math.random() * 1e9) | 0; inp.value = '';
     };
     function jiggle(f) { P.forEach((p, i) => { const s = i % 2 ? 1 : -1; p.vx += Math.cos(p.a) * f * s * rnd(.5, 1); p.vy += Math.sin(p.a) * f * s * rnd(.5, 1); }); }
     function nearest(x, y) { const a = Math.atan2(y - CY, x - CX); return Math.round((((a % TAU) + TAU) % TAU) / TAU * N) % N; }
 
+    const loc = e => { const p = ctx.toLocal(cv, e), k = cv.width / (cv.offsetWidth || cv.width); return { x: p.x * k, y: p.y * k }; };
     cv.addEventListener('pointerdown', e => {
-      const p = ctx.toLocal(cv, e); look = p;
+      const p = loc(e); look = p;
       if (Math.hypot(p.x - CX, p.y - CY) < R0 * 1.45) {
         grab = nearest(p.x, p.y); gp = p; downT = performance.now(); moved = 0;
         try { cv.setPointerCapture(e.pointerId); } catch (er) { }
@@ -1088,7 +1290,7 @@
       }
     });
     cv.addEventListener('pointermove', e => {
-      const p = ctx.toLocal(cv, e); look = p;
+      const p = loc(e); look = p;
       if (grab < 0) return;
       moved += Math.hypot(p.x - gp.x, p.y - gp.y); gp = p;
       let dx = p.x - CX, dy = p.y - CY; const d = Math.hypot(dx, dy);
@@ -1139,16 +1341,16 @@
     ctx.setTitle('My Slime Collection - SlimeTime.com');
     const jars = ctx.store.get('jars', []);
     frame(page, ctx, '/collection', `
-      <h1 class="st-pageh">&#129529; MY SLIME COLLECTION <small>${jars.length} jar${jars.length === 1 ? '' : 's'} of pure goo</small></h1>
+      ${pageh('collection', 'MY SLIME COLLECTION', `${jars.length} jar${jars.length === 1 ? '' : 's'} of pure goo`)}
       ${jars.length ? `<div class="sc-shelf">${jars.map((j, i) => `
         <div class="sc-jar" data-i="${i}">
           <div class="sc-glass"><canvas width="150" height="110"></canvas><div class="sc-lid"></div></div>
           <b>${esc(j.name)}</b>
-          <small>${j.cols.map(c => COLORS[c].n).join(' + ')}${Object.keys(j.adds).filter(k => j.adds[k]).map(k => ' ' + ADDS.find(a => a.k === k).e).join('')}</small>
-          <small>Stretch: ${Math.round((j.stretch || 0) / 10)} in. &bull; ${new Date(j.t).getMonth() + 1}/${new Date(j.t).getDate()}/02</small>
-          <button class="sc-del" title="Pour it out">&#10006;</button>
-        </div>`).join('')}</div>` : `<div class="st-box sc-empty"><span>&#128546;</span><p>Your shelf is EMPTY! No slime at all! That's... actually kinda gross in its own way.</p><span class="st-btn big" data-go="/gaklab">&#129514; Go to the Gak Lab!</span></div>`}
-      <p class="sc-hint">Tap a jar to squish it! &nbsp; <span class="st-link" data-go="/gaklab">+ Make another slime</span></p>`, 'st-coll');
+          <small>${j.cols.map(c => COLORS[c].n).join(' + ')}${Object.keys(j.adds).filter(k => j.adds[k]).length ? ' + ' + Object.keys(j.adds).filter(k => j.adds[k]).map(k => ADDS.find(a => a.k === k).n).join(', ') : ''}</small>
+          <small>Stretch: ${Math.round((j.stretch || 0) / 10)} in. &bull; ${new Date(j.t).getMonth() + 1}/${new Date(j.t).getDate()}/03</small>
+          <button class="sc-del" title="Pour it out">X</button>
+        </div>`).join('')}</div>` : `<div class="st-box sc-empty"><h3>UH OH!</h3><p>Your shelf is EMPTY! No slime at all! That's... actually kinda gross in its own way.</p><span class="st-btn big" data-go="/gaklab">Go to the Gak Lab!</span></div>`}
+      <p class="sc-hint">Tap a jar to squish it! &nbsp;&raquo; <span class="st-a" data-go="/gaklab">Make another slime</span></p>`, 'st-coll');
     const items = [...page.querySelectorAll('.sc-jar')].map(el => {
       const i = +el.dataset.i;
       return { el, j: jars[i], g: el.querySelector('canvas').getContext('2d'), P: ringPts(22, 75, 56, 40), amp: 0, ph: Math.random() * 6 };
@@ -1188,7 +1390,7 @@
   function awards(page, ctx) {
     ctx.setTitle("Kids' Pick Awards - SlimeTime.com");
     frame(page, ctx, '/awards', `
-      <div class="kp-top">${BLIMP}<div><h1>THE 2002 KIDS' PICK AWARDS!</h1><p>YOU pick the winners! Winners get a giant orange blimp trophy and the losers get... SLIMED! Tap your faves!</p></div>${BLIMP}</div>
+      <div class="kp-top">${BLIMP}<div><h1>THE 2003 KIDS' PICK AWARDS!</h1><p>YOU pick the winners! Losers get... <b>SLIMED!</b> Tap your faves!</p></div><div class="kp-cnt">VOTES SO FAR<b>${(48211 + dayIndex(900)).toLocaleString()}</b></div></div>
       <div class="kp-grid">${CATS.map((c, i) => `<div class="st-box kp-cat" data-c="${i}"><h3>${c.n}</h3><div class="kp-opts"></div></div>`).join('')}</div>
       <div class="kp-done"></div>`, 'st-kp');
     const R = rng(77);
@@ -1197,21 +1399,21 @@
     function drawCat(i) {
       const box = page.querySelector(`.kp-cat[data-c="${i}"] .kp-opts`), c = CATS[i], v = votes[i];
       if (v == null) {
-        box.innerHTML = c.o.map((o, j) => `<button class="kp-opt" data-j="${j}"><i>${o[0]}</i>${o[1]}</button>`).join('');
+        box.innerHTML = c.o.map((o, j) => `<button class="kp-opt" data-j="${j}"><i></i>${o[1]}</button>`).join('');
         box.querySelectorAll('.kp-opt').forEach(b => b.onclick = () => {
           votes[i] = +b.dataset.j; ctx.store.set('votes', votes); ctx.sfx.splat();
           drawCat(i); checkDone(true);
         });
       } else {
         const cnt = base[i].map((b, j) => b + (j === v ? 1 : 0)), tot = cnt.reduce((a, b) => a + b, 0), mx = Math.max(...cnt);
-        box.innerHTML = c.o.map((o, j) => `<div class="kp-res${j === v ? ' me' : ''}"><span><i>${o[0]}</i>${o[1]}${cnt[j] === mx ? ' &#127942;' : ''}</span><div><b style="--w:${(cnt[j] / tot * 100).toFixed(1)}%"></b></div><em>${Math.round(cnt[j] / tot * 100)}%</em></div>`).join('');
+        box.innerHTML = c.o.map((o, j) => `<div class="kp-res${j === v ? ' me' : ''}"><span>${j === v ? '&#10004; ' : ''}${o[1]}${cnt[j] === mx ? ' <em class="kp-win">&#9733;WINNING</em>' : ''}</span><div><b style="--w:${(cnt[j] / tot * 100).toFixed(1)}%"></b></div><em>${Math.round(cnt[j] / tot * 100)}%</em></div>`).join('');
         requestAnimationFrame(() => box.querySelectorAll('.kp-res b').forEach(b => b.classList.add('go')));
       }
     }
     function checkDone(fresh) {
       const n = Object.keys(votes).length, el = page.querySelector('.kp-done');
       if (n >= CATS.length) {
-        el.innerHTML = `<div class="st-box kp-thanks"><b>&#127881; YOU VOTED IN EVERY CATEGORY! &#127881;</b> You're an official Kids' Pick Voter! <button class="st-btn kp-reset">Change my votes</button></div>`;
+        el.innerHTML = `<div class="st-box kp-thanks"><b class="st-blink">&#9733;</b> <b>YOU VOTED IN EVERY CATEGORY!</b> You're an official Kids' Pick Voter! <button class="st-btn kp-reset">Change my votes</button></div>`;
         el.querySelector('.kp-reset').onclick = () => { ctx.store.del('votes'); ctx.go('/awards', { replace: true }); };
         if (fresh) { ctx.confetti(80); ctx.sfx.win(); ctx.award('vote', '🏆', "Kids' Pick Voter"); }
       } else el.innerHTML = `<p class="kp-left">${CATS.length - n} categor${CATS.length - n === 1 ? 'y' : 'ies'} left to vote!</p>`;
@@ -1227,16 +1429,16 @@
     ctx.setTitle('Get Slimed! - SlimeTime.com');
     let face = 0, flav = 0, busy = false;
     const wall = ctx.store.get('wall', []);
-    const d = new Date(), date = `${d.getMonth() + 1}/${d.getDate()}/2002`;
+    const d = new Date(), date = `${d.getMonth() + 1}/${d.getDate()}/2003`;
     frame(page, ctx, '/getslimed', `
       <div class="gs-wrap">
         <div class="st-box gs-form">
-          <h1>GET SLIMED!</h1>
-          <p>Step into Mister Goop's official <b>Slime Booth</b>. Type your name, pick your face, and get GOOPED!</p>
-          <label>Your name:</label><input class="gs-name" type="text" maxlength="14" placeholder="Your name here">
-          <label>Pick your face:</label><div class="gs-faces">${FACES.map((f, i) => `<button data-i="${i}">${f}</button>`).join('')}</div>
-          <label>Slime flavor:</label><div class="gs-flavs">${FLAVS.map((f, i) => `<button data-i="${i}" style="--c:${f.c}" title="${f.n}"></button>`).join('')}</div>
-          <button class="st-btn big gs-go">&#129699; SLIME ME!</button>
+          <h3>${ico('getslimed', 16)} GET SLIMED!</h3>
+          <p>Step into Mister Goop's official <b>Slime Booth</b>!</p>
+          <div class="gs-row"><label>Name:</label><input class="gs-name" type="text" maxlength="14" placeholder="Your name here"></div>
+          <div class="gs-row gs-rowf"><label>Face:</label><div class="gs-faces">${FACES.map((f, i) => `<button data-i="${i}">${f}</button>`).join('')}</div></div>
+          <div class="gs-row"><label>Slime:</label><div class="gs-flavs">${FLAVS.map((f, i) => `<button data-i="${i}" style="--c:${f.c}" title="${f.n}"></button>`).join('')}</div></div>
+          <button class="st-btn big gs-go">SLIME ME!</button>
         </div>
         <div class="gs-booth">
           <div class="gs-card">
@@ -1252,7 +1454,7 @@
             <div class="gs-plate"><b class="gs-pname">YOUR NAME HERE</b><small>SlimeTime Slime Booth &bull; ${date}</small></div>
           </div>
         </div>
-        <div class="st-box gs-wall"><h3>&#129699; WALL OF SLIME</h3><ul>${wall.length ? wall.map(w => `<li>${w.f} <b>${esc(w.n)}</b></li>`).join('') : '<li class="gs-none">Nobody yet! Be the first!</li>'}</ul></div>
+        <div class="st-box gs-wall"><h3>WALL OF SLIME</h3><ul>${wall.length ? wall.map(w => `<li>${w.f} <b>${esc(w.n)}</b></li>`).join('') : '<li class="gs-none">Nobody yet! Be the first!</li>'}</ul></div>
       </div>`, 'st-gs');
     const $ = s => page.querySelector(s);
     const cv = $('.gs-photo canvas'), g = cv.getContext('2d'), card = $('.gs-card'), photo = $('.gs-photo');
@@ -1264,13 +1466,15 @@
     };
     page.querySelectorAll('.gs-faces button').forEach(b => b.onclick = () => { if (busy) return; face = +b.dataset.i; $('.gs-face').textContent = FACES[face]; ctx.sfx.pop(); paint(); reset(); });
     page.querySelectorAll('.gs-flavs button').forEach(b => b.onclick = () => { if (busy) return; flav = +b.dataset.i; squish(ctx); paint(); reset(); });
+    nameIn.placeholder = 'Your name (or skip it!)';
     nameIn.addEventListener('input', () => { $('.gs-pname').textContent = (nameIn.value.trim() || 'YOUR NAME HERE').toUpperCase(); });
     function reset() { photo.classList.remove('tip', 'done', 'pour'); g.clearRect(0, 0, 280, 200); $('.gs-face').textContent = FACES[face]; }
     let sim = null;
     $('.gs-go').onclick = () => {
       if (busy) return;
+      // no keyboard needed: a blank name gets a random slime-y one
+      if (!nameIn.value.trim()) nameIn.value = pick(['Gooey Kid', 'Slimer X', 'Snotrocket', 'Mystery Kid', 'Captain Ick', 'Sludge Pup']);
       const name = nameIn.value.trim();
-      if (!name) { ctx.sfx.error(); nameIn.focus(); nameIn.classList.remove('shake'); void nameIn.offsetWidth; nameIn.classList.add('shake'); return; }
       busy = true; reset(); nameIn.blur();
       card.scrollIntoView({ block: 'center', behavior: 'smooth' });
       $('.gs-pname').textContent = name.toUpperCase();
@@ -1320,10 +1524,74 @@
 
   function notFound(page, ctx) {
     ctx.setTitle('404 SLIMED - SlimeTime.com');
-    frame(page, ctx, '', `<div class="st-box st-404"><div class="st-404n">4<span>&#129314;</span>4</div><h2>THIS PAGE GOT SLIMED!</h2><p>Mister Goop dumped a bucket of slime on it and now nobody can find it. Sorry!</p><span class="st-btn big" data-go="/">Back to SlimeTime!</span></div>`);
+    frame(page, ctx, '', `<div class="st-box st-404"><h3>ERROR 404 - FILE NOT FOUND</h3><div class="st-404n">4<span>0</span>4</div><h2>THIS PAGE GOT SLIMED!</h2><p>Mister Goop dumped a bucket of slime on it and now nobody can find it. Sorry!</p><span class="st-btn big" data-go="/">Back to SlimeTime!</span></div>`);
   }
 
-  const pages = { '/': home, '/games': gamesList, '/gaklab': gakLab, '/collection': collection, '/awards': awards, '/getslimed': getSlimed };
+
+  /* ====================== SHOWS ====================== */
+  const SHOWS = [
+    { n: 'Captain Underbite', t: 'Mon-Fri 4:00', c: '#ff6600', d: 'A superhero whose only power is a REALLY big underbite. He uses it to open pickle jars for justice.' },
+    { n: 'The Burp Patrol', t: 'Mon-Fri 4:30', c: '#009900', d: 'Four kids, one skateboard, and the loudest burps in Slimeville. Today: the Burp-Off of the Century!' },
+    { n: 'Slime Fight LIVE!', t: 'Fridays 5:00', c: '#6633cc', d: 'Two teams. One giant tank of slime. ZERO rules. Hosted by Mister Goop himself!', isNew: true },
+    { n: 'Ghost Gym Class', t: 'Mon-Fri 5:30', c: '#0066cc', d: 'The gym teacher is a ghost and dodgeball goes right through him. Spooky AND sporty!' },
+    { n: 'Space Hamsters 3000', t: 'Sat 9:00am', c: '#cc0066', d: 'Hamsters. In space. In the year 3000. They run on the wheel to power the ship. Do we need to say more?' },
+    { n: "Sockworth's Laundry Hour", t: 'Sun 8:00am', c: '#ff3300', d: 'Sockworth reads letters from viewers, from inside the washing machine. Spin cycle at the end!' }
+  ];
+  function shows(page, ctx) {
+    ctx.setTitle('Shows - SlimeTime.com');
+    frame(page, ctx, '/shows', `
+      ${pageh('shows', 'SLIMETIME SHOWS', 'Only on SlimeTime TV!')}
+      <div class="sh-grid">${SHOWS.map((x, i) => `<div class="st-box sh-show"><h3 style="background:${x.c}">${x.n}${x.isNew ? ' <span class="st-blink">NEW!</span>' : ''}</h3>
+        <div class="sh-row"><div class="sh-tv" data-show="${i}" style="--c:${x.c}"><b>${x.n.split(' ').map(w => w[0]).join('')}</b></div><div><p>${x.d}</p><span class="sh-time">${x.t}</span> <span class="st-a" data-joke="tv">schedule</span></div></div></div>`).join('')}</div>
+      <p class="sc-hint"><b>Click on a TV to learn more about the show!</b> Psst! Ask your grown-up to set the VCR. &raquo; <span class="st-a" data-go="/games">Play SlimeTime Games</span></p>`);
+    page.querySelectorAll('.sh-tv').forEach(tv => tv.addEventListener('click', () => {
+      const x = SHOWS[+tv.dataset.show];
+      popup(ctx, x.n, `<div class="sh-pop" style="--c:${x.c}"><b>${x.n}</b></div><p>${x.d}</p><p><b>ON:</b> ${x.t} on SlimeTime TV</p><p class="st-tiny">Episode guide coming soon!</p>`, 280);
+    }));
+  }
+
+  /* ====================== MESSAGE BOARD ====================== */
+  const POSTS = [
+    ['SLIME RULEZ!!!!!!!!', 'xXSlimeKidXx', 47, '2:14pm'], ['who else got slimed in the booth?? i did 3 times lol', 'goopgirl91', 22, '1:52pm'],
+    ['GOOP DROP CHEATS (no really)', 'tyler_rox', 88, '1:30pm'], ['captain underbite is the BEST show ever', 'underbitefan', 15, '12:09pm'],
+    ['what is the grossest burger u made', 'burgerqueen', 31, '11:45am'], ['i voted 4 ninja grandma', 'kayla_9', 9, '11:02am']
+  ];
+  const QUICK = ['SLIME RULEZ!!!', 'first!!!', 'who wants to be my buddy?', 'Mister Goop is so funny lol', 'i got 100 in goop drop!!', 'GROSS!!!! (in a good way)'];
+  function board(page, ctx) {
+    ctx.setTitle('Message Board - SlimeTime.com');
+    const mine = ctx.store.get('posts', []);
+    frame(page, ctx, '/board', `
+      <div class="mb-crumb"><b>SlimeTime Boards</b> &raquo; <span class="st-a">General Slime Talk</span> &nbsp; <span class="st-tiny">(${(1412 + mine.length).toLocaleString()} posts &bull; 37 kids online)</span></div>
+      <div class="mb-wrap">
+        <div class="mb-scroll"><table class="mb-t"><tr><th>Topic</th><th>Posted by</th><th>Replies</th><th>Last post</th></tr>
+        ${[...mine.map(m => [m.t, m.by, 0, 'just now', 1]), ...POSTS].map((r, i) => `<tr class="${i % 2 ? 'odd' : ''}${r[4] ? ' me' : ''}"><td>${r[4] ? '<span class="st-blink">NEW</span> ' : ''}<span class="st-a">${esc(r[0])}</span></td><td>${esc(r[1])}</td><td>${r[2]}</td><td>${r[3]}</td></tr>`).join('')}</table></div>
+        <div class="st-box mb-post"><h3>POST A MESSAGE</h3><p>Pick a Quick Post:</p><div class="mb-q">${QUICK.map((q, i) => `<button class="st-btn" data-i="${i}">${q}</button>`).join('')}</div><p class="st-tiny">Moderators read every post. No phone numbers or addresses!</p></div>
+      </div>`);
+    page.querySelectorAll('.mb-q button').forEach(b => b.onclick = () => {
+      const all = ctx.store.get('posts', []); all.unshift({ t: QUICK[+b.dataset.i], by: 'You!' }); ctx.store.set('posts', all.slice(0, 5));
+      ctx.sfx.ding(); ctx.go('/board', { replace: true });
+    });
+  }
+
+  /* ====================== SHOP ====================== */
+  const ITEMS = [
+    { n: 'Official Gak Tub', p: '$4.99', c: '#66ff00', d: 'It makes the NOISE. You know the noise.' },
+    { n: 'Slime Blaster 2000', p: '$19.99', c: '#33ccff', d: 'Squirt slime up to 20 feet! (Grown-ups: sorry.)' },
+    { n: 'KIDS RULE! T-Shirt', p: '$12.99', c: '#ff6600', d: 'Glow-in-the-dark letters. Sizes S, M, L.' },
+    { n: 'Sockworth Plush', p: '$9.99', c: '#ff3333', d: "He's a sock. He's soft. He tells jokes (not really)." },
+    { n: 'Mister Goop Wig', p: '$7.99', c: '#99ff33', d: 'Green, spiky, 100% fake. Like the real one.' },
+    { n: 'Gross Burger Lunchbox', p: '$11.99', c: '#cc0066', d: 'Metal! With a thermos! Thermos may contain worms.' }
+  ];
+  function shop(page, ctx) {
+    ctx.setTitle('Shop - SlimeTime.com');
+    frame(page, ctx, '/shop', `
+      <div class="sp-sale"><span class="st-blink">SALE!</span> Everything is 0% off! &nbsp; <i>Click on an item to buy it!</i></div>
+      <div class="sp-grid">${ITEMS.map((it, i) => `<div class="st-box sp-item"><div class="sp-pic" style="--c:${it.c}">${ico(['slime', 'getslimed', 'shows', 'board', 'gaklab', 'shop'][i], 44)}</div><b>${it.n}</b><small>${it.d}</small><div class="sp-buy"><span>${it.p}</span><button class="st-btn" data-i="${i}">ADD TO CART</button></div></div>`).join('')}</div>
+      <p class="sc-hint">Orders ship in 6-8 weeks. Ask a grown-up before buying anything online!</p>`);
+    page.querySelectorAll('.sp-buy button').forEach(b => b.onclick = () => { ctx.sfx.coin(); ctx.alert(`<b>${ITEMS[+b.dataset.i].n}</b> was added to your cart!<br><br>(Just kidding. It's pretend. But you can make REAL pretend slime in the Gak Lab!)`, 'Slime Shop'); });
+  }
+
+  const pages = { '/sitemap': sitemap, '/downloads': downloads, '/shows': shows, '/board': board, '/shop': shop, '/': home, '/games': gamesList, '/gaklab': gakLab, '/collection': collection, '/awards': awards, '/getslimed': getSlimed };
   GAMES.forEach(gm => pages['/games/' + gm.slug] = gamePage(gm));
 
   Web.registerSite({
@@ -1335,7 +1603,7 @@
     width: 800,
     stickerCount: 7,
     blurb: 'Get slimed! Gross games, Gak Lab & the Kids\' Pick Awards. KIDS RULE!',
-    keywords: 'slime,gross,games,gak,kids pick,awards,pie,burger,goop,principal,messy,tv,cartoons',
+    keywords: 'slime,gross,games,gak,kids pick,awards,pie,burger,goop,principal,messy,tv,cartoons,shows,message board,shop',
     pages,
     notFound
   });

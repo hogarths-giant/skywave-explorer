@@ -61,16 +61,16 @@
   const KIKI = { skin: 4, eyes: { s: 1, c: 3 }, hair: { s: 5, c: 5 }, top: { s: 5, c: 6 }, bottom: { s: 2, c: 2 }, dress: { s: -1, c: 0 }, shoes: { s: 1, c: 6 }, acc: { s: 4, c: 4 }, bg: { s: 4 } };
 
   const FRIENDS = [
-    { id: 'dazzle', name: 'Dazzle', o: DAZZLE, color: '#ff4fa3', emoji: '⭐', tag: 'The Superstar',
+    { id: 'dazzle', name: 'Dazzle', o: DAZZLE, color: '#ff4fa3', emoji: '&#9733;', tag: 'The Superstar',
       bio: 'Dazzle loves the spotlight! She sings, dances, designs her own sparkly outfits, and never goes anywhere without her puppy Biscuit.',
       likes: 'Karaoke, glitter, platform shoes', quiz: "You're a natural STAR! You light up every room, love to perform, and your friends always know when you've arrived. Sparkle on!" },
-    { id: 'rosie', name: 'Rosie', o: ROSIE, color: '#b77dff', emoji: '🌸', tag: 'The Dreamer',
+    { id: 'rosie', name: 'Rosie', o: ROSIE, color: '#b77dff', emoji: '&#10047;', tag: 'The Dreamer',
       bio: 'Rosie is sweet, artsy and a little bit dreamy. She paints, grows a secret flower garden, and writes poems in her glitter-gel journal.',
       likes: 'Painting, flowers, bunnies', quiz: "You're a creative DREAMER! You're kind, artsy and see beauty everywhere. Your friends love your sweet heart and wild imagination." },
-    { id: 'marisol', name: 'Marisol', o: MARISOL, color: '#ff8a3d', emoji: '🏄', tag: 'The Adventurer',
+    { id: 'marisol', name: 'Marisol', o: MARISOL, color: '#ff8a3d', emoji: '&#9788;', tag: 'The Adventurer',
       bio: 'Marisol is brave, sporty and always up for an adventure. Surfing, soccer, rock climbing... she has tried it all (twice)!',
       likes: 'Surfing, soccer, mango smoothies', quiz: "You're a fearless ADVENTURER! You're sporty, brave and always ready for fun. With you around, every day is an adventure!" },
-    { id: 'kiki', name: 'Kiki', o: KIKI, color: '#4f8cff', emoji: '🎧', tag: 'The Genius',
+    { id: 'kiki', name: 'Kiki', o: KIKI, color: '#4f8cff', emoji: '&#9835;', tag: 'The Genius',
       bio: 'Kiki is the brains of the bunch. She builds websites, invents gadgets, and DJs the best sleepover parties on the block.',
       likes: 'Computers, music, stargazing', quiz: "You're a brilliant GENIUS! You're clever, funny and totally one-of-a-kind. You probably already built your own home page!" }
   ];
@@ -438,7 +438,7 @@
         break;
       case 2: {
         h = `<rect width="240" height="400" fill="#fff0fb"/><rect x="30" y="12" width="180" height="34" rx="10" fill="#ff5fae" stroke="#fff" stroke-width="3"/>` +
-          `<text x="120" y="35" font-family="Lobster, Pacifico, cursive" font-size="18" fill="#fff" text-anchor="middle">Sparkle Mall</text>`;
+          `<text x="120" y="35" font-family="Georgia, serif" font-style="italic" font-weight="bold" font-size="18" fill="#fff" text-anchor="middle">Sparkle Mall</text>`;
         const cols = ['#c77dff', '#4fb8ff', '#ff5fae'];
         [6, 84, 162].forEach((x, i) => {
           h += `<rect x="${x}" y="66" width="72" height="196" fill="#e8f7ff" stroke="${cols[i]}" stroke-width="4"/>`;
@@ -446,7 +446,7 @@
           h += P(i === 1 ? 'M' + (x + 26) + ',120 L' + (x + 46) + ',120 L' + (x + 56) + ',200 L' + (x + 16) + ',200Z' : `M${x + 22},110 L${x + 50},110 L${x + 46},150 L${x + 26},150Z`, ['#ffb3dc', '#ffe066', '#9ff0c8'][i]);
           h += `<rect x="${x + 33}" y="200" width="6" height="40" fill="#bbb"/>`;
         });
-        h += `<rect x="18" y="212" width="40" height="18" rx="3" fill="#ff5468"/><text x="38" y="225" font-family="Fredoka, sans-serif" font-weight="700" font-size="11" fill="#fff" text-anchor="middle">SALE</text>`;
+        h += `<rect x="18" y="212" width="40" height="18" rx="3" fill="#ff5468"/><text x="38" y="225" font-family="Arial Black, Arial, sans-serif" font-weight="bold" font-size="11" fill="#fff" text-anchor="middle">SALE</text>`;
         for (let y = 290, r = 0; y < 400; y += 22, r++) for (let x = 0; x < 240; x += 30) h += `<rect x="${x}" y="${y}" width="30" height="22" fill="${(x / 30 + r) % 2 ? '#ffd1ea' : '#fff'}"/>`;
         h += `<rect y="286" width="240" height="6" fill="#c77dff"/>`;
         break;
@@ -533,7 +533,7 @@
     if (k === 'bottom') { t.bottom.s = i; t.dress.s = -1; return dollSVG(t, { ...base, vb: '52 204 136 188', noHair: true, noHead: true, noAcc: true }); }
     if (k === 'dress') { t.dress.s = i; return dollSVG(t, { ...base, vb: '30 130 180 262', noHair: true, noHead: true, noAcc: true }); }
     if (k === 'shoes') { t.shoes.s = i; t.dress.s = -1; t.bottom.s = 0; return dollSVG(t, { ...base, vb: '86 316 68 78', noHair: true, noHead: true, noAcc: true }); }
-    if (k === 'acc') { t.acc.s = i; if (!i) return '<span class="dd-none">🚫</span>'; return dollSVG(t, { ...base, vb: ACC_VB[i] }); }
+    if (k === 'acc') { t.acc.s = i; if (!i) return '<span class="dd-none">none</span>'; return dollSVG(t, { ...base, vb: ACC_VB[i] }); }
     if (k === 'bg') { return `<svg viewBox="0 30 240 340" preserveAspectRatio="xMidYMid slice">${sceneSVG(i, 'th' + (++UID))}</svg>`; }
     return '';
   }
@@ -541,17 +541,84 @@
   /* =========================================================
      Shared page chrome
      ========================================================= */
-  const NAV = [['/', 'Home', '🏠'], ['/dressup', 'Dress Up', '👗'], ['/games', 'Games', '🎮'], ['/club', 'Club', '🎀'], ['/closet', 'Closet', '👛'], ['/quiz', 'Quiz', '💖']];
-  function header(active) {
-    return `<div class="dd-head">
-      <div class="dd-logo" data-go="/"><span class="dd-logo-h">💖</span><span class="dd-logo-t">DollyDazzle</span><span class="dd-logo-c">.com</span><span class="dd-logo-s s1">✦</span><span class="dd-logo-s s2">✧</span></div>
-      <nav class="dd-nav">${NAV.map(([p, l, i]) => `<button class="dd-navb ${active === p ? 'on' : ''}" data-go="${p}"><i>${i}</i>${l}</button>`).join('')}</nav>
+  /* clip-art icons: flat fills, thick black outlines (viewBox 0 0 20 20) */
+  const ICONS = {
+    heart: '<path d="M10 17.5 C3 12.5 1.2 8.6 3.3 5.4 C5.3 2.6 8.6 3.2 10 6.3 C11.4 3.2 14.7 2.6 16.7 5.4 C18.8 8.6 17 12.5 10 17.5Z" fill="#ff3399"/><path d="M5 7.2 Q5.6 5.2 7.6 5.3" fill="none" stroke="#fff" stroke-width="1.6"/>',
+    star: `<path d="${starD(10, 10.8, 9.2, 4)}" fill="#ffee00"/>`,
+    home: '<path d="M1.5 10.5 L10 2.5 L18.5 10.5Z" fill="#ff3366"/><rect x="4" y="10.5" width="12" height="7.5" fill="#ffff99"/><rect x="8.3" y="12.6" width="3.6" height="5.4" fill="#9966ff"/>',
+    dress: '<path d="M7 1.8 L13 1.8 L12.4 7.2 L17.5 18.2 L2.5 18.2 L7.6 7.2Z" fill="#ff66cc"/><path d="M7.6 7.2 L12.4 7.2" fill="none"/><path d="M6 14 L8 12 L10 14 L12 12 L14 14" fill="none" stroke="#fff" stroke-width="1.2"/>',
+    games: '<rect x="1.2" y="5.5" width="17.6" height="10" rx="4" fill="#9966ff"/><path d="M5.2 8.2 V12.8 M2.9 10.5 H7.5" fill="none" stroke="#fff" stroke-width="1.8"/><circle cx="13" cy="9" r="1.5" fill="#ffee00"/><circle cx="15.6" cy="11.7" r="1.5" fill="#ff3399"/>',
+    bow: '<path d="M10 10 L2 4.5 L2 15.5Z M10 10 L18 4.5 L18 15.5Z" fill="#ff3399"/><rect x="7.8" y="7.8" width="4.4" height="4.4" fill="#ffccee"/>',
+    purse: '<path d="M6 8.5 Q6 2.8 10 2.8 Q14 2.8 14 8.5" fill="none" stroke-width="2"/><path d="M2.5 8.5 L17.5 8.5 L16 18 L4 18Z" fill="#ff66cc"/><circle cx="10" cy="11.5" r="1.6" fill="#ffee00"/>',
+    quiz: '<circle cx="10" cy="10" r="8.3" fill="#33ccff"/><path d="M7 7.6 Q7 4.6 10 4.6 Q13 4.6 13 7.4 Q13 9.4 10.6 10.2 L10.6 12" fill="none" stroke="#fff" stroke-width="2.2"/><rect x="9.4" y="13.6" width="2.4" height="2.4" fill="#fff" stroke="none"/>',
+    camera: '<rect x="1.8" y="6" width="16.4" height="11.5" fill="#d6d6e0"/><rect x="5.5" y="3.4" width="5.5" height="2.6" fill="#888"/><circle cx="10" cy="11.7" r="3.8" fill="#33ccff"/><circle cx="15.5" cy="8.4" r="1" fill="#ff3399" stroke="none"/>',
+    dice: '<rect x="2.3" y="2.3" width="15.4" height="15.4" rx="2" fill="#fff"/><g fill="#ff3399" stroke="none"><circle cx="6.3" cy="6.3" r="1.6"/><circle cx="13.7" cy="6.3" r="1.6"/><circle cx="10" cy="10" r="1.6"/><circle cx="6.3" cy="13.7" r="1.6"/><circle cx="13.7" cy="13.7" r="1.6"/></g>',
+    undo: '<path d="M5 9.5 H12 Q17 9.5 17 13.2 Q17 17 12 17 H7.5" fill="none" stroke-width="4"/><path d="M5 9.5 H12 Q17 9.5 17 13.2 Q17 17 12 17 H7.5" fill="none" stroke="#ffee00" stroke-width="1.6"/><path d="M7.2 4.6 L1.8 9.5 L7.2 14.4Z" fill="#ffee00"/>',
+    spark: `<path d="${sparkD(10, 10, 9)}" fill="#ffee00"/>`,
+    lock: '<path d="M6.3 9 V6.4 Q6.3 2.6 10 2.6 Q13.7 2.6 13.7 6.4 V9" fill="none" stroke-width="2.2"/><rect x="3.6" y="9" width="12.8" height="9" fill="#ffcc00"/><rect x="9.2" y="11.5" width="1.6" height="3.6" fill="#000" stroke="none"/>',
+    pony: '<path d="M4.5 19 L5.6 9.5 Q6 3.8 11 3.2 L12.8 0.8 L13.6 3.8 Q18 5.6 18.8 10.6 Q19.2 13.4 16.6 13.2 L12.4 11.8 L11.4 19Z" fill="#fff"/><path d="M11.2 3.4 Q6.2 3.4 5.2 8.4 Q3 11.4 3.8 16 Q6.2 12 7.2 9.6 Q8.4 6.2 12 4.4Z" fill="#ff66cc"/><circle cx="14.6" cy="7.4" r="1.1" fill="#000" stroke="none"/><circle cx="17.2" cy="11.4" r=".6" fill="#000" stroke="none"/>',
+    cupcake: '<path d="M4 11.5 L16 11.5 L14.4 18.6 L5.6 18.6Z" fill="#ff66cc"/><path d="M7.5 12 L8 18.4 M12.5 12 L12 18.4" fill="none" stroke="#fff" stroke-width="1.2"/><path d="M2.8 11.8 Q1.8 8.2 5.8 7.8 Q6.8 4.2 10 5 Q13.2 4.2 14.2 7.8 Q18.2 8.2 17.2 11.8Z" fill="#ffccee"/><circle cx="10" cy="3.6" r="2.3" fill="#ff0033"/><path d="M6 9.4 L7.2 9 M12.6 8.6 L13.8 9.2 M9.4 7.4 L10.6 7.6" fill="none" stroke="#33ccff" stroke-width="1.2"/>',
+    heel: '<path d="M1.6 13.6 Q2 10.2 5.4 10.8 L10.6 13 Q14.6 13.2 16.2 6.4 L18.6 6.8 L18.4 17.6 L16.4 17.6 L16.6 12.6 Q15.2 15.6 12 15.8 L5.2 16 Q1.8 16.2 1.6 13.6Z" fill="#ff3399"/><path d="M4 12.4 L6.4 12.8" fill="none" stroke="#fff" stroke-width="1.2"/>'
+  };
+  const ic = (n, s = 16, cls = '') => `<svg class="dd-ic ${cls}" viewBox="0 0 20 20" width="${s}" height="${s}" stroke="#000" stroke-width="1.4" stroke-linejoin="round" aria-hidden="true">${ICONS[n]}</svg>`;
+
+  const NAV = [['/games', 'Games'], ['/dressup', 'Dress Up'], ['/movies', 'Movies'], ['/club', 'Club'], ['/activities', 'Activities'], ['/parents', 'Parents']];
+  const TAB_OF = { '/quiz': '/activities', '/closet': '/activities', '/friends': '/activities' };
+  const twinkles = n => Array.from({ length: n }, (_, i) => `<i class="dd-tw" style="left:${(i * 41 + 7) % 100}%;top:${(i * 59 + 11) % 86}%;animation-delay:${(i % 5) * .25}s">&#10022;</i>`).join('');
+  // header() opens the centered 760px page column; foot() closes it.
+  // The Games and Club areas are their own little "microsites" with their own banner and nav.
+  function header(active, sec) {
+    active = TAB_OF[active] || active;
+    const logo = `<div class="dd-logo" data-go="/" data-status="DollyDazzle.com Main Page"><span class="dd-logo-t">DollyDazzle</span><span class="dd-logo-c">.com</span><span class="dd-spk s1">&#10022;</span><span class="dd-spk s2">&#10022;</span><span class="dd-spk s3">&#10023;</span></div>`;
+    if (sec === 'games') return `<div class="dd-wrap dd-sec-games"><div class="dd-head dd-ghead">${twinkles(9)}
+      <div class="dd-glogo" data-go="/games" data-status="DollyDazzle Game Zone"><small>DollyDazzle</small><b>GAME ZONE</b></div>
+      <nav class="dd-mm">${GAMES.map(g => `<button class="dd-mmb ${active === '/games/' + g.id ? 'on' : ''}" data-go="/games/${g.id}" data-status="Play ${g.title}!" aria-label="${g.title}">${ic(g.icon, 30)}</button>`).join('')}</nav>
+      <u class="dd-back" data-go="/">&laquo; Back to Main Page</u>
+    </div>`;
+    if (sec === 'club') return `<div class="dd-wrap dd-sec-club"><div class="dd-head dd-chead">${twinkles(9)}
+      <div class="dd-clogo" data-go="/club" data-status="Club DollyDazzle"><small>Club</small><span>DollyDazzle</span></div>
+      <nav class="dd-cnav"><button class="dd-cnb ${active === '/club' ? 'on' : ''}" data-go="/club">Join / My Card</button><button class="dd-cnb ${active === '/club/lounge' ? 'on' : ''}" data-go="/club/lounge">Members Lounge</button></nav>
+      <u class="dd-back" data-go="/">&laquo; Back to Main Page</u>
+    </div>`;
+    return `<div class="dd-wrap"><div class="dd-head">${twinkles(9)}${logo}
+      <nav class="dd-nav">${NAV.map(([p, l]) => `<button class="dd-navb ${active === p ? 'on' : ''}" data-go="${p}">${l}</button>`).join('')}</nav>
     </div>`;
   }
+  // mystery-meat nav: labels only appear in the status bar on hover / press
+  function wireStatus(page, ctx) {
+    const set = e => { const el = e.target.closest && e.target.closest('[data-status]'); if (el) ctx.setStatus(el.dataset.status); };
+    ctx.on(page, 'pointerover', set); ctx.on(page, 'pointerdown', set);
+    ctx.on(page, 'pointerout', e => { if (e.target.closest && e.target.closest('[data-status]')) ctx.setStatus('Done'); });
+    ctx.on(page, 'click', e => {
+      const t = e.target.closest && e.target.closest('.dd-f-send, .dd-f-mail, .dd-f-legal');
+      if (!t) return;
+      if (t.classList.contains('dd-f-send')) sendFriend(ctx);
+      else if (t.classList.contains('dd-f-mail')) ctx.alert('Opening your e-mail program...<br><br>To: <b>webmaster@dollydazzle.com</b><br><br><small>If nothing happened, your computer may not have an e-mail program set up. Ask a grown-up!</small>');
+      else popup(ctx, 'Privacy Policy & Terms - DollyDazzle.com', `<div class="dd-pophead">Privacy Policy &amp; Terms of Use</div><div class="dd-scroll">
+        <p><b>1. Privacy.</b> DollyDazzle.com does not collect personal information from children. Club cards and saved looks stay on this computer only.</p>
+        <p><b>2. Cookies.</b> We use "cookies" (not the yummy kind!) to remember your high scores.</p>
+        <p><b>3. Be Nice.</b> DollyDazzle.com is a place for sparkle and friendship. Always ask a grown-up before going on the Internet.</p>
+        <p><b>4. Terms.</b> All characters, names and images &copy; 2003 DollyDazzle Co. All Rights Reserved. Pages may not be copied without permission.</p>
+        <p><b>5. Changes.</b> This policy was last updated 03/14/2003.</p></div>`, 360);
+    });
+  }
+  function popup(ctx, title, html, width = 340) { ctx.sfx.pop(); return ctx.window({ title, html: `<div class="site-dollydazzle dd-pop">${html}</div>`, width }); }
+  function sendFriend(ctx) {
+    const w = popup(ctx, 'Send this page to a friend! - DollyDazzle.com', `<div class="dd-pophead">Send to a Friend!</div>
+      <p>Tell your BFF about DollyDazzle.com!</p>
+      <table class="dd-form"><tr><th>Your name:</th><td><input class="dd-in" maxlength="14"></td></tr><tr><th>Friend:</th><td><input class="dd-in" maxlength="14"></td></tr></table>
+      <p><small>Ask a grown-up before sending! We don't keep any names.</small></p>
+      <button class="dd-gel dd-send">Send it! &raquo;</button>`);
+    w.body.querySelector('.dd-send').onclick = () => { ctx.sfx.imMsg(); w.close(); ctx.toast('&#9993; Your e-card is on its way! (Thanks for sharing!)'); };
+  }
+  // a "sliced GIF" title bar for boxes
+  const tbar = (t, cls = '') => `<h3 class="dd-tbar ${cls}">${t}</h3>`;
   function foot(ctx, counter) {
-    return `<div class="dd-foot">${counter ? `<div class="dd-count">✨ You are Dazzler # ${ctx.counter(20021)} ✨</div>` : ''}
-      <div>&copy; 2002 DollyDazzle Fun Co. &nbsp;&#9825;&nbsp; <u data-go="/friends">Meet the Friends</u> &nbsp;&#9825;&nbsp; <u>Parents</u> &nbsp;&#9825;&nbsp; <u>Privacy</u> &nbsp;&#9825;&nbsp; <u data-go="/club">Join the Club!</u></div>
-      <div class="dd-best">Best viewed at 800x600 with sound ON &#127925;</div></div>`;
+    return `<div class="dd-foot">
+      ${counter ? `<div class="dd-count">You are visitor # ${ctx.counter(20021)}</div>` : ''}
+      <div class="dd-flinks">[ <u data-go="/">Home</u> | <u data-go="/games">Games</u> | <u data-go="/dressup">Dress Up</u> | <u data-go="/movies">Movies</u> | <u data-go="/club">Club</u> | <u data-go="/activities">Activities</u> | <u data-go="/parents">Parents</u> | <u data-go="/help">Help</u> ]</div>
+      <div class="dd-flinks">[ <u data-go="/sitemap">Site Map</u> | <u class="dd-f-send">Send this page to a friend</u> | <u class="dd-f-mail">E-mail the Webmaster</u> | <u data-go="/guestbook">Sign our Guestbook!</u> ]</div>
+      <div class="dd-copy">&copy; 2003 DollyDazzle Co. All Rights Reserved | <u class="dd-f-legal">Privacy</u> | <u data-go="/parents">Parents</u> | <u class="dd-f-legal">Terms</u></div></div></div>`;
   }
   function burst(host, x, y, n, chars, cols) {
     for (let i = 0; i < n; i++) {
@@ -576,57 +643,276 @@
   /* =========================================================
      HOME
      ========================================================= */
+  const SWAN = { skin: 1, eyes: { s: 2, c: 0 }, hair: { s: 0, c: 0 }, top: { s: 0, c: 0 }, bottom: { s: 0, c: 1 }, dress: { s: 1, c: 5 }, shoes: { s: 4, c: 5 }, acc: { s: 1, c: 1 }, bg: { s: 4 } };
+  // Flash intro with "Skip Intro", once per browser session
   function home(page, ctx) {
+    let seen = '1';
+    try { seen = sessionStorage.getItem('dd_intro'); } catch (e) { /* storage blocked: skip intro */ }
+    if (!seen && !ctx.params.skip) { intro(page, ctx); return; }
+    homeMain(page, ctx);
+  }
+  function intro(page, ctx) {
+    ctx.setTitle('DollyDazzle.com - Welcome!');
+    page.innerHTML = `<div class="dd-intro">
+      <div class="dd-istage">${twinkles(22)}
+        <div class="dd-iload"><b>Loading...</b><div class="dd-ibar"><i></i></div></div>
+        <div class="dd-idoll">${dollSVG(DAZZLE, { bg: false })}</div>
+        <div class="dd-iword"><span class="dd-logo-t">DollyDazzle</span><span class="dd-logo-c">.com</span></div>
+        <div class="dd-itag">Where every girl can SPARKLE!</div>
+        <button class="dd-gel big dd-ienter">Click here to ENTER &raquo;</button>
+        <u class="dd-skip">Skip Intro &gt;&gt;</u>
+      </div>
+      <div class="dd-ireq">This site requires <b>Macromedia Flash Player 6</b>. <u class="dd-getflash">Get it here!</u> &nbsp;|&nbsp; <u class="dd-lowbw">Low bandwidth version</u></div>
+      <div class="dd-copy">&copy; 2003 DollyDazzle Co. All Rights Reserved.</div>
+    </div>`;
+    const done = to => { try { sessionStorage.setItem('dd_intro', '1'); } catch (e) { /* ignore */ } if (to) ctx.go(to); else { homeMain(page, ctx); ctx.relayout && ctx.relayout(); } };
+    page.querySelector('.dd-skip').onclick = () => { ctx.sfx.click(); done(); };
+    page.querySelector('.dd-ienter').onclick = () => { ctx.sfx.click(); done(); };
+    page.querySelector('.dd-lowbw').onclick = () => done('/sitemap');
+    page.querySelector('.dd-getflash').onclick = () => ctx.alert('You already have <b>Flash Player 6</b> installed!<br><br>Click <b>OK</b> to continue.');
+    ctx.sparkles(['#ff3399', '#fff', '#ffff99', '#cc99ff']);
+  }
+  function homeMain(page, ctx) {
+    ctx.setTitle('DollyDazzle.com - Dress Up, Games & Sparkle!');
     const best = k => ctx.store.get(k, 0);
     page.innerHTML = header('/') + `
-      <marquee class="dd-marq" scrollamount="4">&#9733; NEW! Ride into PONY PRANCE! &#9733; Snap photos of your looks in the Dress-Up Studio! &#9733; Which friend are YOU? Take the quiz! &#9733; Club members get the secret DISCO scene! &#9733; Biscuit says WOOF! &#9733;</marquee>
-      <div class="dd-home">
-        <div class="dd-splash">
-          <div class="dd-splash-fx">${Array.from({ length: 14 }, (_, i) => `<i style="left:${(i * 37) % 100}%;top:${(i * 53) % 90}%;animation-delay:${(i * .37) % 2.4}s">${i % 3 ? '✦' : '♥'}</i>`).join('')}</div>
+      <div class="dd-splash" data-p="0">
+        <div class="dd-panel p0">
+          <div class="dd-splash-fx">${twinkles(12)}</div>
           <div class="dd-splash-doll">${dollSVG(DAZZLE, { bg: false })}</div>
-          <div class="dd-splash-text">
-            <div class="dd-bubble">Hi! I'm <b>Dazzle</b>! &#10024;</div>
-            <h1>Welcome to my<br><span>sparkly world!</span></h1>
-            <p>Dress up dolls, play games, take quizzes and join the Club with me &amp; my BFFs!</p>
-            <button class="dd-gel big" data-go="/dressup">&#128087; Play Dress Up!</button>
-          </div>
           <div class="dd-bisc" title="Pet Biscuit!"><svg viewBox="150 322 88 76">${biscuitSVG('#ff4fa3')}</svg></div>
-        </div>
-        <div class="dd-side">
-          <div class="dd-box">
-            <h3>&#10024; What's New &#10024;</h3>
-            <ul class="dd-stars">
-              <li><b>Dress-Up Studio 2.0!</b> 60+ outfits &amp; 7 scenes</li>
-              <li><b>Snap a Photo</b> to save looks in your Closet</li>
-              <li>New game: <b data-go="/games/runway">Runway Rhythm</b></li>
-              <li>Take the <b data-go="/quiz">BFF Quiz</b>!</li>
-              <li>Biscuit learned a new trick (tap him!)</li>
-            </ul>
-          </div>
-          <div class="dd-box dd-hot">
-            <h3>&#127918; Hot Games</h3>
-            <div class="dd-hotg">
-              <div data-go="/games/pony"><span>🐴</span><b>Pony Prance</b><small>Best: ${best('hi_pony')}</small></div>
-              <div data-go="/games/cafe"><span>🧁</span><b>Cupcake Café</b><small>Best: ${best('hi_cafe')}</small></div>
-              <div data-go="/games/runway"><span>💃</span><b>Runway Rhythm</b><small>Best: ${best('hi_runway')}</small></div>
-            </div>
+          <div class="dd-splash-text">
+            <div class="dd-bubble">Hi! I'm <b>Dazzle</b>! Come play with me!</div>
+            <h1 class="dd-script">Welcome to my <span>Sparkly World!</span></h1>
+            <p>Dress up dolls, play games, take quizzes and join the Club with me &amp; my best friends!</p>
+            <button class="dd-gel big" data-go="/dressup">Play Dress Up! &raquo;</button>
           </div>
         </div>
+        <div class="dd-panel p1">
+          <div class="dd-splash-fx">${twinkles(16)}</div>
+          <div class="dd-swan">${dollSVG(SWAN, { bg: false })}</div>
+          <div class="dd-movie">
+            <div class="dd-newb">NEW! on Video &amp; DVD</div>
+            <div class="dd-mpre">DollyDazzle in</div>
+            <h1 class="dd-script">The Crystal Swan</h1>
+            <p>A magical ballet of friendship, feathers &amp; sparkle! Coming Fall 2003.</p>
+            <button class="dd-gel" data-go="/games/runway">Play the movie game! &raquo;</button>
+            <button class="dd-gel lav" data-go="/movies">Watch the trailer</button>
+          </div>
+        </div>
+        <div class="dd-panel p2">
+          <div class="dd-splash-fx">${twinkles(12)}</div>
+          <h1 class="dd-script">Play Games!</h1>
+          <div class="dd-pgames">
+            <div data-go="/games/pony">${ic('pony', 70)}<b>Pony Prance</b><span class="dd-new">NEW!</span></div>
+            <div data-go="/games/cafe">${ic('cupcake', 70)}<b>Cupcake Caf&eacute;</b></div>
+            <div data-go="/games/runway">${ic('heel', 70)}<b>Runway Rhythm</b></div>
+          </div>
+        </div>
+        <div class="dd-pdots">${[0, 1, 2].map(i => `<button data-i="${i}">${i + 1}</button>`).join('')}</div>
       </div>
-      <div class="dd-friendsrow">
-        <h3>&#128150; Meet the DollyDazzle Friends &#128150;</h3>
-        <div class="dd-fr">${FRIENDS.map(f => `<div class="dd-fcard" data-go="/friends" style="--fc:${f.color}">${portrait(f.o)}<b>${f.name}</b><small>${f.tag}</small></div>`).join('')}</div>
+      <div class="dd-promos">
+        <div class="dd-box">${tbar('Hot Games')}
+          <table class="dd-hotg">
+            <tr data-go="/games/pony"><td>${ic('pony', 24)}</td><td><u>Pony Prance</u><br><small>Best: ${best('hi_pony')}</small></td></tr>
+            <tr data-go="/games/cafe"><td>${ic('cupcake', 24)}</td><td><u>Cupcake Caf&eacute;</u><br><small>Best: ${best('hi_cafe')}</small></td></tr>
+            <tr data-go="/games/runway"><td>${ic('heel', 24)}</td><td><u>Runway Rhythm</u><br><small>Best: ${best('hi_runway')}</small></td></tr>
+          </table>
+        </div>
+        <div class="dd-box dd-memb" data-go="/club">${tbar('DollyDazzle Club', 'lav')}
+          ${ic('bow', 40)}<div class="dd-memb-t">Become a Member,<br><b>it's FREE!</b></div>
+          <p>Get your own sparkly member card and unlock the secret Disco scene!</p>
+          <u>Click here!</u>
+        </div>
+        <div class="dd-box" data-go="/friends">${tbar('Meet the Friends')}
+          <div class="dd-fr">${FRIENDS.map(f => `<div class="dd-fcard" style="--fc:${f.color}">${portrait(f.o)}<b>${f.name}</b></div>`).join('')}</div>
+          <u>Click here!</u>
+        </div>
+        <div class="dd-box">${tbar("What's New", 'lav')}
+          <ul class="dd-stars">
+            <li><b>Dress-Up Studio 2.0!</b> 60+ outfits</li>
+            <li>Snap photos for your <u data-go="/closet">Closet</u></li>
+            <li><u data-go="/quiz">Which friend are YOU?</u> <span class="dd-new">NEW!</span></li>
+            <li>Biscuit learned a trick (tap him!)</li>
+          </ul>
+        </div>
       </div>
       ${foot(ctx, true)}`;
+    const splash = page.querySelector('.dd-splash');
+    let cur = 0, auto = true;
+    const show = i => { cur = i; splash.dataset.p = i; splash.querySelectorAll('.dd-pdots button').forEach((b, k) => b.classList.toggle('on', k === i)); };
+    show(0);
+    splash.querySelector('.dd-pdots').onclick = e => { const b = e.target.closest('button'); if (!b) return; auto = false; ctx.sfx.click(); show(+b.dataset.i); };
+    ctx.interval(() => { if (auto) show((cur + 1) % 3); }, 6000);
+    page.querySelector('.dd-pgames').onclick = () => ctx.sfx.click();
     const bisc = page.querySelector('.dd-bisc');
     bisc.onclick = () => {
       ctx.sfx.tone(520, .08, { type: 'square', vol: .1 }); ctx.sfx.tone(380, .12, { type: 'square', vol: .1, delay: .1 });
       bisc.classList.remove('hop'); void bisc.offsetWidth; bisc.classList.add('hop');
-      burst(page.querySelector('.dd-splash'), bisc.offsetLeft + 40, bisc.offsetTop + 20, 6, ['♥'], ['#ff4fa3', '#ff8fd0']);
+      burst(page.querySelector('.dd-panel.p0'), bisc.offsetLeft + 30, bisc.offsetTop + 10, 6, ['♥'], ['#ff3399', '#ff99cc']);
     };
     const doll = page.querySelector('.dd-splash-doll');
     doll.onclick = () => { ctx.sfx.sparkle(); doll.classList.remove('twirl'); void doll.offsetWidth; doll.classList.add('twirl'); };
-    ctx.sparkles(['#ff4fa3', '#fff', '#ffd84a', '#c77dff']);
+    ctx.sparkles(['#ff3399', '#fff', '#ffff99', '#cc99ff']);
+  }
+
+  /* =========================================================
+     MOVIES / ACTIVITIES / PARENTS
+     ========================================================= */
+  function movies(page, ctx) {
+    ctx.setTitle('DollyDazzle.com - Movies');
+    page.innerHTML = header('/movies') + `<div class="dd-pagewrap">
+      <div class="dd-ptitle"><h2 class="dd-gif">DollyDazzle Movies</h2><span class="dd-psub">Sparkly stories on Video &amp; DVD!</span></div>
+      <div class="dd-mrow">
+        <div class="dd-poster">
+          <div class="dd-splash-fx">${twinkles(14)}</div>
+          <div class="dd-poster-doll">${dollSVG(SWAN, { bg: false })}</div>
+          <div class="dd-poster-t"><small>DollyDazzle in</small><b class="dd-script">The Crystal Swan</b><i>Fall 2003</i></div>
+        </div>
+        <div class="dd-box dd-mtxt">${tbar('The Crystal Swan')}
+          <p>When an enchanted swan glides onto Sparkle Lake, <b>Dazzle</b> discovers she is really a princess under a spell! With help from Rosie, Marisol, Kiki and a very brave puppy named Biscuit, Dazzle must dance the <b>Moonlight Ballet</b> before the last star fades...</p>
+          <p class="dd-mfeat"><b>DVD Special Features:</b> sing-along, dance lessons, printable crown, and a secret sparkle game!</p>
+          <div class="dd-mbtns">
+            <button class="dd-gel dd-trailer">&#9654; Watch the trailer</button>
+            <button class="dd-gel lav" data-go="/games/runway">Play the movie game! &raquo;</button>
+          </div>
+        </div>
+      </div></div>${foot(ctx)}`;
+    const lines = ['Once upon a time... on Sparkle Lake...', 'one girl had a secret...', 'she was a SWAN PRINCESS!', 'DollyDazzle in The Crystal Swan', 'Coming to Video & DVD Fall 2003!'];
+    page.querySelector('.dd-trailer').onclick = () => {
+      const w = popup(ctx, 'The Crystal Swan - Trailer (56k)', `<div class="dd-tlr on"></div><p class="dd-tlrc">Now playing: crystalswan_trailer_56k.swf</p>`, 360);
+      const tl = w.body.querySelector('.dd-tlr');
+      ctx.sfx.play('E5 G5 B5 E6:2 D6 B5 G5:2', { tempo: 240, type: 'triangle', vol: .08 });
+      let i = 0; tl.textContent = lines[0];
+      const id = setInterval(() => { i++; if (!tl.isConnected) { clearInterval(id); return; } tl.textContent = lines[i % lines.length]; }, 1600);
+      ctx.cleanup(() => clearInterval(id));
+    };
+    ctx.sparkles(['#ff3399', '#fff', '#ffff99', '#cc99ff']);
+  }
+  const ACTS = [
+    ['/quiz', 'quiz', 'Which Friend Are You?', 'Answer 6 super-secret questions and find your DollyDazzle BFF match!'],
+    ['/closet', 'purse', 'My Closet', 'All the looks you snapped in the Dress-Up Studio. Wear them again!'],
+    ['/friends', 'heart', 'Meet the Friends', 'Get to know Dazzle, Rosie, Marisol, Kiki and Biscuit the puppy.'],
+    ['/dressup', 'dress', 'Dress-Up Studio', 'Mix &amp; match 60+ outfits, hairstyles and scenes. Snap a photo!'],
+    ['/movies', 'star', 'Crystal Swan Fun', 'Watch the trailer for the brand-new DollyDazzle movie!'],
+    ['/club', 'bow', 'Join the Club', 'Become a member, it\'s FREE! Make your own member card.']
+  ];
+  // Dazzle's Room: an illustrated image map with unlabeled hotspots (labels show in the status bar)
+  function roomSVG() {
+    const O = 'stroke="#000" stroke-width="2" stroke-linejoin="round"';
+    let h = `<rect width="600" height="210" fill="#ffccee"/>`;
+    for (let y = 14, r = 0; y < 160; y += 26, r++) for (let x = r % 2 ? 13 : 0; x < 610; x += 26) h += `<path d="${heartD(x, y, 9)}" fill="#ffb3dd"/>`;
+    h += `<rect y="160" width="600" height="50" fill="#cc99ff"/><rect y="157" width="600" height="5" fill="#fff" ${O}/>`;
+    // window (movies: look at the stars)
+    h += `<g class="dd-hs" data-go="/movies" data-status="Look out the window... a movie is coming!"><rect x="20" y="20" width="110" height="90" fill="#330066" ${O}/>` +
+      [[40, 40], [70, 32], [104, 50], [52, 76], [96, 88], [116, 30]].map(([x, y]) => `<path d="${sparkD(x, y, 5)}" fill="#ffff99"/>`).join('') +
+      `<path d="M106,60 A14,14 0 1 0 120,80 A11,11 0 1 1 106,60Z" fill="#ffff99"/><path d="M75 20 V110 M20 65 H130" stroke="#fff" stroke-width="4"/><rect x="20" y="20" width="110" height="90" fill="none" ${O}/>` +
+      `<path d="M12,14 Q30,60 18,118 L10,118Z M138,14 Q120,60 132,118 L140,118Z" fill="#ff66cc" ${O}/></g>`;
+    // picture frames (friends)
+    h += `<g class="dd-hs" data-go="/friends" data-status="Photos of my best friends!">` + FRIENDS.map((f, i) => `<rect x="${160 + i * 36}" y="${24 + (i % 2) * 12}" width="30" height="34" fill="${f.color}" ${O}/><circle cx="${175 + i * 36}" cy="${38 + (i % 2) * 12}" r="7" fill="#ffe0cc" stroke="#000"/><path d="M${168 + i * 36},${52 + (i % 2) * 12} Q${175 + i * 36},${44 + (i % 2) * 12} ${182 + i * 36},${52 + (i % 2) * 12}Z" fill="#fff"/>`).join('') + `</g>`;
+    // bookshelf (quiz)
+    h += `<g class="dd-hs" data-go="/quiz" data-status="My diary has a secret quiz!"><rect x="170" y="80" width="130" height="76" fill="#ffe0a0" ${O}/><path d="M170 118 H300" stroke="#000" stroke-width="2"/>` +
+      ['#ff3399', '#33ccff', '#ffcc00', '#9966ff', '#33cc66', '#ff6633'].map((c, i) => `<rect x="${178 + i * 18}" y="${86 + (i % 2) * 4}" width="14" height="${30 - (i % 2) * 4}" fill="${c}" stroke="#000"/>`).join('') +
+      `<rect x="180" y="124" width="40" height="28" fill="#ff66cc" stroke="#000"/><path d="${heartD(200, 138, 14)}" fill="#fff"/><text x="258" y="146" font-family="Arial Black,Arial" font-weight="bold" font-size="24" fill="#9966ff" stroke="#000" text-anchor="middle">?</text></g>`;
+    // vanity mirror (dress up)
+    h += `<g class="dd-hs" data-go="/dressup" data-status="My vanity mirror - time to dress up!"><ellipse cx="372" cy="70" rx="40" ry="50" fill="#ff99cc" ${O}/><ellipse cx="372" cy="70" rx="30" ry="40" fill="#ccf2ff" ${O}/><path d="M354 50 L366 40 M352 66 L378 42" stroke="#fff" stroke-width="4"/>` +
+      `<rect x="322" y="118" width="100" height="14" fill="#fff" ${O}/><rect x="332" y="132" width="10" height="40" fill="#fff" ${O}/><rect x="402" y="132" width="10" height="40" fill="#fff" ${O}/><circle cx="346" cy="112" r="6" fill="#ff3399" stroke="#000"/><rect x="384" y="102" width="8" height="16" fill="#cc99ff" stroke="#000"/></g>`;
+    // wardrobe (closet)
+    h += `<g class="dd-hs" data-go="/closet" data-status="My closet - all my saved looks!"><rect x="446" y="18" width="94" height="150" fill="#fff" ${O}/><path d="M493 18 V168" stroke="#000" stroke-width="2"/><circle cx="486" cy="96" r="4" fill="#ffcc00" stroke="#000"/><circle cx="500" cy="96" r="4" fill="#ffcc00" stroke="#000"/>` +
+      `<path d="${heartD(470, 50, 20)}" fill="#ff66cc" stroke="#000"/><path d="${heartD(516, 50, 20)}" fill="#ff66cc" stroke="#000"/></g>`;
+    // computer (games)
+    h += `<g class="dd-hs" data-go="/games" data-status="My computer - play games!"><rect x="40" y="134" width="80" height="58" fill="#e8e8e0" ${O}/><rect x="48" y="141" width="64" height="40" fill="#33ccff" ${O}/><path d="${heartD(80, 160, 16)}" fill="#ff3399"/><rect x="30" y="192" width="100" height="10" fill="#e8e8e0" ${O}/></g>`;
+    // club bow on a gift box
+    h += `<g class="dd-hs" data-go="/club" data-status="A present for Club members!"><rect x="550" y="150" width="40" height="40" fill="#cc99ff" ${O}/><rect x="566" y="150" width="8" height="40" fill="#ff3399" stroke="#000"/><path d="M570 150 L552 138 L552 156Z M570 150 L588 138 L588 156Z" fill="#ff3399" ${O}/></g>`;
+    // rug + Biscuit
+    h += `<ellipse cx="300" cy="190" rx="110" ry="16" fill="#ff99cc" stroke="#000" stroke-width="2"/><g transform="translate(150 98) scale(.62)">${biscuitSVG('#ff3399')}</g>`;
+    return `<svg viewBox="0 0 600 210" class="dd-room">${h}</svg>`;
+  }
+  function activities(page, ctx) {
+    ctx.setTitle("DollyDazzle.com - Dazzle's Room");
+    page.innerHTML = header('/activities') + `<div class="dd-pagewrap">
+      <div class="dd-roomwrap"><div class="dd-roomside"><h2 class="dd-gif">Dazzle's Room</h2><p>Click on things in my room to explore!</p><p class="dd-hint">&#9733; Psst! Watch the bottom of your browser to see where things go.</p></div>${roomSVG()}</div>
+      <div class="dd-acts">${ACTS.map(([p, i, t, d], k) => `<div class="dd-box dd-act2" data-go="${p}">${tbar(t, k % 2 ? 'lav' : '')}${ic(i, 30)}<p>${d}</p><u>Click here!</u></div>`).join('')}</div>
+      </div>${foot(ctx)}`;
+    page.querySelector('.dd-room').addEventListener('pointerdown', e => { if (e.target.closest('.dd-hs')) ctx.sfx.pop(); });
+    ctx.sparkles(['#ff3399', '#fff', '#ffff99', '#cc99ff']);
+  }
+  function lounge(page, ctx) {
+    ctx.setTitle('Club DollyDazzle - Members Lounge');
+    const m = ctx.store.get('club', null);
+    page.innerHTML = header('/club/lounge', 'club') + `<div class="dd-pagewrap">` + (!m ? `
+      <div class="dd-gate">${twinkles(12)}${ic('lock', 54)}
+        <h2 class="dd-gif">Members Only!</h2>
+        <p>Sorry, the <b>Members Lounge</b> is just for Club DollyDazzle members.</p>
+        <button class="dd-gel big" data-go="/club">Sign Up Now! It's FREE! &raquo;</button>
+        <p><small>Already a member? Your card is saved on <i>this</i> computer.</small></p>
+      </div>` : `
+      <div class="dd-ptitle"><h2 class="dd-gif">Members Lounge</h2><span class="dd-psub">Welcome back, <b>${esc(m.name)}</b>! &#9829;</span></div>
+      <div class="dd-lounge">
+        <div class="dd-box">${tbar('Password of the Week')}<div class="dd-pw">SPARKLEPUP</div><p>Shhh! Don't tell anyone who isn't in the Club!</p></div>
+        <div class="dd-box">${tbar('Secret Disco Scene', 'lav')}<p>The <b>Club Disco</b> scene is unlocked in the Dress-Up Studio!</p><u data-go="/dressup">Go dress up &raquo;</u></div>
+        <div class="dd-box">${tbar('Member Downloads')}<p>&#9733; DollyDazzle Desktop Wallpaper (800x600)<br>&#9733; Sparkle Screensaver (Win98/ME/XP)<br>&#9733; Buddy Icons</p><u class="dd-dl">Download now!</u></div>
+      </div>`) + `</div>${foot(ctx)}`;
+    const dl = page.querySelector('.dd-dl');
+    if (dl) dl.onclick = () => ctx.alert('<b>Coming soon!</b><br><br>Our wallpapers and screensavers are still being made. Check back in a few weeks!');
+    ctx.sparkles(['#cc99ff', '#fff', '#ff99cc']);
+  }
+  function sitemap(page, ctx) {
+    ctx.setTitle('DollyDazzle.com - Site Map');
+    page.innerHTML = header('') + `<div class="dd-pagewrap"><div class="dd-ptitle"><h2 class="dd-gif">Site Map</h2><span class="dd-psub">Everything on DollyDazzle.com (text-only version)</span></div>
+      <div class="dd-box dd-smap">${tbar('All Pages')}<ul>
+        <li><u data-go="/">DollyDazzle.com Main Page</u></li>
+        <li><u data-go="/games">Game Zone</u><ul><li><u data-go="/games/pony">Pony Prance</u></li><li><u data-go="/games/cafe">Cupcake Caf&eacute;</u></li><li><u data-go="/games/runway">Runway Rhythm</u></li></ul></li>
+        <li><u data-go="/dressup">Dress-Up Studio</u><ul><li><u data-go="/closet">My Closet</u></li></ul></li>
+        <li><u data-go="/movies">Movies</u><ul><li><u data-go="/movies">The Crystal Swan</u></li></ul></li>
+        <li><u data-go="/club">Club DollyDazzle</u><ul><li><u data-go="/club">Join / My Card</u></li><li><u data-go="/club/lounge">Members Lounge</u> <small>(members only)</small></li></ul></li>
+        <li><u data-go="/activities">Activities (Dazzle's Room)</u><ul><li><u data-go="/quiz">Which Friend Are You? Quiz</u></li><li><u data-go="/friends">Meet the Friends</u></li></ul></li>
+        <li><u data-go="/guestbook">Guestbook</u></li><li><u data-go="/parents">For Parents</u></li><li><u data-go="/help">Help</u></li>
+      </ul></div></div>${foot(ctx)}`;
+  }
+  const GB_SEED = [['Kaylee, age 9', 'I LOVE this site!!! Dazzle is sooo pretty. Biscuit is the cutest puppy EVER!!! :)'], ['ashley_k', 'pony prance is my favorite game. my high score is 1260!!!'], ['Brittany', 'can u add more dresses plz? and a mermaid scene!! &lt;3'], ['jess (8)', 'I got Rosie on the quiz!! Im a DREAMER'], ['Mia', 'hi to all my friends from Mrs. Parker\'s class!!!']];
+  function guestbook(page, ctx) {
+    ctx.setTitle('DollyDazzle.com - Guestbook');
+    const draw = () => {
+      const mine = ctx.store.get('gb', []);
+      page.querySelector('.dd-gbl').innerHTML = mine.concat(GB_SEED.map(([n, m]) => ({ n, m, seed: 1 }))).map(e => `<div class="dd-gbe"><b>${e.seed ? e.n : esc(e.n)}</b> wrote:<br>${e.seed ? e.m : esc(e.m)}</div>`).join('');
+    };
+    page.innerHTML = header('') + `<div class="dd-pagewrap"><div class="dd-ptitle"><h2 class="dd-gif">Sign our Guestbook!</h2><span class="dd-psub">Tell us what you think of DollyDazzle.com!</span></div>
+      <div class="dd-gb">
+        <div class="dd-box">${tbar('Sign the Guestbook')}<table class="dd-form"><tr><th>Name:</th><td><input class="dd-in dd-gbn" maxlength="16"></td></tr>
+          <tr><th>Message:</th><td><textarea class="dd-in dd-gbm" maxlength="120" rows="3"></textarea></td></tr></table>
+          <p><small>Don't write your last name, address or phone number!</small></p><button class="dd-gel dd-gbs">Sign it! &raquo;</button></div>
+        <div class="dd-box">${tbar('Messages', 'lav')}<div class="dd-scroll dd-gbl"></div></div>
+      </div></div>${foot(ctx)}`;
+    draw();
+    page.querySelector('.dd-gbs').onclick = () => {
+      const n = page.querySelector('.dd-gbn').value.trim(), m = page.querySelector('.dd-gbm').value.trim();
+      if (!n || !m) { ctx.sfx.error(); ctx.alert('Please fill in your name AND a message!'); return; }
+      const l = ctx.store.get('gb', []); l.unshift({ n: n.slice(0, 16), m: m.slice(0, 120) }); ctx.store.set('gb', l.slice(0, 20));
+      page.querySelector('.dd-gbn').value = ''; page.querySelector('.dd-gbm').value = '';
+      ctx.sfx.coin(); ctx.toast('Thanks for signing our Guestbook! &#9829;'); draw();
+    };
+  }
+  function help(page, ctx) {
+    ctx.setTitle('DollyDazzle.com - Help');
+    page.innerHTML = header('') + `<div class="dd-pagewrap"><div class="dd-ptitle"><h2 class="dd-gif">Help</h2><span class="dd-psub">Having trouble?</span></div>
+      <div class="dd-box dd-uc">${tbar('Under Construction')}<div class="dd-ucsign"><b>UNDER CONSTRUCTION</b></div>
+        <p>Sorry! This section is <b>coming soon!</b> Our Help pages are still being built by our elves.</p>
+        <p>In the meantime, try the <u data-go="/sitemap">Site Map</u> or <u class="dd-f-mail">E-mail the Webmaster</u>.</p>
+        <p><u data-go="/">&laquo; Back to Main Page</u></p></div></div>${foot(ctx)}`;
+  }
+  function parents(page, ctx) {
+    ctx.setTitle('DollyDazzle.com - For Parents');
+    page.innerHTML = header('/parents') + `<div class="dd-pagewrap">
+      <div class="dd-ptitle"><h2 class="dd-gif">For Parents</h2><span class="dd-psub">Information for moms, dads &amp; grown-ups</span></div>
+      <div class="dd-box dd-ptext">${tbar('A Note to Parents', 'lav')}
+        <p>Welcome to <b>DollyDazzle.com</b>! Our site is designed for girls ages 4 and up, with games, dress-up activities and creative play that encourage imagination and friendship.</p>
+        <p><b>Privacy:</b> DollyDazzle.com does not collect any personal information. Club member cards and saved looks are stored only on <i>this computer</i>. We never ask your child for an e-mail address, phone number or home address.</p>
+        <p><b>Sounds:</b> Many games play music. You can turn sounds off with the Sound button at the bottom of the browser window.</p>
+        <p><b>System requirements:</b> 800x600 screen or larger, Flash Player 5 or higher, 56k modem or faster. Best viewed with sound ON!</p>
+        <p>Questions? Write to the DollyDazzle Fun Team, P.O. Box 2003, Sparkle Valley.</p>
+        <p class="dd-pback"><u data-go="/">&laquo; Back to DollyDazzle.com</u></p>
+      </div></div>${foot(ctx)}`;
   }
 
   /* =========================================================
@@ -643,20 +929,20 @@
       <div class="dd-studio">
         <div class="dd-stagebox"><div class="dd-doll"></div><div class="dd-camflash"></div><div class="dd-itemname"></div></div>
         <div class="dd-actions">
-          <button class="dd-act" data-a="rand"><i>🎲</i>Random</button>
-          <button class="dd-act" data-a="undo"><i>↩️</i>Undo</button>
-          <button class="dd-act" data-a="reset"><i>✨</i>Reset</button>
-          <button class="dd-act dd-snap" data-a="snap"><i>📸</i>Snap a Photo!</button>
-          <button class="dd-act dd-closetb" data-go="/closet"><i>👛</i>Closet <b class="dd-cn">${closetN()}</b></button>
+          <button class="dd-act" data-a="rand">${ic('dice', 18)}Random</button>
+          <button class="dd-act" data-a="undo">${ic('undo', 18)}Undo</button>
+          <button class="dd-act" data-a="reset">${ic('spark', 18)}Reset</button>
+          <button class="dd-act dd-snap" data-a="snap">${ic('camera', 22)}<span>Snap a Photo!</span></button>
+          <button class="dd-act dd-closetb" data-go="/closet">${ic('purse', 18)}Closet <b class="dd-cn">${closetN()}</b></button>
         </div>
         <div class="dd-wardrobe">
-          <div class="dd-tabs">${CATS.map(c => `<button class="dd-tab" data-k="${c.k}"><i>${c.icon}</i>${c.label}</button>`).join('')}</div>
+          <div class="dd-tabs">${CATS.map(c => `<button class="dd-tab" data-k="${c.k}">${c.label}</button>`).join('')}</div>
           <div class="dd-items"></div>
           <div class="dd-colors"></div>
         </div>
       </div>
       <div class="dd-under">
-        <div class="dd-tip">&#9733; <b>Tip:</b> Pick a category tab, tap an item, then tap a color! Hit <b>Snap a Photo!</b> to save your look to your Closet. Your look also walks the catwalk in <u data-go="/games/runway">Runway Rhythm</u>!</div>
+        <div class="dd-tip"><b class="dd-new">TIP!</b> Pick a category tab, tap an item, then tap a color! Hit <b>Snap a Photo!</b> to save your look to your Closet. Your look also walks the catwalk in <u data-go="/games/runway">Runway Rhythm</u>!</div>
       </div>
       ${foot(ctx)}`;
     const dollEl = page.querySelector('.dd-doll'), stageBox = page.querySelector('.dd-stagebox');
@@ -669,7 +955,7 @@
         burst(stageBox, stageBox.clientWidth / 2 + rnd(-40, 40), rnd(60, 200), 6);
       }
     }
-    function showName(t) { nameEl.textContent = '✨ ' + t + ' ✨'; nameEl.classList.remove('pop'); void nameEl.offsetWidth; nameEl.classList.add('pop'); }
+    function showName(t) { nameEl.textContent = '★ ' + t + ' ★'; nameEl.classList.remove('pop'); void nameEl.offsetWidth; nameEl.classList.add('pop'); }
     function activeIdx(k) { return k === 'skin' ? o.skin : o[k].s; }
     function drawTabs() { page.querySelectorAll('.dd-tab').forEach(b => b.classList.toggle('on', b.dataset.k === cat)); }
     function drawItems() {
@@ -679,13 +965,13 @@
       for (let i = 0; i < n; i++) {
         const sel = i === cur && !(wearingDress && (cat === 'top' || cat === 'bottom'));
         const locked = cat === 'bg' && i === DISCO && !isMember(ctx);
-        html += `<button class="dd-item ${sel ? 'on' : ''} ${locked ? 'locked' : ''}" data-i="${i}" title="${NAMES[cat][i]}">${thumbSVG(cat, i, o)}${locked ? '<b class="dd-lock">🔒</b>' : ''}<small>${NAMES[cat][i]}</small></button>`;
+        html += `<button class="dd-item ${sel ? 'on' : ''} ${locked ? 'locked' : ''}" data-i="${i}" title="${NAMES[cat][i]}">${thumbSVG(cat, i, o)}${locked ? `<b class="dd-lock">${ic('lock', 22)}</b>` : ''}<small>${NAMES[cat][i]}</small></button>`;
       }
       itemsEl.innerHTML = html;
     }
     function drawColors() {
       const c = CATS.find(x => x.k === cat);
-      if (!c.colors) { colorsEl.innerHTML = `<span class="dd-clabel">${cat === 'skin' ? 'Everyone is beautiful! &#128150;' : 'Pick a place to pose! &#128248;'}</span>`; return; }
+      if (!c.colors) { colorsEl.innerHTML = `<span class="dd-clabel">${cat === 'skin' ? '&#9829; Everyone is beautiful! &#9829;' : '&#9733; Pick a place to pose! &#9733;'}</span>`; return; }
       colorsEl.innerHTML = `<span class="dd-clabel">Colors:</span>` + c.colors.map((col, i) => `<button class="dd-sw ${o[cat].c === i ? 'on' : ''}" data-c="${i}" style="--sw:${col}"></button>`).join('');
     }
     function save() { ctx.store.set('outfit', o); }
@@ -766,19 +1052,19 @@
   function closet(page, ctx) {
     ctx.setTitle('DollyDazzle.com - My Closet');
     page.innerHTML = header('/closet') + `<div class="dd-pagewrap">
-      <div class="dd-ptitle"><h2>&#128091; My Closet</h2><span class="dd-psub">All your snapped looks live here! Tap <b>Wear</b> to put an outfit back on.</span></div>
+      <div class="dd-ptitle"><h2 class="dd-gif">My Closet</h2><span class="dd-psub">All your snapped looks live here! Tap <b>Wear</b> to put an outfit back on.</span></div>
       <div class="dd-closet"></div></div>${foot(ctx)}`;
     const grid = page.querySelector('.dd-closet');
     function draw() {
       const list = ctx.store.get('closet', []);
       if (!list.length) {
-        grid.innerHTML = `<div class="dd-empty"><div class="dd-empty-doll">${dollSVG(DEFAULT, { bg: false })}</div><div><h3>Your closet is empty!</h3><p>Go to the Dress-Up Studio, make a fabulous look and tap <b>📸 Snap a Photo!</b></p><button class="dd-gel big" data-go="/dressup">&#128087; Start Dressing Up</button></div></div>`;
+        grid.innerHTML = `<div class="dd-empty"><div class="dd-empty-doll">${dollSVG(DEFAULT, { bg: false })}</div><div><h3 class="dd-gif">Your closet is empty!</h3><p>Go to the <u data-go="/dressup">Dress-Up Studio</u>, make a fabulous look and tap <b>Snap a Photo!</b></p><button class="dd-gel big" data-go="/dressup">${ic('dress', 18)} Start Dressing Up</button></div></div>`;
         return;
       }
       grid.innerHTML = list.map((it, i) => `<div class="dd-photo" style="--r:${(i % 3 - 1) * 2}deg">
           <div class="dd-photo-img">${dollSVG(it.o)}</div>
-          <div class="dd-photo-cap">${esc(it.n)}<small>${new Date(it.t).toLocaleDateString()}</small></div>
-          <div class="dd-photo-btns"><button class="dd-gel sm" data-w="${i}" title="Wear Again">&#128087; Wear</button><button class="dd-del" data-d="${i}" title="Delete">&#128465;</button></div>
+          <div class="dd-photo-cap">${esc(it.n)}<small>${(d => (d.getMonth() + 1) + '/' + d.getDate() + '/2003')(new Date(it.t))}</small></div>
+          <div class="dd-photo-btns"><button class="dd-gel sm" data-w="${i}" title="Wear Again">&#9829; Wear</button><button class="dd-del" data-d="${i}" title="Delete">X</button></div>
         </div>`).join('');
     }
     grid.onclick = e => {
@@ -800,17 +1086,29 @@
   /* =========================================================
      FRIENDS
      ========================================================= */
+  const FACTS = [['March 3', 'Hot Pink', 'Biscuit (puppy)', 'Pop Star'], ['May 21', 'Lavender', 'Clover (bunny)', 'Artist'], ['August 9', 'Sunny Orange', 'Splash (goldfish)', 'Pro Surfer'], ['November 30', 'Electric Blue', 'Byte (robot pup)', 'Inventor']];
+  function friendPopup(ctx, i) {
+    const f = FRIENDS[i], fa = FACTS[i];
+    const w = popup(ctx, f.name + "'s Profile - DollyDazzle.com", `<div class="dd-prof" style="--fc:${f.color}">
+      <div class="dd-prof-img">${dollSVG(f.o)}</div>
+      <div><div class="dd-pophead" style="color:${f.color}">${f.name}</div><b>${f.tag}</b>
+      <p>${f.bio}</p>
+      <div class="dd-facts"><b>&#9733; Fun Facts &#9733;</b><br>Birthday: ${fa[0]}<br>Fave color: ${fa[1]}<br>Pet: ${fa[2]}<br>Dream job: ${fa[3]}<br>Loves: ${f.likes}</div>
+      <button class="dd-gel sm dd-wearit">${ic('dress', 14)} Wear her look!</button></div></div>`, 400);
+    w.body.querySelector('.dd-wearit').onclick = () => { w.close(); ctx.store.set('outfit', f.o); ctx.sfx.sparkle(); ctx.go('/dressup'); };
+  }
   function friends(page, ctx) {
     ctx.setTitle('DollyDazzle.com - Meet the Friends');
-    page.innerHTML = header('') + `<div class="dd-pagewrap">
-      <div class="dd-ptitle"><h2>&#128150; Meet the Friends</h2><span class="dd-psub">Four BFFs, one puppy, and a whole lotta sparkle!</span></div>
-      <div class="dd-friends">${FRIENDS.map((f, i) => `<div class="dd-friend" style="--fc:${f.color}">
-        <div class="dd-friend-img">${dollSVG(f.o)}</div>
-        <div class="dd-friend-txt"><h3>${f.emoji} ${f.name}</h3><em>${f.tag}</em><p>${f.bio}</p><p class="dd-likes"><b>Loves:</b> ${f.likes}</p>
-        <button class="dd-gel sm" data-wear="${i}">&#128087; Wear her look!</button></div></div>`).join('')}</div></div>${foot(ctx)}`;
-    page.querySelector('.dd-friends').onclick = e => {
-      const b = e.target.closest('[data-wear]'); if (!b) return;
-      ctx.store.set('outfit', FRIENDS[+b.dataset.wear].o); ctx.sfx.sparkle(); ctx.go('/dressup');
+    page.innerHTML = header('/friends') + `<div class="dd-pagewrap">
+      <div class="dd-ptitle"><h2 class="dd-gif">Meet the Friends</h2><span class="dd-psub">Four BFFs, one puppy, and a whole lotta sparkle!</span></div>
+      <div class="dd-lineup">${twinkles(14)}${FRIENDS.map((f, i) => `<div class="dd-lu" data-f="${i}" data-status="${f.name} - ${f.tag}">${dollSVG(f.o, { bg: false })}</div>`).join('')}
+        <div class="dd-lu dd-lu-b" data-bisc="1" data-status="Biscuit the puppy"><svg viewBox="150 322 88 76">${biscuitSVG('#ff4fa3')}</svg></div></div>
+      <p class="dd-clickhint">&#9733; Click on a character to learn more! &#9733; <small>(opens in a new window)</small></p>
+      </div>${foot(ctx)}`;
+    page.querySelector('.dd-lineup').onclick = e => {
+      const d = e.target.closest('[data-f]');
+      if (d) { friendPopup(ctx, +d.dataset.f); return; }
+      if (e.target.closest('[data-bisc]')) { ctx.sfx.tone(520, .08, { type: 'square', vol: .1 }); ctx.sfx.tone(380, .12, { type: 'square', vol: .1, delay: .1 }); popup(ctx, "Biscuit's Profile - DollyDazzle.com", `<div class="dd-pophead">Biscuit</div><p>Dazzle's fluffy puppy! He loves belly rubs, squeaky bones and riding in Dazzle's purse.</p><div class="dd-facts"><b>&#9733; Fun Facts &#9733;</b><br>Tricks: Sit, Spin, High-Five<br>Fave snack: Peanut butter biscuits<br>Says: WOOF!</div>`); }
     };
     ctx.sparkles();
   }
@@ -835,9 +1133,9 @@
     function intro() {
       box.innerHTML = `<div class="dd-qintro">
         <div class="dd-qfaces">${FRIENDS.map(f => `<div style="--fc:${f.color}">${portrait(f.o)}</div>`).join('')}</div>
-        <div><h2>Which DollyDazzle Friend Are You?</h2><p>Answer 6 super-secret questions to find your BFF match!</p>
+        <div class="dd-qtxt"><h2 class="dd-gif">Which DollyDazzle Friend Are You?</h2><p>Answer 6 super-secret questions to find your BFF match! <span class="dd-new">NEW!</span></p>
         ${prev != null ? `<p class="dd-prev">Last time you were <b>${FRIENDS[prev].name}</b>!</p>` : ''}
-        <button class="dd-gel big dd-qstart">&#128150; Start the Quiz!</button></div></div>`;
+        <button class="dd-gel big dd-qstart">&#9829; Start the Quiz! &#9829;</button></div></div>`;
       box.querySelector('.dd-qstart').onclick = () => { ctx.sfx.pop(); qi = 0; scores = [0, 0, 0, 0]; ask(); };
     }
     function ask() {
@@ -863,12 +1161,12 @@
       ctx.award('quiz', '💖', 'BFF Match! (took the Friend Quiz)');
       box.innerHTML = `<div class="dd-result" style="--fc:${f.color}">
         <div class="dd-result-img">${dollSVG(f.o)}</div>
-        <div class="dd-result-txt"><small>&#10024; Your DollyDazzle BFF match is... &#10024;</small><h2>${f.emoji} ${f.name}! ${f.emoji}</h2><em>${f.tag}</em>
+        <div class="dd-result-txt"><small>&#9733; Your DollyDazzle BFF match is... &#9733;</small><h2 class="dd-gif">${f.name}!</h2><em>${f.emoji} ${f.tag} ${f.emoji}</em>
         <p>${f.quiz}</p>
         <div class="dd-meter">${FRIENDS.map((g, i) => `<div><span>${g.name}</span><b><i style="width:${Math.round(scores[i] / QUIZ.length * 100)}%;background:${g.color}"></i></b><em>${Math.round(scores[i] / QUIZ.length * 100)}%</em></div>`).join('')}</div>
-        <div class="dd-rbtns"><button class="dd-gel sm" data-wear="1">&#128087; Wear ${f.name}'s look</button><button class="dd-gel sm lav dd-share">&#128140; Send to a friend</button><button class="dd-gel sm lav dd-again">&#8635; Retake</button></div></div></div>`;
+        <div class="dd-rbtns"><button class="dd-gel sm" data-wear="1">${ic('dress', 14)} Wear ${f.name}'s look</button><button class="dd-gel sm lav dd-share">&#9993; Send to a friend</button><button class="dd-gel sm lav dd-again">&#8635; Retake</button></div></div></div>`;
       box.querySelector('[data-wear]').onclick = () => { ctx.store.set('outfit', f.o); ctx.go('/dressup'); };
-      box.querySelector('.dd-share').onclick = () => { ctx.sfx.imMsg(); ctx.toast(`&#128140; You sent "I got <b>${f.name}</b>!!" to all your buddies!`); };
+      box.querySelector('.dd-share').onclick = () => { ctx.sfx.imMsg(); ctx.toast(`&#9993; You sent "I got <b>${f.name}</b>!!" to all your buddies!`); };
       box.querySelector('.dd-again').onclick = () => { ctx.sfx.click(); qi = 0; scores = [0, 0, 0, 0]; ask(); };
     }
     intro();
@@ -909,15 +1207,15 @@
     ctx.setTitle('DollyDazzle.com - The DollyDazzle Club');
     const saved = ctx.store.get('club', null);
     const m = saved ? { ...saved } : { name: '', color: 0, av: 0 };
-    page.innerHTML = header('/club') + `<div class="dd-pagewrap dd-club">
+    page.innerHTML = header('/club', 'club') + `<div class="dd-pagewrap dd-club">
       <div class="dd-clubform dd-box">
-        <h2>&#127872; ${saved ? 'Your Club Card' : 'Join the Club!'} &#127872;</h2>
-        <label>Your name:<input class="dd-in" maxlength="14" placeholder="Type your name..." value="${esc(m.name)}"></label>
-        <div class="dd-lbl">Favorite color:</div>
-        <div class="dd-ccols">${CLUBCOL.map((c, i) => `<button class="dd-sw ${i === m.color ? 'on' : ''}" data-c="${i}" style="--sw:${c}" title="${CLUBCOL_N[i]}"></button>`).join('')}</div>
-        <div class="dd-lbl">Pick your avatar:</div>
-        <div class="dd-avs">${[0, 1, 2, 3, 4].map(i => `<button class="dd-av ${i === m.av ? 'on' : ''}" data-av="${i}">${avatarSVG(i)}<small>${i === 4 ? 'Biscuit' : FRIENDS[i].name}</small></button>`).join('')}</div>
-        <button class="dd-gel big dd-join">${saved ? '&#128190; Save My Card' : '&#128150; Join the Club!'}</button>
+        ${tbar(saved ? 'Your Club Card' : "Become a Member, it's FREE!")}
+        <table class="dd-form">
+          <tr><th>Name:</th><td><input class="dd-in" maxlength="14" placeholder="Type your name..." value="${esc(m.name)}"></td></tr>
+          <tr><th>Color:</th><td><div class="dd-ccols">${CLUBCOL.map((c, i) => `<button class="dd-sw ${i === m.color ? 'on' : ''}" data-c="${i}" style="--sw:${c}" title="${CLUBCOL_N[i]}"></button>`).join('')}</div></td></tr>
+          <tr><th>BFF:</th><td><div class="dd-avs">${[0, 1, 2, 3, 4].map(i => `<button class="dd-av ${i === m.av ? 'on' : ''}" data-av="${i}">${avatarSVG(i)}<small>${i === 4 ? 'Biscuit' : FRIENDS[i].name}</small></button>`).join('')}</div></td></tr>
+        </table>
+        <button class="dd-gel big dd-join">${saved ? '&#9733; Save My Card &#9733;' : '&#9829; Join the Club! &#9829;'}</button>
       </div>
       <div class="dd-clubright">
         <div class="dd-cardwrap"></div>
@@ -926,7 +1224,7 @@
     const wrap = page.querySelector('.dd-cardwrap'), inp = page.querySelector('.dd-in');
     const draw = () => { wrap.innerHTML = cardHTML(m); };
     const perks = () => {
-      page.querySelector('.dd-perks').innerHTML = `<h3>&#11088; Club Perks &#11088;</h3><ul class="dd-stars">
+      page.querySelector('.dd-perks').innerHTML = `${tbar('Club Perks')}<ul class="dd-stars">
           <li>Secret <b>Club Disco</b> scene in Dress-Up${isMember(ctx) ? ' <b class="dd-unl">UNLOCKED!</b>' : ''}</li>
           <li>Your very own glossy member card</li>
           <li>Password of the week: <b>${isMember(ctx) ? 'SPARKLEPUP' : '??????'}</b></li>
@@ -955,8 +1253,8 @@
       ctx.sfx.win(); ctx.confetti(70);
       const c = wrap.querySelector('.dd-card'); c.classList.add('stamp');
       ctx.award('club', '🎀', 'DollyDazzle Club Member');
-      if (first) ctx.timeout(() => ctx.alert('Welcome to the DollyDazzle Club, <b>' + esc(m.name) + '</b>! &#128150;<br><br>You unlocked the secret <b>Club Disco</b> scene in the Dress-Up Studio!'), 900);
-      else ctx.toast('&#128190; Card saved!');
+      if (first) ctx.timeout(() => ctx.alert('Welcome to the DollyDazzle Club, <b>' + esc(m.name) + '</b>! &#9829;<br><br>You unlocked the secret <b>Club Disco</b> scene in the Dress-Up Studio!'), 900);
+      else ctx.toast('&#9733; Card saved!');
     };
     draw();
     ctx.sparkles();
@@ -966,32 +1264,39 @@
      GAMES HUB
      ========================================================= */
   const GAMES = [
-    { id: 'pony', title: 'Pony Prance', emoji: '🐴', desc: 'Gallop through Sparkle Valley! Jump fences, collect hearts, and don\'t look back.', key: 'hi_pony', bg: 'linear-gradient(#ffb6e1,#ffe3c4)' },
-    { id: 'cafe', title: 'Cupcake Café', emoji: '🧁', desc: 'Bake sweet cupcakes for hungry customers before they lose their patience!', key: 'hi_cafe', bg: 'linear-gradient(#ffe0f0,#fff6d6)' },
-    { id: 'runway', title: 'Runway Rhythm', emoji: '💃', desc: 'Tap to the beat and strike a pose on the catwalk in your own look!', key: 'hi_runway', bg: 'linear-gradient(#4a1670,#b03a9a)' }
+    { id: 'pony', title: 'Pony Prance', icon: 'pony', desc: 'Gallop through Sparkle Valley! Jump fences, collect hearts, and don\'t look back.', key: 'hi_pony' },
+    { id: 'cafe', title: 'Cupcake Café', icon: 'cupcake', desc: 'Bake sweet cupcakes for hungry customers before they lose their patience!', key: 'hi_cafe' },
+    { id: 'runway', title: 'Runway Rhythm', icon: 'heel', desc: 'Tap to the beat and strike a pose on the catwalk in your own look!', key: 'hi_runway' }
   ];
   function games(page, ctx) {
     ctx.setTitle('DollyDazzle.com - Games');
-    page.innerHTML = header('/games') + `<div class="dd-pagewrap">
-      <div class="dd-ptitle"><h2>&#127918; DollyDazzle Games</h2><span class="dd-psub">Play, win stickers, beat your high score!</span></div>
-      <div class="dd-games">${GAMES.map(g => `<div class="dd-gcard ${g.id}" data-go="/games/${g.id}">
-        <div class="dd-gart" style="background:${g.bg}"><span class="dd-gemo">${g.emoji}</span><span class="dd-gsp a">✦</span><span class="dd-gsp b">♥</span><span class="dd-gsp c">✧</span></div>
-        <h3>${g.title}</h3><p>${g.desc}</p>
-        <div class="dd-gfoot"><span>&#127942; Best: <b>${ctx.store.get(g.key, 0)}</b></span><button class="dd-gel sm">&#9654; Play!</button></div>
+    page.innerHTML = header('/games', 'games') + `<div class="dd-pagewrap">
+      <div class="dd-ptitle"><h2 class="dd-gif">DollyDazzle Games</h2><span class="dd-psub">Play, win stickers, beat your high score! <span class="dd-new">3 GAMES!</span></span></div>
+      <div class="dd-games">${GAMES.map(g => `<div class="dd-gcard dd-box ${g.id}" data-go="/games/${g.id}">${tbar(g.title)}
+        <div class="dd-gart ${g.id}">${ic(g.icon, 64, 'dd-gemo')}<span class="dd-gsp a">&#10022;</span><span class="dd-gsp b">&#9829;</span><span class="dd-gsp c">&#10023;</span></div>
+        <p>${g.desc}</p>
+        <div class="dd-gfoot"><span>High Score: <b>${ctx.store.get(g.key, 0)}</b></span><button class="dd-gel">&#9654; PLAY!</button></div>
       </div>`).join('')}</div></div>${foot(ctx)}`;
+    let ld = '1';
+    try { ld = sessionStorage.getItem('dd_gload'); sessionStorage.setItem('dd_gload', '1'); } catch (e) { /* ignore */ }
+    if (!ld) {
+      const ov = document.createElement('div'); ov.className = 'dd-loading';
+      ov.innerHTML = '<b>Loading Game Zone...</b><div class="dd-ibar"><i></i></div><small>Please wait</small>';
+      page.querySelector('.dd-wrap').appendChild(ov); ctx.timeout(() => ov.remove(), 1100);
+    }
     ctx.sparkles();
   }
 
   function gamePage(page, ctx, cfg) {
     ctx.setTitle('DollyDazzle.com - ' + cfg.title);
-    page.innerHTML = header('/games') + `<div class="dd-gamewrap">
+    page.innerHTML = header('/games/' + cfg.id, 'games') + `<div class="dd-gamewrap">
       <div class="dd-flashhost"></div>
-      <div class="dd-ginfo dd-box"><h3>${cfg.emoji} ${cfg.title}</h3><p>${cfg.how}</p>
-        <div class="dd-ghi">&#127942; High Score<b>${ctx.store.get(cfg.key, 0)}</b></div>
-        <div class="dd-gst"><b>Sticker:</b> ${cfg.sticker}</div>
-        <button class="dd-gel sm lav" data-go="/games">&#8592; All Games</button></div>
+      <div class="dd-ginfo dd-box">${tbar('How to Play')}<p>${cfg.how}</p>
+        <div class="dd-ghi">HIGH SCORE<b>${ctx.store.get(cfg.key, 0)}</b></div>
+        <div class="dd-gst"><b>Win a Sticker:</b> ${cfg.sticker}</div>
+        <button class="dd-gel sm lav" data-go="/games">&laquo; All Games</button></div>
     </div>${foot(ctx)}`;
-    ctx.flash(page.querySelector('.dd-flashhost'), { width: 640, height: 400, title: cfg.title, bg: cfg.bg, color: cfg.color || '#fff', playLabel: 'Click to Play!' })
+    ctx.flash(page.querySelector('.dd-flashhost'), { width: 640, height: 400, title: cfg.title, bg: cfg.bg, color: cfg.color || '#fff', playLabel: 'CLICK TO PLAY!' })
       .then(stage => cfg.run(stage, ctx, v => { const el = page.querySelector('.dd-ghi b'); if (el) el.textContent = v; }));
   }
 
@@ -1017,28 +1322,53 @@
     for (let i = 0; i < n * 2; i++) { const a = -Math.PI / 2 + rot + i * Math.PI / n, d = i % 2 ? r : R; g.lineTo(x + Math.cos(a) * d, y + Math.sin(a) * d); }
     g.closePath();
   }
+  // 2003-Flash UI: chunky cartoon fonts, hard outlines, hard drop shadows, beveled buttons
+  const FH = "'Luckiest Guy', Impact, 'Arial Black', sans-serif";
+  const FB = "'Comic Neue', 'Comic Sans MS', Arial, sans-serif";
   function txt(g, s, x, y, o = {}) {
-    g.font = o.font || '700 20px Fredoka, sans-serif'; g.textAlign = o.align || 'center'; g.textBaseline = o.base || 'middle';
+    g.font = o.font || `700 20px ${FB}`; g.textAlign = o.align || 'center'; g.textBaseline = o.base || 'middle';
     if (o.stroke) { g.lineJoin = 'round'; g.lineWidth = o.lw || 5; g.strokeStyle = o.stroke; g.strokeText(s, x, y); }
     g.fillStyle = o.fill || '#fff'; g.fillText(s, x, y);
   }
+  // "GIF" title text: hard offset shadow + black outline
+  function gifTxt(g, s, x, y, size, fill, o = {}) {
+    g.font = `${size}px ${FH}`; g.textAlign = o.align || 'center'; g.textBaseline = 'middle'; g.lineJoin = 'round';
+    const lw = Math.max(3, size * .14), d = Math.max(2, Math.round(size * .07));
+    g.lineWidth = lw; g.strokeStyle = o.shadow || '#660066'; g.strokeText(s, x + d, y + d); g.fillStyle = o.shadow || '#660066'; g.fillText(s, x + d, y + d);
+    if (o.halo) { g.lineWidth = lw + 6; g.strokeStyle = o.halo; g.strokeText(s, x, y); }
+    g.lineWidth = lw; g.strokeStyle = '#000'; g.strokeText(s, x, y);
+    g.fillStyle = fill; g.fillText(s, x, y);
+  }
   function gelBtn(g, b, label, c1, c2, fs = 22, pulse = 0) {
+    const x = Math.round(b.x), y = Math.round(b.y), w = b.w, h = b.h, pr = b.press > 0 ? 2 : 0;
     g.save();
-    if (pulse) { const k = 1 + Math.sin(pulse * 6) * .04; g.translate(b.x + b.w / 2, b.y + b.h / 2); g.scale(k, k); g.translate(-(b.x + b.w / 2), -(b.y + b.h / 2)); }
-    g.fillStyle = 'rgba(0,0,0,.2)'; rr(g, b.x, b.y + 4, b.w, b.h, b.h / 2); g.fill();
-    const gr = g.createLinearGradient(0, b.y, 0, b.y + b.h); gr.addColorStop(0, c1); gr.addColorStop(1, c2);
-    g.fillStyle = gr; rr(g, b.x, b.y, b.w, b.h, b.h / 2); g.fill();
-    g.lineWidth = 3; g.strokeStyle = '#fff'; g.stroke();
-    g.fillStyle = 'rgba(255,255,255,.45)'; rr(g, b.x + 10, b.y + 4, b.w - 20, b.h * .38, b.h * .19); g.fill();
-    txt(g, label, b.x + b.w / 2, b.y + b.h / 2 + 2, { font: `700 ${fs}px Fredoka, sans-serif`, stroke: 'rgba(0,0,0,.25)', lw: 4 });
+    g.fillStyle = '#000'; g.fillRect(x + 4, y + 4, w, h);
+    g.translate(pr, pr);
+    g.fillStyle = c1; g.fillRect(x, y, w, h / 2);
+    g.fillStyle = c2; g.fillRect(x, y + h / 2, w, h / 2);
+    // bevel: light top-left, dark bottom-right
+    g.fillStyle = 'rgba(255,255,255,.75)'; g.fillRect(x + 3, y + 3, w - 6, 3); g.fillRect(x + 3, y + 3, 3, h - 6);
+    g.fillStyle = 'rgba(0,0,0,.28)'; g.fillRect(x + 3, y + h - 6, w - 6, 3); g.fillRect(x + w - 6, y + 3, 3, h - 6);
+    g.lineWidth = 3; g.strokeStyle = pulse && Math.floor(pulse * 3) % 2 ? '#ffff00' : '#000'; g.strokeRect(x, y, w, h);
+    g.font = `${fs}px ${FH}`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.lineJoin = 'round';
+    g.lineWidth = 5; g.strokeStyle = '#000'; g.strokeText(label, x + w / 2, y + h / 2 + 2);
+    g.fillStyle = '#fff'; g.fillText(label, x + w / 2, y + h / 2 + 2);
     g.restore();
   }
   function panel(g, x, y, w, h) {
-    g.fillStyle = 'rgba(80,0,60,.25)'; rr(g, x, y + 6, w, h, 22); g.fill();
-    const gr = g.createLinearGradient(0, y, 0, y + h); gr.addColorStop(0, '#fff'); gr.addColorStop(1, '#ffe3f3');
-    g.fillStyle = gr; rr(g, x, y, w, h, 22); g.fill(); g.lineWidth = 4; g.strokeStyle = '#ff7fc0'; g.stroke();
-    g.setLineDash([6, 6]); g.lineWidth = 2; g.strokeStyle = '#ffb3dc'; rr(g, x + 8, y + 8, w - 16, h - 16, 16); g.stroke(); g.setLineDash([]);
+    g.fillStyle = '#000'; g.fillRect(x + 6, y + 6, w, h);
+    g.fillStyle = '#fff'; g.fillRect(x, y, w, h);
+    for (let yy = y + 4; yy < y + h; yy += 8) { g.fillStyle = '#ffe6f2'; g.fillRect(x + 4, yy, w - 8, 4); }
+    g.lineWidth = 4; g.strokeStyle = '#000'; g.strokeRect(x, y, w, h);
+    g.lineWidth = 3; g.strokeStyle = '#ff3399'; g.strokeRect(x + 6, y + 6, w - 12, h - 12);
+    txt(g, '© 2003 DollyDazzle Fun Co.', x + w - 12, y + h - 13, { align: 'right', font: `700 10px Verdana, Arial, sans-serif`, fill: '#cc6699' });
   }
+  function hudBox(g, x, y, w, h, fill = '#fff') {
+    g.fillStyle = '#000'; g.fillRect(x + 3, y + 3, w, h);
+    g.fillStyle = fill; g.fillRect(x, y, w, h);
+    g.lineWidth = 2; g.strokeStyle = '#000'; g.strokeRect(x, y, w, h);
+  }
+  const copy = (g, W, H, c = '#fff') => txt(g, '© 2003 DollyDazzle Fun Co.  v1.2', W - 8, H - 10, { align: 'right', font: '10px Verdana, Arial, sans-serif', fill: c });
   function particles() {
     const list = [];
     return {
@@ -1064,11 +1394,12 @@
     const W = 640, H = 400, GY = 338;
     const cv = mkCanvas(stage, W, H), g = cv.getContext('2d'), sfx = ctx.sfx;
     let mode = 'title', t = 0, best = ctx.store.get('hi_pony', 0), newBest = false, overT = 0;
-    let P, speed, dist, bonus, hearts, lives, obs, items, nextObs, nextItem, inv, shake, score, pops;
+    let P, speed, dist, bonus, hearts, lives, obs, items, nextObs, nextItem, inv, shake, score, pops, pt;
     const fx = particles();
     const clouds = Array.from({ length: 6 }, (_, i) => ({ x: i * 140 + rnd(0, 60), y: rnd(26, 120), s: rnd(.7, 1.3) }));
-    const AGAIN = { x: 220, y: 286, w: 200, h: 56 };
-    function reset() { P = { x: 140, y: GY, vy: 0, j: 0 }; speed = 270; dist = 0; bonus = 0; hearts = 0; lives = 3; obs = []; items = []; nextObs = 520; nextItem = 220; inv = 0; shake = 0; score = 0; newBest = false; pops = []; }
+    const AGAIN = { x: 210, y: 258, w: 220, h: 60 };
+    // gentle start for phones: slow speed for ~30s, wide gaps, no wide fences until later
+    function reset() { P = { x: 140, y: GY, vy: 0, j: 0 }; speed = 235; dist = 0; bonus = 0; hearts = 0; lives = 3; obs = []; items = []; nextObs = 760; nextItem = 220; inv = 0; shake = 0; score = 0; newBest = false; pops = []; pt = 0; }
     reset();
     function start() { reset(); mode = 'play'; sfx.play('C5 E5 G5 C6:2', { tempo: 420, type: 'square', vol: .08 }); }
     function jump() {
@@ -1094,16 +1425,17 @@
       if (mode === 'play') jump(); else if (mode === 'title' || overT > .6) start();
     });
     function update(dt) {
-      speed = Math.min(680, speed + 9 * dt);
+      pt += dt;
+      speed = Math.min(660, speed + (pt < 30 ? 2.5 : 9) * dt);
       const dx = speed * dt; dist += dx;
       P.vy += 2200 * dt; P.y += P.vy * dt;
       if (P.y >= GY) { if (P.vy > 400) fx.add(P.x - 10, GY, 6, ['#f2dcb5', '#fff'], 'dot', .6); P.y = GY; P.vy = 0; P.j = 0; }
       inv = Math.max(0, inv - dt); shake = Math.max(0, shake - dt);
       nextObs -= dx;
       if (nextObs <= 0) {
-        const wide = dist > 7000 && Math.random() < .3;
+        const wide = pt > 45 && Math.random() < .3;
         obs.push(Math.random() < .55 ? { k: 'fence', x: W + 20, w: wide ? 78 : 36, h: 46 } : { k: 'hay', x: W + 20, w: 48, h: 36 });
-        nextObs = speed * .8 + 150 + Math.random() * 340;
+        nextObs = speed * .8 + 150 + Math.random() * 340 + (pt < 30 ? 220 : pt < 60 ? 90 : 0);
       }
       nextItem -= dx;
       if (nextItem <= 0) {
@@ -1114,14 +1446,14 @@
       for (const o of obs) o.x -= dx;
       for (const it of items) it.x -= dx;
       obs = obs.filter(o => o.x + o.w > -30); items = items.filter(i => i.x > -30 && !i.got);
-      const hb = { x: P.x - 30, y: P.y - 58, w: 60, h: 52 };
+      const hb = { x: P.x - 24, y: P.y - 52, w: 46, h: 42 }; // forgiving hitbox
       for (const o of obs) {
         if (o.hit) continue;
-        const ob = { x: o.x + 6, y: GY - o.h + 8, w: o.w - 12, h: o.h - 8 };
+        const ob = { x: o.x + 9, y: GY - o.h + 12, w: o.w - 18, h: o.h - 12 };
         if (hb.x < ob.x + ob.w && hb.x + hb.w > ob.x && hb.y < ob.y + ob.h && hb.y + hb.h > ob.y) {
           o.hit = true;
           if (inv <= 0) {
-            lives--; inv = 1.4; shake = .35; sfx.hit();
+            lives--; inv = 1.8; shake = .35; sfx.hit();
             fx.add(o.x + o.w / 2, GY - o.h, 14, ['#fff', '#e8c07a', '#ff9ccc'], 'dot');
             pops.push({ x: P.x, y: P.y - 90, s: 'Oops!', c: '#ff4f7a', t: 0 });
             if (lives <= 0) { over(); return; }
@@ -1130,7 +1462,7 @@
       }
       for (const it of items) {
         const iy = it.y + Math.sin(t * 4 + it.ph) * 5;
-        if (Math.hypot(it.x - (P.x + 8), iy - (P.y - 42)) < 40) {
+        if (Math.hypot(it.x - (P.x + 8), iy - (P.y - 42)) < 52) {
           it.got = true;
           if (it.k === 'star') { bonus += 50; sfx.sparkle(); pops.push({ x: it.x, y: iy - 20, s: '+50', c: '#ffb800', t: 0 }); fx.add(it.x, iy, 14, ['#ffd84a', '#fff'], 'star'); }
           else { bonus += 10; hearts++; sfx.coin(); pops.push({ x: it.x, y: iy - 20, s: '+10', c: '#ff4fa3', t: 0 }); fx.add(it.x, iy, 8, ['#ff4fa3', '#ff8fd0', '#fff'], 'heart'); }
@@ -1240,9 +1572,11 @@
       }
     }
     function drawHUD() {
-      txt(g, 'Score ' + score, 16, 24, { align: 'left', font: '700 24px Fredoka, sans-serif', stroke: '#c2186b', lw: 6 });
-      txt(g, '♥ ' + hearts + '   Best ' + best, 16, 52, { align: 'left', font: '700 15px Fredoka, sans-serif', stroke: '#c2186b', lw: 4 });
-      for (let i = 0; i < 3; i++) { g.fillStyle = i < lives ? '#ff4fa3' : 'rgba(255,255,255,.6)'; cHeart(g, W - 30 - i * 34, 26, 30); g.fill(); g.strokeStyle = '#fff'; g.lineWidth = 2.5; g.stroke(); }
+      hudBox(g, 8, 8, 176, 50);
+      txt(g, 'SCORE: ' + score, 16, 23, { align: 'left', font: `20px ${FH}`, fill: '#ff3399', stroke: '#000', lw: 3 });
+      txt(g, '♥ x' + hearts + '    BEST: ' + best, 16, 45, { align: 'left', font: `700 13px ${FB}`, fill: '#660066' });
+      hudBox(g, W - 118, 8, 110, 38);
+      for (let i = 0; i < 3; i++) { g.fillStyle = i < lives ? '#ff3399' : '#ddd'; cHeart(g, W - 28 - i * 34, 28, 30); g.fill(); g.strokeStyle = '#000'; g.lineWidth = 2; g.stroke(); }
     }
     function draw() {
       g.save();
@@ -1252,27 +1586,27 @@
       drawItems();
       if (!(inv > 0 && Math.floor(t * 12) % 2)) drawPony(P.x, P.y, mode === 'play' && P.y >= GY - 1, P.y < GY - 1);
       fx.draw(g);
-      for (const p of pops) { g.globalAlpha = Math.max(0, 1 - p.t); txt(g, p.s, p.x, p.y - p.t * 40, { font: '700 22px Fredoka, sans-serif', fill: p.c, stroke: '#fff', lw: 5 }); }
+      for (const p of pops) { g.globalAlpha = Math.max(0, 1 - p.t); txt(g, p.s, p.x, p.y - Math.floor(p.t * 5) * 8, { font: `22px ${FH}`, fill: p.c, stroke: '#000', lw: 4 }); }
       g.globalAlpha = 1;
       g.restore();
       if (mode === 'play') drawHUD();
       if (mode === 'title') {
-        g.fillStyle = 'rgba(255,255,255,.35)'; g.fillRect(0, 0, W, H);
-        txt(g, 'Pony Prance', W / 2, 78, { font: '64px Lobster, Pacifico, cursive', fill: '#ff4fa3', stroke: '#fff', lw: 10 });
-        txt(g, 'Gallop through Sparkle Valley!', W / 2, 132, { font: '700 20px Fredoka, sans-serif', fill: '#8a2be2', stroke: '#fff', lw: 6 });
-        txt(g, 'TAP to jump  •  TAP AGAIN in the air to double-jump', W / 2, 166, { font: '600 17px Fredoka, sans-serif', fill: '#6a1b5a', stroke: '#fff', lw: 5 });
-        txt(g, 'Hop the fences & hay  •  Grab hearts ♥ and stars ★', W / 2, 192, { font: '600 17px Fredoka, sans-serif', fill: '#6a1b5a', stroke: '#fff', lw: 5 });
-        gelBtn(g, { x: 210, y: 216, w: 220, h: 56 }, '▶ Tap to Start!', '#ff9ad0', '#ff3d9a', 24, t);
+        g.fillStyle = '#fff'; g.fillRect(90, 112, 460, 96); g.lineWidth = 3; g.strokeStyle = '#000'; g.strokeRect(90, 112, 460, 96);
+        gifTxt(g, 'Pony Prance', W / 2, 66, 62, '#ff66cc', { halo: '#fff' });
+        txt(g, 'Gallop through Sparkle Valley!', W / 2, 130, { font: `700 19px ${FB}`, fill: '#9900cc' });
+        txt(g, 'TAP to jump • TAP AGAIN in the air to double-jump', W / 2, 158, { font: `700 16px ${FB}`, fill: '#330033' });
+        txt(g, 'Hop the fences & hay • Grab hearts ♥ and stars ★', W / 2, 184, { font: `700 16px ${FB}`, fill: '#330033' });
+        gelBtn(g, { x: 210, y: 228, w: 220, h: 56 }, '▶ START!', '#ff99cc', '#ff3399', 28, t);
+        copy(g, W, H, '#660066');
       }
       if (mode === 'over') {
-        g.fillStyle = 'rgba(80,0,60,.35)'; g.fillRect(0, 0, W, H);
-        panel(g, 150, 50, 340, 300);
-        txt(g, 'Whoa, Pony!', W / 2, 98, { font: '46px Lobster, Pacifico, cursive', fill: '#ff4fa3', stroke: '#fff', lw: 8 });
-        txt(g, 'Score: ' + score, W / 2, 152, { font: '700 32px Fredoka, sans-serif', fill: '#6a1b5a' });
-        txt(g, '♥ Hearts: ' + hearts + '     Best: ' + best, W / 2, 190, { font: '600 18px Fredoka, sans-serif', fill: '#8a4a7a' });
-        if (newBest) txt(g, '★ NEW HIGH SCORE! ★', W / 2, 228, { font: '700 22px Fredoka, sans-serif', fill: Math.floor(t * 6) % 2 ? '#ffb800' : '#ff4fa3', stroke: '#fff', lw: 5 });
-        else txt(g, score >= 1000 ? 'Pony Pro! Amazing riding!' : 'Reach 1000 for a sticker!', W / 2, 228, { font: '600 17px Fredoka, sans-serif', fill: '#b05a9a' });
-        if (overT > .6) gelBtn(g, AGAIN, '↻ Play Again', '#9df07f', '#2fb52f', 24, t);
+        panel(g, 150, 46, 340, 308);
+        gifTxt(g, 'Whoa, Pony!', W / 2, 92, 44, '#ff66cc');
+        txt(g, 'SCORE: ' + score, W / 2, 146, { font: `32px ${FH}`, fill: '#9900cc', stroke: '#000', lw: 3 });
+        txt(g, '♥ Hearts: ' + hearts + '     Best: ' + best, W / 2, 184, { font: `700 18px ${FB}`, fill: '#660066' });
+        if (newBest) txt(g, '★ NEW HIGH SCORE! ★', W / 2, 222, { font: `22px ${FH}`, fill: Math.floor(t * 4) % 2 ? '#ffcc00' : '#ff3399', stroke: '#000', lw: 4 });
+        else txt(g, score >= 1000 ? 'Pony Pro! Amazing riding!' : 'Reach 1000 for a sticker!', W / 2, 222, { font: `700 17px ${FB}`, fill: '#cc3399' });
+        if (overT > .6) gelBtn(g, AGAIN, '↻ PLAY AGAIN', '#99ff66', '#33cc00', 24, t);
       }
     }
     ctx.raf(dt => {
@@ -1354,7 +1688,8 @@
     function say(s, c) { msg = { s, c: c || '#ff4fa3', t: 0 }; }
     function newCustomer() {
       const i = ri(faces.length);
-      cust = { i, name: names[i], order: { cake: ri(3), frost: ri(4), spr: Math.random() < .25 ? -1 : ri(3), top: ri(4) }, max: Math.max(7, 16 - served * .55), x: -190, st: 'in', tt: 0 };
+      // first two orders skip sprinkles; patience starts generous and tightens slowly
+      cust = { i, name: names[i], order: { cake: ri(3), frost: ri(4), spr: served < 2 || Math.random() < .25 ? -1 : ri(3), top: ri(4) }, max: Math.max(9, 24 - served * 1.1), x: -190, st: 'in', tt: 0 };
       cust.pat = cust.max;
       sfx.tone('E6', .08, { type: 'sine', vol: .12 }); sfx.tone('C6', .12, { type: 'sine', vol: .12, delay: .1 });
     }
@@ -1430,20 +1765,21 @@
       const bob = cust.st === 'happy' ? -Math.abs(Math.sin(cust.tt * 14)) * 10 : cust.st === 'mad' ? Math.sin(cust.tt * 40) * 3 : Math.sin(t * 2) * 2;
       if (im.complete && im.naturalWidth) g.drawImage(im, cust.x, 44 + bob, 168, 196);
       if (cust.st === 'happy') { g.fillStyle = '#ff4fa3'; cHeart(g, cust.x + 140, 64 - cust.tt * 30, 22); g.fill(); }
-      if (cust.st === 'mad') txt(g, '💢', cust.x + 140, 70, { font: '28px sans-serif' });
+      if (cust.st === 'mad') txt(g, '!!', cust.x + 140, 70, { font: `34px ${FH}`, fill: '#ff0033', stroke: '#000', lw: 4 });
       if (cust.st === 'wait' || cust.st === 'in') {
         const bx = cust.x + 160, by = 46;
-        g.fillStyle = '#fff'; g.strokeStyle = '#ff9ccc'; g.lineWidth = 3;
-        rr(g, bx, by, 112, 128, 22); g.fill(); g.stroke();
+        g.fillStyle = '#fff'; g.strokeStyle = '#000'; g.lineWidth = 3;
+        rr(g, bx, by, 112, 128, 10); g.fill(); g.stroke();
         g.beginPath(); g.arc(bx - 6, by + 110, 8, 0, 7); g.fill(); g.stroke();
         g.beginPath(); g.arc(bx - 18, by + 126, 5, 0, 7); g.fill(); g.stroke();
         drawCup(g, bx + 56, by + 104, .74, cust.order);
-        txt(g, cust.order.spr < 0 ? 'no sprinkles!' : SPRN[cust.order.spr] + ' sprinkles', bx + 56, by + 120, { font: '600 10px Fredoka, sans-serif', fill: '#b05a9a' });
+        txt(g, cust.order.spr < 0 ? 'no sprinkles!' : SPRN[cust.order.spr] + ' sprinkles', bx + 56, by + 120, { font: `700 11px ${FB}`, fill: '#990066' });
         const k = clamp(cust.pat / cust.max, 0, 1);
-        g.fillStyle = '#fff'; rr(g, bx, by + 136, 112, 14, 7); g.fill(); g.strokeStyle = '#ff9ccc'; g.lineWidth = 2; g.stroke();
-        g.fillStyle = k > .5 ? '#4fd17a' : k > .25 ? '#ffb800' : '#ff4f6a'; rr(g, bx + 2, by + 138, Math.max(6, 108 * k), 10, 5); g.fill();
+        hudBox(g, bx, by + 136, 112, 14);
+        g.fillStyle = k > .5 ? '#33cc33' : k > .25 ? '#ffcc00' : '#ff3333';
+        const segs = Math.ceil(k * 10); for (let i = 0; i < segs; i++) g.fillRect(bx + 2 + i * 11, by + 138, 9, 10);
       }
-      txt(g, cust.name, cust.x + 84, 224, { font: '700 15px Fredoka, sans-serif', fill: '#fff', stroke: '#d6458f', lw: 4 });
+      txt(g, cust.name, cust.x + 84, 224, { font: `17px ${FH}`, fill: '#fff', stroke: '#000', lw: 4 });
     }
     function drawBtnIcon(b) {
       const cx = b.x + b.w / 2, cy = b.y + 25;
@@ -1462,64 +1798,68 @@
         const sel = (b.kind === 'cake' && cup.cake === b.v) || (b.kind === 'frost' && cup.frost === b.v) || (b.kind === 'spr' && cup.spr === b.v) || (b.kind === 'top' && cup.top === b.v);
         const pr = b.press > 0 ? 2 : 0;
         const [c1, c2] = KCOL[b.kind];
-        const gr = g.createLinearGradient(0, b.y, 0, b.y + b.h); gr.addColorStop(0, c1); gr.addColorStop(1, c2);
-        g.fillStyle = 'rgba(160,40,110,.18)'; rr(g, b.x, b.y + 3, b.w, b.h, 14); g.fill();
-        g.fillStyle = gr; rr(g, b.x, b.y + pr, b.w, b.h - 2, 14); g.fill();
-        g.lineWidth = sel ? 4 : 2; g.strokeStyle = sel ? '#ff3d9a' : '#fff'; g.stroke();
-        g.save(); g.translate(0, pr); drawBtnIcon(b); g.restore();
+        g.fillStyle = '#000'; g.fillRect(b.x + 3, b.y + 3, b.w, b.h - 2);
+        g.save(); g.translate(pr, pr);
+        g.fillStyle = sel ? '#ffff66' : c1; g.fillRect(b.x, b.y, b.w, (b.h - 2) / 2);
+        g.fillStyle = sel ? '#ffcc00' : c2; g.fillRect(b.x, b.y + (b.h - 2) / 2, b.w, (b.h - 2) / 2);
+        g.fillStyle = 'rgba(255,255,255,.8)'; g.fillRect(b.x + 2, b.y + 2, b.w - 4, 2); g.fillRect(b.x + 2, b.y + 2, 2, b.h - 6);
+        g.lineWidth = 2; g.strokeStyle = '#000'; g.strokeRect(b.x, b.y, b.w, b.h - 2);
+        if (sel) { g.lineWidth = 3; g.strokeStyle = '#ff0099'; g.strokeRect(b.x + 3, b.y + 3, b.w - 6, b.h - 8); }
+        drawBtnIcon(b);
         const lab = b.kind === 'cake' ? CAKEN[b.v] : b.kind === 'frost' ? FROSTN[b.v] : b.kind === 'spr' ? SPRN[b.v] : TOPN[b.v];
-        txt(g, lab, b.x + b.w / 2, b.y + b.h - 10 + pr, { font: '700 12px Fredoka, sans-serif', fill: '#7a2a5a' });
+        txt(g, lab, b.x + b.w / 2, b.y + b.h - 11, { font: `700 12px ${FB}`, fill: '#330033' });
+        g.restore();
       }
     }
     function draw() {
       drawBG();
       // plate & cupcake
-      g.fillStyle = 'rgba(0,0,0,.1)'; g.beginPath(); g.ellipse(370, 240, 70, 12, 0, 0, 7); g.fill();
-      g.fillStyle = '#fff'; g.strokeStyle = '#ffb3dc'; g.lineWidth = 3; g.beginPath(); g.ellipse(370, 234, 66, 12, 0, 0, 7); g.fill(); g.stroke();
+      g.fillStyle = '#fff'; g.strokeStyle = '#000'; g.lineWidth = 3; g.beginPath(); g.ellipse(370, 234, 66, 12, 0, 0, 7); g.fill(); g.stroke();
       const sq = 1 + Math.sin(bounce * 12) * bounce * .08;
       g.save(); g.translate(370, 232); g.scale(1 / sq, sq); drawCup(g, 0, 0, 1.3, cup); g.restore();
-      if (cup.cake < 0 && mode === 'play') txt(g, 'Tap a cake to start!', 370, 160, { font: '600 15px Fredoka, sans-serif', fill: '#c2186b', stroke: '#fff', lw: 4 });
+      if (cup.cake < 0 && mode === 'play') txt(g, '↓ Tap a cake to start! ↓', 370, 160, { font: `700 16px ${FB}`, fill: Math.floor(t * 2) % 2 ? '#ff0099' : '#9900cc', stroke: '#fff', lw: 4 });
       drawCustomer();
-      gelBtn(g, SERVE, '🧁 Serve!', '#9df07f', '#2fb52f', 26);
-      gelBtn(g, TRASH, '🗑 Toss it', '#ffb3b3', '#ff5a5a', 18);
+      gelBtn(g, SERVE, 'SERVE!', '#99ff66', '#33cc00', 30);
+      gelBtn(g, TRASH, 'TOSS IT', '#ff9999', '#ff3333', 20);
       drawButtons();
       // HUD
-      g.fillStyle = '#ff5fae'; g.fillRect(0, 0, W, 36); g.fillStyle = '#ff8cc6'; g.fillRect(0, 0, W, 12);
-      txt(g, '⏱ ' + Math.ceil(timeLeft) + 's', 14, 19, { align: 'left', font: '700 20px Fredoka, sans-serif', stroke: '#c2186b', lw: 4, fill: timeLeft < 10 && Math.floor(t * 4) % 2 ? '#ffe066' : '#fff' });
-      g.fillStyle = '#ffd84a'; g.beginPath(); g.arc(150, 18, 11, 0, 7); g.fill(); g.strokeStyle = '#c9971c'; g.lineWidth = 2; g.stroke();
-      txt(g, '$', 150, 19, { font: '700 13px Fredoka, sans-serif', fill: '#c9971c' });
-      txt(g, coins, 168, 19, { align: 'left', font: '700 20px Fredoka, sans-serif', stroke: '#c2186b', lw: 4 });
-      txt(g, 'Orders: ' + served, 300, 19, { font: '700 18px Fredoka, sans-serif', stroke: '#c2186b', lw: 4 });
-      txt(g, 'Cupcake Café', 470, 19, { font: '22px Lobster, Pacifico, cursive', stroke: '#c2186b', lw: 4 });
-      for (let i = 0; i < 3; i++) { g.fillStyle = i < lives ? '#fff' : 'rgba(255,255,255,.3)'; cHeart(g, W - 20 - i * 26, 18, 22); g.fill(); }
+      g.fillStyle = '#ff66cc'; g.fillRect(0, 0, W, 18); g.fillStyle = '#ff3399'; g.fillRect(0, 18, W, 18); g.fillStyle = '#000'; g.fillRect(0, 36, W, 2);
+      txt(g, 'TIME: ' + Math.ceil(timeLeft), 12, 19, { align: 'left', font: `19px ${FH}`, stroke: '#000', lw: 4, fill: timeLeft < 10 && Math.floor(t * 4) % 2 ? '#ffff00' : '#fff' });
+      g.fillStyle = '#ffdd00'; g.beginPath(); g.arc(150, 18, 11, 0, 7); g.fill(); g.strokeStyle = '#000'; g.lineWidth = 2; g.stroke();
+      txt(g, '$', 150, 19, { font: `700 14px ${FB}`, fill: '#000' });
+      txt(g, coins, 168, 19, { align: 'left', font: `19px ${FH}`, stroke: '#000', lw: 4 });
+      txt(g, 'ORDERS: ' + served, 296, 19, { font: `19px ${FH}`, stroke: '#000', lw: 4 });
+      txt(g, 'Cupcake Café', 470, 19, { font: `19px ${FH}`, fill: '#ffff66', stroke: '#000', lw: 4 });
+      for (let i = 0; i < 3; i++) { g.fillStyle = i < lives ? '#fff' : '#cc3388'; cHeart(g, W - 20 - i * 26, 18, 22); g.fill(); g.strokeStyle = '#000'; g.lineWidth = 1.5; g.stroke(); }
       fx.draw(g);
-      if (msg) { const k = msg.t; g.globalAlpha = clamp(2 - k, 0, 1); txt(g, msg.s, 370, 64 - Math.min(k, .3) * 20, { font: '700 22px Fredoka, sans-serif', fill: msg.c, stroke: '#fff', lw: 6 }); g.globalAlpha = 1; }
+      if (msg) { const k = msg.t; if (k < 1.6 || Math.floor(k * 8) % 2) txt(g, msg.s, 370, 64, { font: `22px ${FH}`, fill: msg.c, stroke: '#000', lw: 4 }); }
       if (mode === 'title') {
-        g.fillStyle = 'rgba(255,220,240,.82)'; g.fillRect(0, 0, W, H);
-        txt(g, 'Cupcake Café', W / 2, 70, { font: '62px Lobster, Pacifico, cursive', fill: '#ff4fa3', stroke: '#fff', lw: 10 });
-        drawCup(g, 110, 200, 1.1, { cake: 2, frost: 0, spr: 0, top: 2 });
-        drawCup(g, 530, 200, 1.1, { cake: 1, frost: 1, spr: 2, top: 3 });
-        const lines = ['Customers will think of a cupcake.', 'Tap CAKE ➜ FROSTING ➜ SPRINKLES ➜ TOPPING', 'to build it, then tap SERVE before they', 'run out of patience! 90-second shift. 3 hearts.'];
-        lines.forEach((l, i) => txt(g, l, W / 2, 128 + i * 28, { font: '600 17px Fredoka, sans-serif', fill: '#6a1b5a' }));
-        gelBtn(g, START, '▶ Open the Café!', '#ff9ad0', '#ff3d9a', 22, t);
+        for (let y = 0; y < H; y += 20) { g.fillStyle = (y / 20) % 2 ? '#ffccee' : '#ffe6f5'; g.fillRect(0, y, W, 20); }
+        gifTxt(g, 'Cupcake Café', W / 2, 62, 58, '#ff66cc', { halo: '#fff' });
+        drawCup(g, 96, 214, 1.1, { cake: 2, frost: 0, spr: 0, top: 2 });
+        drawCup(g, 544, 214, 1.1, { cake: 1, frost: 1, spr: 2, top: 3 });
+        hudBox(g, 160, 108, 320, 132);
+        const lines = ['Customers dream up a cupcake.', 'Tap CAKE → FROSTING → SPRINKLES', '→ TOPPING, then tap SERVE before', 'they run out of patience! 3 hearts.'];
+        lines.forEach((l, i) => txt(g, l, W / 2, 128 + i * 30, { font: `700 17px ${FB}`, fill: i === 1 || i === 2 ? '#9900cc' : '#330033' }));
+        gelBtn(g, START, '▶ OPEN THE CAFÉ!', '#ff99cc', '#ff3399', 24, t);
+        copy(g, W, H, '#990066');
       }
       if (mode === 'over') {
-        g.fillStyle = 'rgba(80,0,60,.4)'; g.fillRect(0, 0, W, H);
-        panel(g, 150, 30, 340, 330);
-        txt(g, endReason === 'time' ? 'Shift Over!' : 'Café Closed!', W / 2, 78, { font: '44px Lobster, Pacifico, cursive', fill: '#ff4fa3', stroke: '#fff', lw: 8 });
-        txt(g, 'Cupcakes served: ' + served, W / 2, 128, { font: '700 22px Fredoka, sans-serif', fill: '#6a1b5a' });
-        txt(g, 'Coins earned: ' + coins, W / 2, 162, { font: '700 26px Fredoka, sans-serif', fill: '#c9971c' });
-        txt(g, 'Best: ' + best, W / 2, 196, { font: '600 18px Fredoka, sans-serif', fill: '#8a4a7a' });
-        if (newBest) txt(g, '★ NEW HIGH SCORE! ★', W / 2, 236, { font: '700 22px Fredoka, sans-serif', fill: Math.floor(t * 6) % 2 ? '#ffb800' : '#ff4fa3', stroke: '#fff', lw: 5 });
-        else txt(g, served >= 10 ? 'Master baker! ♥' : 'Serve 10 in one shift for a sticker!', W / 2, 236, { font: '600 16px Fredoka, sans-serif', fill: '#b05a9a' });
-        if (overT > .6) gelBtn(g, START, '↻ Bake Again', '#9df07f', '#2fb52f', 24, t);
+        panel(g, 150, 30, 340, 336);
+        gifTxt(g, endReason === 'time' ? 'Shift Over!' : 'Café Closed!', W / 2, 74, 42, '#ff66cc');
+        txt(g, 'Cupcakes served: ' + served, W / 2, 124, { font: `700 22px ${FB}`, fill: '#660066' });
+        txt(g, 'COINS: ' + coins, W / 2, 160, { font: `30px ${FH}`, fill: '#ffcc00', stroke: '#000', lw: 4 });
+        txt(g, 'Best: ' + best, W / 2, 194, { font: `700 18px ${FB}`, fill: '#660066' });
+        if (newBest) txt(g, '★ NEW HIGH SCORE! ★', W / 2, 230, { font: `22px ${FH}`, fill: Math.floor(t * 4) % 2 ? '#ffcc00' : '#ff3399', stroke: '#000', lw: 4 });
+        else txt(g, served >= 10 ? 'Master baker! ♥' : 'Serve 10 in one shift for a sticker!', W / 2, 230, { font: `700 16px ${FB}`, fill: '#cc3399' });
+        if (overT > .6) gelBtn(g, START, '↻ BAKE AGAIN', '#99ff66', '#33cc00', 24, t);
       }
     }
     ctx.raf(dt => {
       t += dt;
       if (mode === 'play') update(dt); else if (mode === 'over') overT += dt;
       bounce = Math.max(0, bounce - dt * 2.5);
-      for (const b of btns) b.press = Math.max(0, (b.press || 0) - dt);
+      for (const b of btns.concat([SERVE, TRASH])) b.press = Math.max(0, (b.press || 0) - dt);
       if (msg) { msg.t += dt; if (msg.t > 2) msg = null; }
       fx.update(dt);
       draw();
@@ -1534,7 +1874,7 @@
     const cv = mkCanvas(stage, W, H), g = cv.getContext('2d'), sfx = ctx.sfx;
     const fx = particles();
     const COLS = ['#ff4fa3', '#ffc53d', '#4fb8ff', '#3ddc97'], POSES = ['Strike!', 'Twirl!', 'Jump!', 'Wave!'];
-    const BPM = 116, STEP = 60 / BPM / 2, LEAD = 2.2;
+    const BPM = 116, STEP = 60 / BPM / 2, LEAD = 2.2, HIT_WIN = .2;
     const A = ['E5', '-', 'A5', '-', 'G5', 'E5', '-', 'C5', 'D5', '-', 'C5', '-', 'A4', '-', 'C5', 'D5', 'E5', '-', 'G5', '-', 'C6', '-', 'B5', 'G5', 'A5', '-', 'G5', '-', 'D5', '-', '-', '-'];
     const B = ['A5', '-', 'A5', 'G5', 'E5', '-', 'E5', 'D5', 'C5', '-', 'D5', '-', 'E5', '-', 'A5', '-', 'G5', 'G5', '-', 'E5', 'C5', '-', 'D5', 'E5', 'D5', '-', 'B4', '-', 'G4', '-', '-', '-'];
     const ROOTS = ['A2', 'F2', 'C3', 'G2'];
@@ -1555,11 +1895,11 @@
     const menuMusic = () => { if (stopMenu) stopMenu(); stopMenu = sfx.loop('A4 C5 E5 C5 F4 A4 C5 A4 C4 E4 G4 E4 G4 B4 D5 B4', { tempo: 232, type: 'triangle', vol: .045 }); };
     ctx.cleanup(() => { if (stopMenu) stopMenu(); });
     menuMusic();
-    const START = { x: 210, y: 300, w: 220, h: 56 };
+    const START = { x: 210, y: 290, w: 220, h: 56 };
     function songTime() { return performance.now() / 1000 - t0; }
     function start() {
       if (stopMenu) { stopMenu(); stopMenu = null; }
-      mode = 'play'; t0 = performance.now() / 1000 + LEAD; nextStep = 0; score = 0; combo = 0; maxCombo = 0; meter = 70; failed = false;
+      mode = 'play'; t0 = performance.now() / 1000 + LEAD; nextStep = 0; score = 0; combo = 0; maxCombo = 0; meter = 75; failed = false;
       counts = { p: 0, g: 0, o: 0, m: 0 }; notes.forEach(n => n.j = null); judge = null; newBest = false;
       sfx.play('C5 G5', { tempo: 300, type: 'sine', vol: .12 });
     }
@@ -1588,8 +1928,9 @@
       const st = songTime();
       let bestN = null, bd = 1e9;
       for (const n of notes) { if (n.j || n.lane !== L) continue; const d = Math.abs(n.t - st); if (d < bd) { bd = d; bestN = n; } if (n.t - st > .5) break; }
-      if (!bestN || bd > .16) { sfx.tone(300, .03, { type: 'square', vol: .03 }); return; }
-      const kind = bd < .05 ? 'p' : bd < .1 ? 'g' : 'o';
+      // touch-friendly timing windows (a finger tap has more latency/jitter than a key)
+      if (!bestN || bd > HIT_WIN) { sfx.tone(300, .03, { type: 'square', vol: .03 }); return; }
+      const kind = bd < .06 ? 'p' : bd < .12 ? 'g' : 'o';
       bestN.j = kind; counts[kind]++;
       combo++; maxCombo = Math.max(maxCombo, combo);
       const pts = kind === 'p' ? 100 : kind === 'g' ? 70 : 40;
@@ -1602,7 +1943,7 @@
       sfx.tone(kind === 'p' ? 2400 : 1800, .05, { type: 'sine', vol: .05 });
     }
     function missNote() {
-      counts.m++; combo = 0; meter -= 5;
+      counts.m++; combo = 0; meter -= songTime() < 30 ? 3 : 5; // gentle first 30s
       judge = { s: 'MISS', c: '#ff6b8a', t: 0 };
       if (meter <= 0) { meter = 0; finish(true); }
     }
@@ -1638,8 +1979,9 @@
         g.beginPath(); g.moveTo(60 + i * 100, 0); g.lineTo(100 + sw + i * 40, 330); g.lineTo(200 + sw + i * 40, 330); g.lineTo(80 + i * 100, 0); g.closePath(); g.fill();
       }
       // sign
-      g.fillStyle = '#ff4fa3'; rr(g, 30, 14, 250, 40, 20); g.fill(); g.strokeStyle = '#fff'; g.lineWidth = 3; g.stroke();
-      txt(g, 'DollyDazzle Fashion Week', 155, 35, { font: '19px Lobster, Pacifico, cursive', fill: '#fff' });
+      g.fillStyle = '#000'; g.fillRect(34, 18, 250, 40);
+      g.fillStyle = '#ff66cc'; g.fillRect(30, 14, 250, 20); g.fillStyle = '#ff3399'; g.fillRect(30, 34, 250, 20); g.strokeStyle = '#000'; g.lineWidth = 3; g.strokeRect(30, 14, 250, 40);
+      txt(g, 'DollyDazzle Fashion Week', 155, 35, { font: `17px ${FH}`, fill: '#fff', stroke: '#000', lw: 4 });
       for (let i = 0; i < 11; i++) { g.fillStyle = (Math.floor(t * 4) + i) % 2 ? '#ffd84a' : '#fff'; g.beginPath(); g.arc(40 + i * 23, 60, 2.6, 0, 7); g.fill(); }
       // runway
       const rg = g.createLinearGradient(0, 200, 0, H); rg.addColorStop(0, '#ffb3dc'); rg.addColorStop(1, '#ff4fa3');
@@ -1661,7 +2003,7 @@
       g.fillStyle = 'rgba(0,0,0,.25)'; g.beginPath(); g.ellipse(0, -4, 50, 8, 0, 0, 7); g.fill();
       if (doll.complete && doll.naturalWidth) g.drawImage(doll, -84, -282, 168, 280);
       g.restore();
-      if (poseT > .3 && pose >= 0) txt(g, POSES[pose], 160, 90 - (1 - poseT) * 20, { font: '700 24px Fredoka, sans-serif', fill: COLS[pose], stroke: '#fff', lw: 5 });
+      if (poseT > .3 && pose >= 0) txt(g, POSES[pose], 160, 90, { font: `26px ${FH}`, fill: COLS[pose], stroke: '#000', lw: 5 });
       // audience
       g.fillStyle = '#1a0530';
       for (let i = 0; i < 9; i++) { const x = 6 + i * 36, y = 386 - (i % 2) * 6; g.beginPath(); g.arc(x, y - 8, 11, 0, 7); g.fill(); g.fillRect(x - 15, y, 30, 20); }
@@ -1684,7 +2026,7 @@
         g.fillStyle = 'rgba(255,255,255,.12)'; rr(g, x - 36, HY + 8, 72, 66, 16); g.fill();
         g.strokeStyle = COLS[L]; g.lineWidth = 3; g.stroke();
         sym(L, x, HY, 46 + padGlow[L] * 10, padGlow[L] > .1 ? COLS[L] : 'rgba(255,255,255,.15)', COLS[L]);
-        txt(g, ['◀', '▼', '▲', '▶'][L], x, HY + 50, { font: '700 18px Fredoka, sans-serif', fill: COLS[L] });
+        txt(g, ['◀', '▼', '▲', '▶'][L], x, HY + 50, { font: `700 18px ${FB}`, fill: COLS[L] });
       }
       if (mode !== 'play') return;
       for (const n of notes) {
@@ -1697,15 +2039,16 @@
       }
     }
     function drawHUD() {
-      txt(g, Math.round(score) + '', W - 12, 22, { align: 'right', font: '700 24px Fredoka, sans-serif', stroke: '#6a1a7a', lw: 5 });
-      g.fillStyle = 'rgba(255,255,255,.2)'; rr(g, 20, 70, 140, 14, 7); g.fill();
-      const mg = g.createLinearGradient(20, 0, 160, 0); mg.addColorStop(0, '#ff4fa3'); mg.addColorStop(1, '#ffd84a');
-      g.fillStyle = mg; rr(g, 20, 70, Math.max(8, 140 * meter / 100), 14, 7); g.fill();
-      txt(g, '✦ Sparkle Power', 22, 94, { align: 'left', font: '600 11px Fredoka, sans-serif', fill: '#ffd6f0' });
-      if (combo >= 3) txt(g, combo + ' combo!', 478, 54, { font: '700 22px Fredoka, sans-serif', fill: '#fff', stroke: '#ff4fa3', lw: 5 });
-      if (judge) { g.globalAlpha = clamp(1.4 - judge.t * 2, 0, 1); txt(g, judge.s, 478, 150 - judge.t * 20, { font: `700 ${30 + (1 - Math.min(judge.t * 5, 1)) * 10}px Fredoka, sans-serif`, fill: judge.c, stroke: '#3a0a50', lw: 6 }); g.globalAlpha = 1; }
+      txt(g, Math.round(score) + '', W - 12, 22, { align: 'right', font: `26px ${FH}`, fill: '#ffff66', stroke: '#000', lw: 5 });
+      // segmented "Sparkle Power" meter
+      hudBox(g, 20, 68, 144, 16, '#220033');
+      const segs = Math.ceil(meter / 100 * 14);
+      for (let i = 0; i < segs; i++) { g.fillStyle = i < 4 ? '#ff3399' : i < 9 ? '#ff99cc' : '#ffff66'; g.fillRect(22 + i * 10, 70, 8, 12); }
+      txt(g, '★ SPARKLE POWER', 22, 96, { align: 'left', font: `700 11px Verdana, Arial, sans-serif`, fill: meter < 25 && Math.floor(t * 4) % 2 ? '#ff3366' : '#ffccee' });
+      if (combo >= 3) txt(g, combo + ' COMBO!', 478, 54, { font: `22px ${FH}`, fill: '#fff', stroke: '#ff0099', lw: 5 });
+      if (judge && judge.t < .7) txt(g, judge.s, 478, 150, { font: `${judge.t < .08 ? 38 : 32}px ${FH}`, fill: judge.c, stroke: '#000', lw: 6 });
       const st = songTime();
-      if (st < 0) txt(g, st < -1 ? 'Ready...' : 'Strut!', 478, 150, { font: '700 34px Fredoka, sans-serif', fill: '#ffd84a', stroke: '#3a0a50', lw: 6 });
+      if (st < 0) txt(g, st < -1 ? 'READY...' : 'STRUT!', 478, 150, { font: `36px ${FH}`, fill: '#ffff66', stroke: '#000', lw: 6 });
       const prog = clamp(st / (TOTAL * STEP), 0, 1);
       g.fillStyle = 'rgba(255,255,255,.2)'; g.fillRect(LX, 0, W - LX, 4); g.fillStyle = '#ffd84a'; g.fillRect(LX, 0, (W - LX) * prog, 4);
     }
@@ -1715,24 +2058,26 @@
       fx.draw(g);
       if (mode === 'play') drawHUD();
       if (mode === 'title') {
-        g.fillStyle = 'rgba(30,0,50,.72)'; g.fillRect(0, 0, W, H);
-        txt(g, 'Runway Rhythm', W / 2, 62, { font: '58px Lobster, Pacifico, cursive', fill: '#ff6fc0', stroke: '#fff', lw: 9 });
+        g.fillStyle = '#1a0033'; g.fillRect(0, 0, W, H);
+        for (let i = 0; i < 40; i++) { const sx = (i * 97) % W, sy = (i * 53) % H; g.fillStyle = (i + Math.floor(t * 3)) % 3 ? '#663399' : '#ffff99'; g.fillRect(sx, sy, 3, 3); }
+        gifTxt(g, 'Runway Rhythm', W / 2, 58, 54, '#ff66cc', { shadow: '#9900cc' });
+        hudBox(g, 70, 98, 500, 124, '#330066');
         const lines = ['Tap each lane when its shape reaches the glowing line!', 'Your doll strikes a pose on every beat.', 'Miss too many and your Sparkle Power runs out!', '(She\'s wearing your latest Dress-Up look!)'];
-        lines.forEach((l, i) => txt(g, l, W / 2, 122 + i * 28, { font: '600 17px Fredoka, sans-serif', fill: i === 3 ? '#ffd84a' : '#fff' }));
-        for (let L = 0; L < 4; L++) sym(L, W / 2 - 120 + L * 80, 250, 44, COLS[L], '#fff');
-        gelBtn(g, START, '▶ Hit the Runway!', '#ff9ad0', '#ff3d9a', 22, t);
+        lines.forEach((l, i) => txt(g, l, W / 2, 116 + i * 29, { font: `700 16px ${FB}`, fill: i === 3 ? '#ffff66' : '#fff' }));
+        for (let L = 0; L < 4; L++) sym(L, W / 2 - 120 + L * 80, 256, 44, COLS[L], '#fff');
+        gelBtn(g, START, '▶ HIT THE RUNWAY!', '#ff99cc', '#ff3399', 22, t);
+        copy(g, W, H, '#cc99ff');
       }
       if (mode === 'over') {
-        g.fillStyle = 'rgba(30,0,50,.6)'; g.fillRect(0, 0, W, H);
-        panel(g, 150, 22, 340, 350);
-        txt(g, failed ? 'Wardrobe Malfunction!' : 'Show Stopper!', W / 2, 64, { font: (failed ? '34px' : '44px') + ' Lobster, Pacifico, cursive', fill: '#ff4fa3', stroke: '#fff', lw: 8 });
-        txt(g, grade, W / 2, 130, { font: '700 64px Fredoka, sans-serif', fill: { S: '#ffb800', A: '#ff4fa3', B: '#b77dff', C: '#4fb8ff', D: '#888', F: '#e0218a' }[grade], stroke: '#fff', lw: 8 });
-        txt(g, 'Score: ' + score + '    Best: ' + best, W / 2, 182, { font: '700 20px Fredoka, sans-serif', fill: '#6a1b5a' });
-        txt(g, `Perfect ${counts.p}  •  Great ${counts.g}  •  Good ${counts.o}  •  Miss ${counts.m}`, W / 2, 212, { font: '600 15px Fredoka, sans-serif', fill: '#8a4a7a' });
-        txt(g, 'Max combo: ' + maxCombo, W / 2, 236, { font: '600 15px Fredoka, sans-serif', fill: '#8a4a7a' });
-        if (newBest) txt(g, '★ NEW HIGH SCORE! ★', W / 2, 266, { font: '700 20px Fredoka, sans-serif', fill: Math.floor(t * 6) % 2 ? '#ffb800' : '#ff4fa3', stroke: '#fff', lw: 5 });
-        else txt(g, 'Get an A rank for a sticker!', W / 2, 266, { font: '600 15px Fredoka, sans-serif', fill: '#b05a9a' });
-        if (overT > .8) gelBtn(g, START, '↻ Walk Again', '#9df07f', '#2fb52f', 24, t);
+        panel(g, 150, 22, 340, 352);
+        gifTxt(g, failed ? 'Wardrobe Malfunction!' : 'Show Stopper!', W / 2, 62, failed ? 28 : 40, '#ff66cc');
+        txt(g, grade, W / 2, 124, { font: `68px ${FH}`, fill: { S: '#ffcc00', A: '#ff3399', B: '#9966ff', C: '#33aaff', D: '#999', F: '#ff0066' }[grade], stroke: '#000', lw: 6 });
+        txt(g, 'Score: ' + score + '    Best: ' + best, W / 2, 178, { font: `700 20px ${FB}`, fill: '#660066' });
+        txt(g, `Perfect ${counts.p} • Great ${counts.g} • Good ${counts.o} • Miss ${counts.m}`, W / 2, 208, { font: `700 14px ${FB}`, fill: '#993399' });
+        txt(g, 'Max combo: ' + maxCombo, W / 2, 230, { font: `700 14px ${FB}`, fill: '#993399' });
+        if (newBest) txt(g, '★ NEW HIGH SCORE! ★', W / 2, 262, { font: `21px ${FH}`, fill: Math.floor(t * 4) % 2 ? '#ffcc00' : '#ff3399', stroke: '#000', lw: 4 });
+        else txt(g, 'Get an A rank for a sticker!', W / 2, 262, { font: `700 15px ${FB}`, fill: '#cc3399' });
+        if (overT > .8) gelBtn(g, START, '↻ WALK AGAIN', '#99ff66', '#33cc00', 24, t);
       }
     }
     ctx.raf(dt => {
@@ -1740,7 +2085,7 @@
       if (mode === 'play') {
         const st = songTime();
         while (nextStep < TOTAL && nextStep * STEP < st + .12) { playStep(nextStep, Math.max(0, nextStep * STEP - st)); nextStep++; }
-        for (const n of notes) { if (!n.j && st - n.t > .16) { n.j = 'm'; missNote(); if (mode !== 'play') break; } }
+        for (const n of notes) { if (!n.j && st - n.t > HIT_WIN) { n.j = 'm'; missNote(); if (mode !== 'play') break; } }
         if (mode === 'play' && st > TOTAL * STEP + 1) finish(false);
       } else if (mode === 'over') overT += dt;
       poseT = Math.max(0, poseT - dt * 2.5);
@@ -1755,14 +2100,38 @@
   }
 
   const GAME_CFG = {
-    pony: { title: 'Pony Prance', emoji: '🐴', key: 'hi_pony', bg: 'linear-gradient(#ff9fd6,#fff0d0)', color: '#c2186b', run: runPony,
-      how: 'Tap to jump, tap again in mid-air to double-jump! Hop over fences and hay bales, collect hearts and gold stars. You get 3 bumps!', sticker: '🐴 Score 1000+' },
-    cafe: { title: 'Cupcake Café', emoji: '🧁', key: 'hi_cafe', bg: 'linear-gradient(#ffd3e8,#fff4fa)', color: '#c2186b', run: runCafe,
-      how: 'Build the cupcake each customer is dreaming of: cake, frosting, sprinkles and topping. Serve fast for bigger tips!', sticker: '🧁 Serve 10 in one shift' },
-    runway: { title: 'Runway Rhythm', emoji: '💃', key: 'hi_runway', bg: 'linear-gradient(#22063d,#6a1a7a)', color: '#ff8fd0', run: runRunway,
-      how: 'Tap the lanes as the shapes hit the line, in time with the music. Keyboard: arrow keys or D F J K.', sticker: '💃 Get an A rank' }
+    pony: { title: 'Pony Prance', key: 'hi_pony', bg: '#ff66b2', color: '#ffffff', run: runPony,
+      how: 'Tap to jump, tap again in mid-air to double-jump! Hop over fences and hay bales, collect hearts and gold stars. You get 3 bumps!', sticker: 'Score 1000+' },
+    cafe: { title: 'Cupcake Café', key: 'hi_cafe', bg: '#ffcce6', color: '#ff3399', run: runCafe,
+      how: 'Build the cupcake each customer is dreaming of: cake, frosting, sprinkles and topping. Serve fast for bigger tips!', sticker: 'Serve 10 in one shift' },
+    runway: { title: 'Runway Rhythm', key: 'hi_runway', bg: '#330066', color: '#ff99cc', run: runRunway,
+      how: 'Tap the lanes as the shapes hit the line, in time with the music. Keyboard: arrow keys or D F J K.', sticker: 'Get an A rank' }
   };
 
+  const PAGES = {
+      '/': home,
+      '/dressup': dressup,
+      '/closet': closet,
+      '/friends': friends,
+      '/quiz': quiz,
+      '/club': club,
+      '/club/lounge': lounge,
+      '/movies': movies,
+      '/activities': activities,
+      '/parents': parents,
+      '/sitemap': sitemap,
+      '/guestbook': guestbook,
+      '/help': help,
+      '/games': games,
+      '/games/*': (page, ctx) => {
+        const id = ctx.path.replace(/^\/games\/?/, '').replace(/\/.*$/, '');
+        const cfg = GAME_CFG[id];
+        if (!cfg) { games(page, ctx); return; }
+        gamePage(page, ctx, { ...cfg, id });
+      }
+  };
+  const wrapped = {};
+  for (const k in PAGES) wrapped[k] = (page, ctx) => { PAGES[k](page, ctx); wireStatus(page, ctx); };
   Web.registerSite({
     id: 'dollydazzle',
     domain: 'dollydazzle.com',
@@ -1773,20 +2142,6 @@
     stickerCount: 8,
     blurb: 'Dress up dolls, play sparkly games & join the Club!',
     keywords: 'dolls,dress up,fashion,games,pony,cupcakes,quiz,sparkle,girls,club,closet,runway,dazzle',
-    pages: {
-      '/': home,
-      '/dressup': dressup,
-      '/closet': closet,
-      '/friends': friends,
-      '/quiz': quiz,
-      '/club': club,
-      '/games': games,
-      '/games/*': (page, ctx) => {
-        const id = ctx.path.replace(/^\/games\/?/, '').replace(/\/.*$/, '');
-        const cfg = GAME_CFG[id];
-        if (!cfg) { games(page, ctx); return; }
-        gamePage(page, ctx, cfg);
-      }
-    }
+    pages: wrapped
   });
 })();

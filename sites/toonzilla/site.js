@@ -194,10 +194,25 @@
   };
   const art = (key, o, cls) => svg(ART[key](o), '0 0 100 100', cls || 'tz-art');
 
+  /* ================= SITE MAP ================= */
+  function sitemap(page, ctx) {
+    ctx.setTitle('ToonZilla.com - Site Map');
+    shell(page, ctx, '', `<h1 class="tz-ph">SITE MAP <small>Can't find something? It's all right here!</small></h1>
+      <div class="tz-smap tz-box">${bar('EVERYTHING ON TOONZILLA.COM')}<ul>
+        <li><a data-go="/">Home</a>
+          <ul><li><a data-go="/schedule">TV Schedule</a> (What's On Now)</li><li><a data-go="/video">Video Clips</a></li></ul></li>
+        <li><a data-go="/games">Games</a> <i>(games open in a new window)</i><ul>${GAMES.map(g => `<li><a data-go="/games/${g.id}">${g.name}</a></li>`).join('')}<li>Cosmo Cowpokes: Laser Lasso <i>(coming soon!)</i></li></ul></li>
+        <li><a data-go="/shows">Shows</a><ul>${SHOWS.map(sh => `<li><a data-go="/shows/${sh.id}">${sh.name}</a> - <a data-go="/shows/${sh.id}/characters">Characters</a> | <a data-go="/shows/${sh.id}/episodes">Episodes</a></li>`).join('')}</ul></li>
+        <li><a data-go="/toonmaker">Toon Maker</a><ul><li><a data-go="/gallery">Toon Gallery</a></li></ul></li>
+        <li><a data-go="/downloads">Downloads</a><ul><li>Desktop Wallpapers</li><li>SkyChat Buddy Icons</li></ul></li>
+        <li>Parents &amp; Privacy Policy</li>
+      </ul></div>`);
+  }
+
   /* ================= SHOWS ================= */
   const SHOWS = [
     { id: 'space-hamster-squad', name: 'Space Hamster Squad', c1: '#2a1460', c2: '#ffd23f', c3: '#ff5fa2', game: 'space-hamster', art: ['hamster', {}],
-      tag: 'Small paws. BIG lasers.', time: '4:00 PM',
+      tag: 'Small paws. BIG lasers.',
       desc: 'When the evil Emperor Meowzor tries to turn the galaxy into one giant scratching post, only one team of tiny heroes can stop him: the SPACE HAMSTER SQUAD! Powered by sunflower seeds and pure courage.',
       chars: [
         ['Captain Nibbles', 'hamster', {}, 'Leader of the Squad. Fearless, fluffy, and fueled by 400 sunflower seeds a day. Can fit 11 lasers in his cheeks.'],
@@ -210,7 +225,7 @@
         ['The Cat Who Came to Dinner', 'Meowzor pretends to be nice to get invited over. Nobody falls for it. Except Nibbles.'],
         ['Squad Goals', 'Season finale! The Squad must work together to beat the Mega Mothership. Bring tissues.']] },
     { id: 'robo-and-granny', name: 'Robo & Granny', c1: '#0e7f76', c2: '#ff6fb5', c3: '#ffe600', game: 'robo-bash', art: ['robot', {}],
-      tag: 'Beep boop. Eat your vegetables.', time: '4:30 PM',
+      tag: 'Beep boop. Eat your vegetables.',
       desc: 'BOLT-9 is a super-advanced battle robot. Granny Gertie is a retired roller derby champion. Together they fight evil kitchen appliances, one rolling pin at a time.',
       chars: [
         ['BOLT-9', 'robot', {}, 'A 3-ton combat robot who is scared of the vacuum. Favorite food: batteries. Favorite TV show: this one.'],
@@ -223,7 +238,7 @@
         ['Roller Derby Rumble', 'Granny comes out of retirement for one final skate. With rocket boots.'],
         ['Oil Be Home for Christmas', 'Holiday special! BOLT-9 learns the true meaning of WD-40.']] },
     { id: 'skate-rat', name: 'Skate Rat', c1: '#1a1a1a', c2: '#8be01a', c3: '#ff7a00', game: 'skate-rat', art: ['rat', {}],
-      tag: 'Grind the city. Eat the cheese.', time: '5:00 PM',
+      tag: 'Grind the city. Eat the cheese.',
       desc: 'Rizzo Ratbone is the raddest rodent in Grime City. He skates, he grinds, he steals pizza crusts. But can he win the Sewer Slam skate contest before Dumpster Dave does?',
       chars: [
         ['Rizzo Ratbone', 'rat', {}, 'Lives in a pizza box under the 5th St. bridge. Invented the "Rat-Tail Grab". Never wears his cap forwards. NEVER.'],
@@ -236,7 +251,7 @@
         ['Rat Race', 'A skate race across the whole city. Shortcut through the cheese factory? Obviously.'],
         ['Kickflip Kid', 'Lil\' Cheddar lands her first kickflip. Rizzo cries. (He says it\'s allergies.)']] },
     { id: 'noodle-express', name: 'Noodle Express', c1: '#a3121a', c2: '#ffcf33', c3: '#38f2ff', game: 'noodle-snake', art: ['snake', {}],
-      tag: '30 minutes or it\'s FREE!', time: '5:30 PM',
+      tag: '30 minutes or it\'s FREE!',
       desc: 'Noodle is the longest delivery snake in Chopstick City. Every bowl he eats makes him longer. Every delivery is an adventure. Every episode is 100% slurpable.',
       chars: [
         ['Noodle', 'snake', {}, 'A snake made entirely of ramen. Very long. Very hungry. Delivers soup faster than anyone (when he doesn\'t eat it).'],
@@ -249,7 +264,7 @@
         ['Chili Willy', 'Noodle eats the world\'s spiciest pepper and moves at the speed of sound.'],
         ['Dumpling Day Off', 'Dumpling takes a vacation. Noodle tries to do it alone. Disaster.']] },
     { id: 'cosmo-cowpokes', name: 'Cosmo Cowpokes', c1: '#14204a', c2: '#ff8a1f', c3: '#7cff4f', game: null, art: ['cowboy', {}],
-      tag: 'Yee-haw in zero gravity!', time: '6:00 PM',
+      tag: 'Yee-haw in zero gravity!',
       desc: 'Out on the Milky Way Frontier, Sheriff Tex Nebula and his robo-horse Sparky keep the space-peace. Saddle up, partner, because the asteroid belt is rough country.',
       chars: [
         ['Sheriff Tex Nebula', 'cowboy', {}, 'Fastest laser-lasso in the galaxy. Wears his hat OVER his space helmet because "rules are rules."'],
@@ -266,7 +281,7 @@
 
   /* ================= GAMES ================= */
   const GAMES = [
-    { id: 'space-hamster', name: 'Space Hamster Squad', show: 'space-hamster-squad', art: ['hamster', {}], c1: '#2a1460', c2: '#ffd23f', blurb: 'Blast through 5 waves of Kitty Kommandos and take down Emperor Meowzor\'s Mothership!', how: 'Drag anywhere to fly. Blasters auto-fire. Tap the 🧀 button for a Cheese Bomb!' },
+    { id: 'space-hamster', name: 'Space Hamster Squad', show: 'space-hamster-squad', art: ['hamster', {}], c1: '#2a1460', c2: '#ffd23f', blurb: 'Blast through 5 waves of Kitty Kommandos and take down Emperor Meowzor\'s Mothership!', how: 'Drag anywhere to fly. Blasters auto-fire. Tap the orange cheese button for a Cheese Bomb!' },
     { id: 'skate-rat', name: 'Skate Rat', show: 'skate-rat', art: ['rat', {}], c1: '#1a1a1a', c2: '#8be01a', blurb: 'Ollie, grind and kickflip across Grime City. Chain tricks for MEGA combos!', how: 'Tap the LEFT side to jump (hold = higher). Tap the RIGHT side in the air to do tricks. Land on rails to grind!' },
     { id: 'noodle-snake', name: 'Noodle Snake', show: 'noodle-express', art: ['snake', {}], c1: '#a3121a', c2: '#ffcf33', blurb: 'Slurp up noodle bowls and grow longer... but don\'t bite your own tail!', how: 'Swipe on the game OR use the big D-pad. Chili peppers = TURBO. Golden dumplings = big points!' },
     { id: 'robo-bash', name: 'Robo Bash', show: 'robo-and-granny', art: ['robot', {}], c1: '#0e7f76', c2: '#ff6fb5', blurb: 'Help Granny Gertie smash the Toastinator\'s army of evil toaster-bots!', how: 'Drag to move Granny\'s hover-skate. Tap to launch BOLT-9\'s bolt-ball. Catch the power-ups!' }
@@ -274,22 +289,31 @@
   const gameById = id => GAMES.find(g => g.id === id);
 
   /* ================= SCHEDULE ================= */
-  const SPECIALS = [
-    { name: 'Zilla\'s Toon Block', c1: '#111', c2: '#5fd13b', art: ['zilla', {}] },
-    { name: 'Midnight Rerun Marathon', c1: '#000', c2: '#b05cff', art: ['zilla', {}] },
-    { name: 'Saturday Morning Mega-Mix', c1: '#ff3cac', c2: '#fff', art: ['zilla', {}] }
-  ];
-  function slotShow(slot) {
-    const h = Math.floor(slot / 2) % 24;
-    if (h < 6) return SPECIALS[1];
-    if (slot % 9 === 4) return SPECIALS[0];
-    return SHOWS[(slot * 7 + Math.floor(slot / 3)) % SHOWS.length];
-  }
+  /* ONE schedule for the whole site: the home "Today on TZ" strip, the TV Guide
+     page, the show list and every show page all read from DAY[], so times always agree.
+     48 half-hour slots (0 = 12:00am). 12am-6am is the rerun marathon.
+     Letters: H/R/S/N/C = the five shows, Z = Zilla's Toon Block. New episodes air 4-6pm. */
+  const SPECIALS = {
+    Z: { name: 'Zilla\'s Toon Block', c1: '#000', c2: '#99ff00', art: ['zilla', {}] },
+    M: { name: 'Midnight Rerun Marathon', c1: '#000', c2: '#cc66ff', art: ['zilla', {}] }
+  };
+  const SCHED_KEY = { H: 'space-hamster-squad', R: 'robo-and-granny', S: 'skate-rat', N: 'noodle-express', C: 'cosmo-cowpokes' };
+  //                6am         9am         12pm        3pm         6pm         9pm
+  const DAY = ('MMMMMMMMMMMM' + 'NSHRCZ' + 'NSZRHC' + 'ZNSRHC' + 'ZZHRSN' + 'CZHSRN' + 'CZSHRN').split('');
+  const PRIME0 = 32, PRIME1 = 36; // 4:00pm - 6:00pm = brand-new episodes
+  function slotShow(slot) { const k = DAY[(slot + 48) % 48]; return SPECIALS[k] || showById(SCHED_KEY[k]); }
   function slotTime(slot) {
-    const h = Math.floor(slot / 2) % 24, m = slot % 2 ? '30' : '00';
+    const h = Math.floor(((slot + 48) % 48) / 2), m = slot % 2 ? '30' : '00';
     return `${h % 12 || 12}:${m}${h < 12 ? 'am' : 'pm'}`;
   }
   function nowSlot() { const d = new Date(); return d.getHours() * 2 + (d.getMinutes() >= 30 ? 1 : 0); }
+  // derive each show's air times from DAY
+  SHOWS.forEach(sh => {
+    sh.slots = DAY.map((k, i) => SCHED_KEY[k] === sh.id ? i : -1).filter(i => i >= 0);
+    sh.prime = sh.slots.find(i => i >= PRIME0 && i <= PRIME1);
+    sh.time = slotTime(sh.prime);
+    sh.reruns = sh.slots.filter(i => i !== sh.prime).map(slotTime);
+  });
 
   /* ================= ARCADE SHELL =================
      Shared by every game: canvas, title screen, high-score table w/ initials,
@@ -307,6 +331,7 @@
     return `<table class="tz-hs">${list.map((r, i) => `<tr class="${i === hi ? 'me' : ''}"><td>${i + 1}.</td><td>${esc(r[0])}</td><td>${Number(r[1]).toLocaleString()}</td></tr>`).join('')}</table>`;
   }
 
+  const CRED = '<div class="tz-cred">&copy; 2003 ToonZilla Interactive &nbsp;&bull;&nbsp; Made with FlashPlay 6</div>';
   function arcade(stage, ctx, G) {
     const W = 640, H = 400;
     stage.classList.add('site-toonzilla', 'tz-stage');
@@ -364,12 +389,12 @@
       ov.className = 'tz-ov on';
       ov.innerHTML = `<div class="tz-panel" style="--ac:${G.accent}">
         <div class="tz-pl">
-          <div class="tz-gt">${G.title}</div>
+          <div class="tz-zl">ZILLA'S ARCADE PRESENTS</div><div class="tz-gt">${G.title}</div>
           <div class="tz-help">${G.help}</div>
           <button class="tz-big tz-go">&#9654; PLAY!</button>
         </div>
         <div class="tz-pr"><div class="tz-hst">&#9733; HIGH SCORES &#9733;</div>${hsHtml(hs.list(), -1)}</div>
-      </div>`;
+      </div>${CRED}`;
       ov.querySelector('.tz-go').onclick = start;
     }
     function showOver(msg) {
@@ -383,7 +408,7 @@
           <div class="tz-entry"></div>
         </div>
         <div class="tz-pr"><div class="tz-hst">&#9733; HIGH SCORES &#9733;</div><div class="tz-hsw">${hsHtml(hs.list(), -1)}</div></div>
-      </div>`;
+      </div>${CRED}`;
       const entry = ov.querySelector('.tz-entry');
       const after = () => {
         entry.innerHTML = `<div class="tz-btns"><button class="tz-big tz-go">&#8635; PLAY AGAIN</button><button class="tz-big tz-alt" data-go="/games">ARCADE</button></div>`;
@@ -393,7 +418,7 @@
         ctx.sfx.win();
         const last = (ctx.store.get('ini', 'AAA') + 'AAA').slice(0, 3).split('');
         let cur = 0;
-        entry.innerHTML = `<div class="tz-new blink">NEW HIGH SCORE! Enter your initials:</div>
+        entry.innerHTML = `<div class="tz-nu blink">NEW HIGH SCORE! Enter your initials:</div>
           <div class="tz-ini">${[0, 1, 2].map(i => `<div class="tz-slot"><button data-i="${i}" data-d="1">&#9650;</button><b data-i="${i}">${last[i]}</b><button data-i="${i}" data-d="-1">&#9660;</button></div>`).join('')}
           <button class="tz-big tz-ok">OK!</button></div>`;
         const paint = () => entry.querySelectorAll('.tz-slot b').forEach((b, i) => { b.textContent = last[i]; b.classList.toggle('cur', i === cur); });
@@ -552,11 +577,11 @@
   ];
   function hamWave(n) {
     const q = []; let t = 0;
-    const groups = 3 + n;
+    const groups = n === 1 ? 3 : 2 + n;
     const kinds = n === 1 ? ['drone'] : n === 2 ? ['drone', 'drone', 'diver'] : n === 3 ? ['drone', 'gunner', 'diver'] : ['drone', 'diver', 'gunner', 'rock'];
     for (let i = 0; i < groups; i++) {
       const kind = i === 0 ? 'drone' : pick(kinds);
-      if (kind === 'drone') { const y = rnd(70, 330), amp = rnd(20, 60); for (let k = 0; k < 5; k++) q.push({ t: t + k * 0.28, type: 'drone', y, amp }); t += 1.7; }
+      if (kind === 'drone') { const y = rnd(70, 330), amp = rnd(20, n === 1 ? 35 : 60), cnt = n === 1 ? 4 : 5; for (let k = 0; k < cnt; k++) q.push({ t: t + k * 0.32, type: 'drone', y, amp }); t += n === 1 ? 2.4 : 1.7; }
       else if (kind === 'diver') { for (let k = 0; k < 3; k++) q.push({ t: t + k * 0.5, type: 'diver', y: rnd(50, 350) }); t += 1.9; }
       else if (kind === 'gunner') { q.push({ t, type: 'gunner', y: rnd(80, 320) }); t += 1.5; }
       else { for (let k = 0; k < 2; k++) q.push({ t: t + k * 0.8, type: 'rock', y: rnd(60, 340) }); t += 1.6; }
@@ -566,7 +591,7 @@
   function hamSpawn(s, e, diff) {
     const f = { type: e.type, x: 680, y: e.y, by: e.y, t: 0, hitT: 0, amp: e.amp || 0, ph: rnd(0, 6) };
     if (e.type === 'drone') Object.assign(f, { hp: 1, r: 14, vx: -150 * diff, pts: 100, col: '#ff5fa2' });
-    if (e.type === 'diver') Object.assign(f, { hp: 2, r: 15, vx: -200, pts: 150, col: '#ff3c5c', stop: rnd(420, 540), mode: 0 });
+    if (e.type === 'diver') Object.assign(f, { hp: 2, r: 15, vx: -170, pts: 150, col: '#ff3c5c', stop: rnd(420, 540), mode: 0 });
     if (e.type === 'gunner') Object.assign(f, { hp: 6, r: 22, vx: -120, pts: 300, col: '#b05cff', stop: rnd(500, 570), fire: 1.2, life: 11 });
     if (e.type === 'rock') Object.assign(f, { hp: 8, r: 26, vx: -80 * diff, vy: rnd(-30, 30), pts: 250, col: '#a0703a', rot: 0 });
     s.foes.push(f);
@@ -622,19 +647,20 @@
   }
   const HAM = {
     id: 'space-hamster', accent: '#ffd23f', title: 'SPACE HAMSTER SQUAD',
-    help: '<b>Drag anywhere</b> to fly Captain Nibbles &mdash; blasters fire on their own!<br>Grab <b class="y">P</b> power-ups, <b class="c">S</b> shields &amp; <b class="o">B</b> Cheese Bombs (tap the 🧀 button).<br>Survive 5 waves, then defeat <b>Emperor Meowzor!</b>',
+    help: '<b>Drag anywhere</b> to fly Captain Nibbles &mdash; blasters fire on their own!<br>Grab <b class="y">P</b> power-ups, <b class="c">S</b> shields &amp; <b class="o">B</b> Cheese Bombs (tap the orange CHEESE button).<br>Survive 5 waves, then defeat <b>Emperor Meowzor!</b>',
     defaults: [['ZIL', 30000], ['NIB', 20000], ['SQK', 12000], ['MEW', 6000], ['TOM', 2000]],
     music: [
       { notes: 'E5 - E5 G5 - E5 D5 C5 - C5 E5 - D5 C5 B4 - E5 - E5 G5 - A5 G5 E5 - D5 E5 - G5 A5 B5 -', tempo: 360, type: 'square', vol: 0.035 },
       { notes: 'A2 A3 A2 A3 A2 A3 A2 A3 F2 F3 F2 F3 G2 G3 G2 G3 A2 A3 A2 A3 A2 A3 A2 A3 F2 F3 F2 F3 G2 G3 E2 E3', tempo: 360, type: 'triangle', vol: 0.09 }
     ],
     init(g) {
-      Object.assign(g.s, { x: 110, y: 200, lives: 3, inv: 1.5, pow: 1, shield: 0, bombs: 1, fireT: 0, pb: [], eb: [], foes: [], items: [], wave: 0, loop: 0, q: [], qt: 0, boss: null, waveDelay: 1.0, drag: null, keys: {}, stars: [], planetX: 520, dead: false });
+      Object.assign(g.s, { x: 110, y: 200, lives: 3, inv: 3, pow: 1, shield: 0, bombs: 2, fireT: 0, pb: [], eb: [], foes: [], items: [], wave: 0, loop: 0, q: [], qt: 0, boss: null, waveDelay: 1.0, drag: null, keys: {}, stars: [], planetX: 520, dead: false });
       for (let i = 0; i < 90; i++) g.s.stars.push({ x: rnd(0, 640), y: rnd(0, 400), z: pick([1, 1, 2, 2, 3]) });
     },
     idle(g, dt) { const s = g.s; for (const st of s.stars) { st.x -= st.z * st.z * 30 * dt; if (st.x < 0) { st.x = 640; st.y = rnd(0, 400); } } s.y = 200 + Math.sin(g.t * 2) * 40; },
     update(g, dt) {
-      const s = g.s, diff = 1 + s.loop * 0.35 + Math.max(0, s.wave - 1) * 0.06;
+      // gentle start (wave 1 ~0.8x speed), ramps to full speed by wave 4, then harder each loop
+      const s = g.s, diff = Math.min(1, 0.8 + Math.max(0, s.wave - 1) * 0.07) + s.loop * 0.35 + Math.max(0, s.wave - 4) * 0.05;
       for (const st of s.stars) { st.x -= st.z * st.z * 30 * dt; if (st.x < 0) { st.x = 640; st.y = rnd(0, 400); } }
       s.planetX -= 6 * dt; if (s.planetX < -200) s.planetX = 840;
       if (s.dead) return;
@@ -666,7 +692,7 @@
         if (f.type === 'drone') { f.x += f.vx * dt; f.y = f.by + Math.sin(f.t * 3 + f.ph) * f.amp; }
         else if (f.type === 'diver') {
           if (f.mode === 0) { f.x += f.vx * dt; if (f.x < f.stop) { f.mode = 1; f.t = 0; } }
-          else if (f.mode === 1) { f.y += (s.y - f.y) * dt * 2; f.x += Math.sin(f.t * 60) * 0.8; if (f.t > 0.7) { f.mode = 2; const a = Math.atan2(s.y - f.y, s.x - f.x); f.vx = Math.cos(a) * 380 * diff; f.vy = Math.sin(a) * 380 * diff; g.ctx.sfx.tone(300, 0.2, { type: 'sawtooth', slide: 900, vol: 0.04 }); } }
+          else if (f.mode === 1) { f.y += (s.y - f.y) * dt * 2; f.x += Math.sin(f.t * 60) * 0.8; if (f.t > 0.7) { f.mode = 2; const a = Math.atan2(s.y - f.y, s.x - f.x); f.vx = Math.cos(a) * 300 * diff; f.vy = Math.sin(a) * 300 * diff; g.ctx.sfx.tone(300, 0.2, { type: 'sawtooth', slide: 900, vol: 0.04 }); } }
           else { f.x += f.vx * dt; f.y += f.vy * dt; if (Math.random() < 0.6) g.burst(f.x + 10, f.y, '#ff3c5c', 1, 30); }
         } else if (f.type === 'gunner') {
           if (f.x > f.stop) f.x += f.vx * dt; else { f.y += (s.y - f.y) * dt * 0.8; f.life -= dt; if (f.life < 0) f.stop = -999; }
@@ -707,8 +733,8 @@
           if (B.burst > 0) { B.burstT -= dt; if (B.burstT <= 0) { B.burstT = 0.13; B.burst--; shoot(B.x - 50, B.y, Math.atan2(s.y - B.y, s.x - B.x + 50), 260 * diff); g.ctx.sfx.tone(700, 0.05, { vol: 0.04 }); } }
           if (B.laser) {
             const L = B.laser; L.t += dt;
-            if (L.t > 0.9 && L.t < 1.7) { if (Math.abs(s.y - B.y) < 18) hamHit(g); if (Math.random() < 0.5) g.burst(rnd(0, B.x - 60), B.y + rnd(-10, 10), '#ff3c5c', 1, 60); if (L.t - dt <= 0.9) { g.shake(6, 0.8); g.ctx.sfx.noise(0.8, { filter: 'bandpass', freq: 600, sweep: 2000, vol: 0.2 }); } }
-            if (L.t > 1.7) B.laser = null;
+            if (L.t > 1.1 && L.t < 1.8) { if (Math.abs(s.y - B.y) < 14) hamHit(g); if (Math.random() < 0.5) g.burst(rnd(0, B.x - 60), B.y + rnd(-10, 10), '#ff3c5c', 1, 60); if (L.t - dt <= 1.1) { g.shake(6, 0.8); g.ctx.sfx.noise(0.8, { filter: 'bandpass', freq: 600, sweep: 2000, vol: 0.2 }); } }
+            if (L.t > 1.8) B.laser = null;
           }
         }
       }
@@ -716,7 +742,7 @@
       for (let i = s.eb.length - 1; i >= 0; i--) {
         const b = s.eb[i]; b.x += b.vx * dt; b.y += b.vy * dt;
         if (b.x < -10 || b.x > 650 || b.y < -10 || b.y > 410) { s.eb.splice(i, 1); continue; }
-        if ((b.x - s.x) ** 2 + (b.y - s.y) ** 2 < 11 * 11) { s.eb.splice(i, 1); hamHit(g); }
+        if ((b.x - s.x) ** 2 + (b.y - s.y) ** 2 < 8 * 8) { s.eb.splice(i, 1); hamHit(g); }
       }
       // player bullets vs foes / boss
       for (let i = s.pb.length - 1; i >= 0; i--) {
@@ -732,9 +758,9 @@
       }
       s.foes = s.foes.filter(f => f.hp > 0);
       // body collisions
-      for (const f of s.foes) if ((f.x - s.x) ** 2 + (f.y - s.y) ** 2 < (f.r + 10) ** 2) { hamHit(g); if (f.type !== 'rock') { f.hp = 0; hamKill(g, f); } }
+      for (const f of s.foes) if ((f.x - s.x) ** 2 + (f.y - s.y) ** 2 < (f.r + 4) ** 2) { hamHit(g); if (f.type !== 'rock') { f.hp = 0; hamKill(g, f); } }
       s.foes = s.foes.filter(f => f.hp > 0);
-      if (B && !B.dying && ((s.x - B.x) / 85) ** 2 + ((s.y - B.y) / 55) ** 2 < 1) hamHit(g);
+      if (B && !B.dying && ((s.x - B.x) / 75) ** 2 + ((s.y - B.y) / 45) ** 2 < 1) hamHit(g);
       // items
       for (let i = s.items.length - 1; i >= 0; i--) {
         const it = s.items[i]; it.t += dt; it.x -= 70 * dt; it.y += Math.sin(it.t * 4) * 0.6;
@@ -786,8 +812,8 @@
       if (B) {
         if (B.laser && !B.dying) {
           const L = B.laser;
-          if (L.t < 0.9) { c.strokeStyle = `rgba(255,60,92,${0.4 + 0.4 * Math.sin(t * 40)})`; c.lineWidth = 2; c.setLineDash([10, 8]); c.beginPath(); c.moveTo(B.x - 60, B.y); c.lineTo(0, B.y); c.stroke(); c.setLineDash([]); circ(c, B.x - 62, B.y, 6 + L.t * 12, 'rgba(255,60,92,.7)'); }
-          else { const w = 16 + Math.sin(t * 60) * 3; c.fillStyle = 'rgba(255,60,92,.85)'; c.fillRect(0, B.y - w, B.x - 55, w * 2); c.fillStyle = '#fff'; c.fillRect(0, B.y - w * 0.35, B.x - 55, w * 0.7); }
+          if (L.t < 1.1) { c.strokeStyle = `rgba(255,60,92,${0.4 + 0.4 * Math.sin(t * 40)})`; c.lineWidth = 2; c.setLineDash([10, 8]); c.beginPath(); c.moveTo(B.x - 60, B.y); c.lineTo(0, B.y); c.stroke(); c.setLineDash([]); circ(c, B.x - 62, B.y, 6 + L.t * 12, 'rgba(255,60,92,.7)'); }
+          else { const w = 13 + Math.sin(t * 60) * 3; c.fillStyle = 'rgba(255,60,92,.85)'; c.fillRect(0, B.y - w, B.x - 55, w * 2); c.fillStyle = '#fff'; c.fillRect(0, B.y - w * 0.35, B.x - 55, w * 0.7); }
         }
         ell(c, B.x + 10, B.y + 30, 100, 28, B.hitT > 0 ? '#fff' : '#7d88b0', '#111', 3);
         ell(c, B.x + 10, B.y + 24, 80, 12, '#5c668c');
@@ -805,9 +831,16 @@
         if (s.shield) { circ(c, s.x, s.y, 30, 'rgba(56,242,255,.18)', `rgba(56,242,255,${0.6 + 0.3 * Math.sin(t * 10)})`, 2.5); }
       }
       if (g.state === 'play') {
-        circ(c, 44, 356, 30, s.bombs ? 'rgba(255,154,31,.35)' : 'rgba(80,80,80,.3)', 'rgba(255,255,255,.7)', 2.5);
-        c.font = '26px serif'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.globalAlpha = s.bombs ? 1 : 0.35; c.fillText('🧀', 44, 354); c.globalAlpha = 1;
-        g.txt('x' + s.bombs, 70, 380, 14, '#fff');
+        // Cheese Bomb button: beveled 2003-Flash style square with a drawn cheese wedge
+        c.globalAlpha = s.bombs ? 1 : 0.45;
+        c.fillStyle = '#ff9a1f'; c.fillRect(12, 324, 64, 64);
+        c.fillStyle = '#ffd08a'; c.fillRect(12, 324, 64, 4); c.fillRect(12, 324, 4, 64);
+        c.fillStyle = '#a34f00'; c.fillRect(12, 384, 64, 4); c.fillRect(72, 324, 4, 64);
+        c.strokeStyle = '#000'; c.lineWidth = 2; c.strokeRect(11, 323, 66, 66);
+        c.beginPath(); c.moveTo(24, 368); c.lineTo(64, 368); c.lineTo(64, 344); c.closePath(); c.fillStyle = '#ffe600'; c.fill(); c.stroke();
+        circ(c, 54, 360, 3, '#e0a800'); circ(c, 44, 364, 2, '#e0a800'); circ(c, 58, 352, 2, '#e0a800');
+        c.globalAlpha = 1;
+        g.txt('x' + s.bombs, 80, 380, 14, '#fff');
       }
     },
     hud(g, c) {
@@ -822,7 +855,7 @@
         g.txt('EMPEROR MEOWZOR', 320, 56, 13, '#fff');
       }
     },
-    down(g, p) { const s = g.s; if (Math.hypot(p.x - 44, p.y - 356) < 40) { hamBomb(g); return; } s.drag = { sx: p.x, sy: p.y, ox: s.x, oy: s.y }; },
+    down(g, p) { const s = g.s; if (Math.hypot(p.x - 44, p.y - 356) < 44) { hamBomb(g); return; } s.drag = { sx: p.x, sy: p.y, ox: s.x, oy: s.y }; },
     move(g, p) {
       const s = g.s, d = s.drag; if (!d) return;
       s.x = clamp(d.ox + (p.x - d.sx) * 1.3, 30, 600); s.y = clamp(d.oy + (p.y - d.sy) * 1.3, 40, 380);
@@ -883,8 +916,9 @@
   }
   function srSpawn(g) {
     const s = g.s, X = 700, O = (o) => s.objs.push(Object.assign({ x: X, y: GY }, o));
-    const opts = ['cone', 'cone', 'can', 'hydrant', 'rail', 'rail', 'railcone', 'ramp', 'cheese', 'double'];
-    if (s.dist > 2500) opts.push('pigeon', 'pigeon', 'railcan');
+    // first ~30s: only low obstacles, rails and cheese; the tricky stuff unlocks with distance
+    const opts = s.dist < 6000 ? ['cone', 'cone', 'rail', 'rail', 'ramp', 'cheese', 'cheese'] : ['cone', 'cone', 'can', 'hydrant', 'rail', 'rail', 'railcone', 'ramp', 'cheese', 'double'];
+    if (s.dist > 9000) opts.push('pigeon', 'pigeon', 'railcan');
     const P = pick(opts);
     let w = 60;
     if (P === 'cone') O({ type: 'ob', kind: 'cone', w: 22, h: 30 });
@@ -903,7 +937,7 @@
       for (let i = 0; i < 5; i++) O({ type: 'cheese', x: X + 150 + i * 46, y: GY - 120 - Math.sin(i / 4 * Math.PI) * 70 });
       w = 380;
     } else { for (let i = 0; i < 5; i++) O({ type: 'cheese', x: X + i * 40, y: GY - 90 }); w = 200; }
-    s.next = w + rnd(200, 360) + s.speed * 0.45;
+    s.next = w + rnd(200, 360) + s.speed * 0.45 + (s.dist < 6000 ? 140 : 0);
   }
   function drawSkateboard(c, x, y, under) {
     c.fillStyle = '#111'; rr(c, x - 22, y - 6, 44, 6, 3); c.fill();
@@ -976,7 +1010,7 @@
     idle(g, dt) { g.s.bgx += 180 * dt; },
     update(g, dt) {
       const s = g.s;
-      s.speed = Math.min(540, 250 + s.dist * 0.006);
+      s.speed = Math.min(520, 220 + Math.max(0, s.dist - 3000) * 0.0055);
       const v = s.dead ? s.speed * 0.3 : s.speed;
       s.bgx += v * dt; s.dist += v * dt;
       s.distAcc += v * dt * 0.02; if (s.distAcc >= 1) { g.score += Math.floor(s.distAcc); s.distAcc %= 1; }
@@ -998,7 +1032,7 @@
         const py = s.y;
         s.vy += grav * dt; s.y += s.vy * dt;
         if (s.vy > 0) for (const o of s.objs) {
-          if (o.type === 'rail' && 150 > o.x + 4 && 150 < o.x + o.w - 6 && py <= o.y + 3 && s.y >= o.y) {
+          if (o.type === 'rail' && 150 > o.x - 6 && 150 < o.x + o.w - 4 && py <= o.y + 8 && s.y >= o.y) {
             s.y = o.y; s.vy = 0; s.air = false;
             if (s.trick && !srSketchy(g)) { srBail(g); s.air = true; break; }
             s.rail = o; srCombo(g, pick(GRINDS), 50); g.ctx.sfx.noise(0.15, { filter: 'highpass', freq: 3000, vol: 0.15 }); break;
@@ -1035,11 +1069,11 @@
         }
       }
       // collisions
-      const rx0 = 138, rx1 = 162, ry0 = s.y - 44, ry1 = s.y - 2;
+      const rx0 = 142, rx1 = 158, ry0 = s.y - 40, ry1 = s.y - 2;
       for (const o of s.objs) {
         if (o.hit) continue;
-        if (o.type === 'ob') { const top = o.y - o.h; if (o.x + 4 < rx1 && o.x + o.w - 4 > rx0 && top + 4 < ry1 && o.y > ry0) srCrash(g, o); }
-        else if (o.type === 'cheese' && !o.got && Math.abs(o.x - 150) < 24 && Math.abs(o.y - (s.y - 24)) < 30) {
+        if (o.type === 'ob') { const top = o.y - o.h; if (o.x + 5 < rx1 && o.x + o.w - 5 > rx0 && top + 7 < ry1 && o.y > ry0) srCrash(g, o); }
+        else if (o.type === 'cheese' && !o.got && Math.abs(o.x - 150) < 30 && Math.abs(o.y - (s.y - 24)) < 38) {
           o.got = true; o.hit = true; o.vy = -10; o.vr = 0; o.y = -999; g.add(25, 150, s.y - 60, '#ffe600'); g.ctx.sfx.coin(); g.burst(150, s.y - 30, '#ffe600', 8, 120);
         }
       }
@@ -1110,10 +1144,16 @@
       // rat
       if (s.inv <= 0 || Math.floor(t * 14) % 2) drawRat(c, 150, s.y, s, t);
       if (g.state === 'play') {
-        c.globalAlpha = 0.22; c.fillStyle = '#fff';
-        rr(c, 10, 340, 120, 50, 12); c.fill(); rr(c, 510, 340, 120, 50, 12); c.fill(); c.globalAlpha = 1;
-        g.txt('JUMP', 70, 366, 20, 'rgba(255,255,255,.85)', 'center', 'Luckiest Guy', 'rgba(0,0,0,.5)');
-        g.txt('TRICK', 570, 366, 20, 'rgba(255,255,255,.85)', 'center', 'Luckiest Guy', 'rgba(0,0,0,.5)');
+        // beveled 2003-Flash touch hints (whole left / right halves are live)
+        c.globalAlpha = 0.55;
+        for (const [bx, col] of [[10, '#8be01a'], [510, '#ff7a00']]) {
+          c.fillStyle = col; c.fillRect(bx, 340, 120, 50);
+          c.fillStyle = '#fff'; c.fillRect(bx, 340, 120, 4); c.fillRect(bx, 340, 4, 50);
+          c.fillStyle = '#000'; c.fillRect(bx, 386, 120, 4); c.fillRect(bx + 116, 340, 4, 50);
+        }
+        c.globalAlpha = 1;
+        g.txt('JUMP', 70, 366, 20, '#fff', 'center', 'Luckiest Guy', '#000');
+        g.txt('TRICK', 570, 366, 20, '#fff', 'center', 'Luckiest Guy', '#000');
       }
     },
     hud(g, c) {
@@ -1185,7 +1225,7 @@
       s.eaten++;
       s.food = null;
       if (s.eaten % 6 === 0) {
-        s.level++; s.rate = Math.min(15, s.rate + 0.9);
+        s.level++; s.rate = Math.min(12, s.rate + (s.level <= 3 ? 0.6 : 0.9));
         for (let k = 0; k < 2; k++) {
           const st = nsPlace(s, 6), horiz = Math.random() < 0.5;
           for (let j = 0; j < 3; j++) { const x = st.x + (horiz ? j : 0), y = st.y + (horiz ? 0 : j); if (nsFree(s, x, y)) s.walls.add(x + ',' + y); }
@@ -1217,7 +1257,7 @@
   }
   const NOODLE = {
     id: 'noodle-snake', accent: '#ffcf33', title: 'NOODLE SNAKE',
-    help: '<b>Swipe</b> anywhere on the game, or use the big <b>D-pad</b>, to steer Noodle.<br>Slurp 🍜 bowls to grow. 🌶️ Chili = <b>TURBO + double points</b>. Grab golden dumplings before they vanish!<br>Don\'t crash into walls, chopsticks or your own noodle-y tail!',
+    help: '<b>Swipe</b> anywhere on the game, or use the big <b>D-pad</b>, to steer Noodle.<br>Slurp <b class="y">noodle bowls</b> to grow. <b class="r">Chili</b> = <b>TURBO + double points</b>. Grab golden dumplings before they vanish!<br>Don\'t crash into walls, chopsticks or your own noodle-y tail!',
     defaults: [['NDL', 3000], ['DMP', 2000], ['WSB', 1200], ['SLP', 600], ['TOM', 250]],
     music: [
       { notes: 'A4 C5 D5 E5 G5 E5 D5 C5 D5 E5 G5 A5 G5 E5 D5 -', tempo: 300, type: 'triangle', vol: 0.09 },
@@ -1225,7 +1265,7 @@
     ],
     init(g) {
       const body = [[8, 10], [7, 10], [6, 10], [5, 10]];
-      Object.assign(g.s, { body, prev: body.map(b => b.slice()), dir: [1, 0], q: [], stepT: 0, rate: 6.5, grow: 0, food: null, bonus: null, chili: 0, eaten: 0, level: 1, walls: new Set(), dead: false, press: null, swipe: null, pad: false, streak: 0, award25: false });
+      Object.assign(g.s, { body, prev: body.map(b => b.slice()), dir: [1, 0], q: [], stepT: 0, rate: 5, grow: 0, food: null, bonus: null, chili: 0, eaten: 0, level: 1, walls: new Set(), dead: false, press: null, swipe: null, pad: false, streak: 0, award25: false });
       g.s.food = Object.assign(nsPlace(g.s), { type: 'bowl' });
     },
     idle(g, dt) { const s = g.s; s.stepT += dt * 4; if (s.stepT >= 1) { s.stepT = 0; const h = s.body[0]; const tries = [[1, 0], [0, 1], [-1, 0], [0, -1]]; const d = s.body.length && Math.random() < 0.7 ? s.dir : pick(tries); const nx = h[0] + d[0], ny = h[1] + d[1]; if (nx > 1 && ny > 1 && nx < NCOLS - 2 && ny < NROWS - 2 && !s.body.some(b => b[0] === nx && b[1] === ny)) { s.dir = d; s.prev = s.body.map(b => b.slice()); s.body.unshift([nx, ny]); s.body.pop(); } else s.dir = pick(tries); } },
@@ -1318,7 +1358,7 @@
       if (s.pad) { padDir(g, p.x - PADX, p.y - PADY); return; }
       if (!s.swipe) return;
       const dx = p.x - s.swipe.x, dy = p.y - s.swipe.y;
-      if (Math.max(Math.abs(dx), Math.abs(dy)) > 16) { nsTurn(g, Math.abs(dx) > Math.abs(dy) ? [Math.sign(dx), 0] : [0, Math.sign(dy)]); s.swipe = { x: p.x, y: p.y }; }
+      if (Math.max(Math.abs(dx), Math.abs(dy)) > 14) { nsTurn(g, Math.abs(dx) > Math.abs(dy) ? [Math.sign(dx), 0] : [0, Math.sign(dy)]); s.swipe = { x: p.x, y: p.y }; }
     },
     up(g) { g.s.swipe = null; g.s.pad = false; },
     key(g, k, d) {
@@ -1355,7 +1395,7 @@
       s.bricks.push(b);
     }));
     s.balls = []; s.caps = []; s.lasers = []; s.stuck = true; s.combo = 0;
-    s.v = Math.min(520, 300 + s.level * 18 + s.loopN * 60);
+    s.v = Math.min(520, (s.level === 0 && !s.loopN ? 250 : 290 + s.level * 18) + s.loopN * 60);
   }
   function rbLaunch(g) {
     const s = g.s; if (!s.stuck || s.clearT > 0 || s.dead) return;
@@ -1369,7 +1409,7 @@
     b.hp--; b.hitT = 0.1; s.combo++;
     const pts = 50 * Math.min(s.combo, 10);
     g.ctx.sfx.tone(380 + Math.min(s.combo, 16) * 55, 0.07, { type: 'square', vol: 0.07 });
-    s.v = Math.min(600, s.v + 3);
+    s.v = Math.min(600, s.v + (s.level === 0 && !s.loopN ? 1.5 : 3));
     if (b.hp <= 0) {
       b.dead = true; g.add(pts, b.x + 24, b.y + 8);
       g.burst(b.x + 24, b.y + 10, [b.power ? '#ffe600' : RB_COL[b.max] || '#fff', '#c9d3e3', '#fff', '#333'], 16, 220, { grav: 500 });
@@ -1388,14 +1428,14 @@
       { notes: 'C3 G2 C3 G2 F2 C3 F2 C3 C3 G2 C3 G2 G2 D3 G2 B2', tempo: 300, type: 'triangle', vol: 0.1 }
     ],
     init(g) {
-      Object.assign(g.s, { px: 320, pw: 100, lives: 3, level: 0, loopN: 0, wide: 0, laser: 0, slow: 0, combo: 0, stuck: true, clearT: 0, dead: false, squash: 0, laserT: 0, keys: {}, drag: false });
+      Object.assign(g.s, { px: 320, pw: 112, lives: 3, level: 0, loopN: 0, wide: 0, laser: 0, slow: 0, combo: 0, stuck: true, clearT: 0, dead: false, squash: 0, laserT: 0, keys: {}, drag: false });
       rbLoad(g);
     },
     idle(g) { g.s.px = 320 + Math.sin(g.t * 1.5) * 150; },
     update(g, dt) {
       const s = g.s;
       const k = s.keys; if (k.ArrowLeft || k.a) s.px -= 480 * dt; if (k.ArrowRight || k.d) s.px += 480 * dt;
-      s.pw += ((s.wide > 0 ? 150 : 100) - s.pw) * Math.min(1, dt * 10);
+      s.pw += ((s.wide > 0 ? 160 : 112) - s.pw) * Math.min(1, dt * 10);
       s.px = clamp(s.px, s.pw / 2, 640 - s.pw / 2);
       s.wide = Math.max(0, s.wide - dt); s.slow = Math.max(0, s.slow - dt); s.laser = Math.max(0, s.laser - dt); s.squash = Math.max(0, s.squash - dt);
       for (const b of s.bricks) b.hitT -= dt;
@@ -1427,7 +1467,7 @@
           if (B.x < BR) { B.x = BR; B.vx = Math.abs(B.vx); g.ctx.sfx.tone(900, 0.02, { vol: 0.03 }); }
           if (B.x > 640 - BR) { B.x = 640 - BR; B.vx = -Math.abs(B.vx); g.ctx.sfx.tone(900, 0.02, { vol: 0.03 }); }
           if (B.y < 30 + BR) { B.y = 30 + BR; B.vy = Math.abs(B.vy); g.ctx.sfx.tone(900, 0.02, { vol: 0.03 }); }
-          if (B.vy > 0 && B.y + BR >= PY - 6 && oy + BR <= PY + 4 && B.x > s.px - s.pw / 2 - BR && B.x < s.px + s.pw / 2 + BR) {
+          if (B.vy > 0 && B.y + BR >= PY - 6 && oy + BR <= PY + 4 && B.x > s.px - s.pw / 2 - BR - 6 && B.x < s.px + s.pw / 2 + BR + 6) {
             const rel = clamp((B.x - s.px) / (s.pw / 2), -1, 1), a = rel * 1.05;
             B.vx = Math.sin(a) * sp; B.vy = -Math.cos(a) * sp; B.y = PY - 6 - BR;
             s.combo = 0; s.squash = 0.15;
@@ -1460,7 +1500,7 @@
       // capsules
       for (let i = s.caps.length - 1; i >= 0; i--) {
         const cp = s.caps[i]; cp.y += 140 * dt;
-        if (cp.y > PY - 14 && cp.y < PY + 12 && Math.abs(cp.x - s.px) < s.pw / 2 + 16) {
+        if (cp.y > PY - 20 && cp.y < PY + 16 && Math.abs(cp.x - s.px) < s.pw / 2 + 20) {
           s.caps.splice(i, 1); const nm = RB_CAP[cp.type];
           g.pop(cp.x, PY - 30, nm[1] + '!', nm[0], 20); g.ctx.sfx.play('C5 E5 G5 C6', { tempo: 900, vol: 0.08 }); g.burst(cp.x, PY - 10, nm[0], 16, 160);
           if (cp.type === 'W') s.wide = 12;
@@ -1543,82 +1583,128 @@
   const GAME_DEFS = { 'space-hamster': HAM, 'skate-rat': SKATE, 'noodle-snake': NOODLE, 'robo-bash': ROBO };
 
   /* ================= PAGE CHROME ================= */
-  const NAV = [['/', 'Home', '🏠'], ['/games', 'Games', '🕹️'], ['/shows', 'Shows', '📺'], ['/toonmaker', 'Toon Maker', '🎨'], ['/gallery', 'Gallery', '🖼️'], ['/downloads', 'Downloads', '💾']];
+  // little clip-art icons (flat fills, thick black outlines) instead of emoji in the chrome
+  const IC_OL = 'stroke="#000" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"';
+  const ICONS = {
+    home: `<g ${IC_OL}><path d="M4 12 V21 H20 V12" fill="#ffff00"/><path d="M2 13 L12 3 L22 13Z" fill="#ff3300"/><rect x="10" y="15" width="5" height="6" fill="#0066ff"/></g>`,
+    games: `<g ${IC_OL}><rect x="3" y="15" width="18" height="6" fill="#666"/><path d="M12 15 V8" stroke-width="3"/><circle cx="12" cy="7" r="4" fill="#ff0000"/><circle cx="18" cy="13" r="2" fill="#ffff00"/></g>`,
+    shows: `<g ${IC_OL}><path d="M8 3 L12 7 L16 3" fill="none"/><rect x="2" y="7" width="20" height="14" fill="#999"/><rect x="4" y="9" width="12" height="10" fill="#33ccff"/><circle cx="19" cy="11" r="1" fill="#000"/><circle cx="19" cy="16" r="1" fill="#000"/></g>`,
+    toonmaker: `<g ${IC_OL}><path d="M4 20 L6 14 L17 3 L21 7 L10 18Z" fill="#ffcc00"/><path d="M4 20 L6 14 L10 18Z" fill="#ffcc99"/><path d="M15 5 L19 9" fill="none"/></g>`,
+    gallery: `<g ${IC_OL}><rect x="2" y="4" width="20" height="16" fill="#cc9933"/><rect x="5" y="7" width="14" height="10" fill="#99ccff"/><path d="M5 17 L10 11 L13 14 L15 12 L19 17Z" fill="#33cc00" stroke-width="1.5"/></g>`,
+    downloads: `<g ${IC_OL}><path d="M3 3 H18 L21 6 V21 H3Z" fill="#3366ff"/><rect x="7" y="3" width="9" height="6" fill="#ccc"/><rect x="6" y="13" width="12" height="8" fill="#fff"/></g>`,
+    star: `<path d="M12 2 L15 9 L22 9 L16.5 13.5 L18.5 21 L12 16.5 L5.5 21 L7.5 13.5 L2 9 L9 9Z" fill="#ffff00" ${IC_OL}/>`,
+    news: `<g ${IC_OL}><rect x="3" y="4" width="16" height="16" fill="#fff"/><path d="M19 8 H21 V18 Q21 20 19 20" fill="#ccc"/><rect x="6" y="7" width="10" height="4" fill="#ff0066" stroke-width="1"/><path d="M6 14 H16 M6 17 H13" fill="none" stroke-width="1.5"/></g>`,
+    dice: `<g ${IC_OL}><rect x="3" y="3" width="18" height="18" fill="#fff"/><circle cx="8" cy="8" r="1.6" fill="#000"/><circle cx="12" cy="12" r="1.6" fill="#000"/><circle cx="16" cy="16" r="1.6" fill="#000"/></g>`,
+    clock: `<g ${IC_OL}><circle cx="12" cy="12" r="9" fill="#fff"/><path d="M12 6 V12 H16" fill="none"/></g>`
+  };
+  const ic = (k, cls = 'tz-ic16') => svg(ICONS[k], '0 0 24 24', cls);
+  // classic thin toolbar nav: small bold white text on black, each item lights up in its own color
+  const NAV = [['/games', 'Games', '#ffcc00'], ['/shows', 'Shows', '#33ccff'], ['/video', 'Video', '#ff3333'],
+    ['/schedule', 'Schedule', '#99ff00'], ['/toonmaker', 'Toon Maker', '#ff66cc'], ['/downloads', 'Downloads', '#cc99ff']];
+  // blocky checkerboard logo: one letter per square, alternating black/white
+  const logoRow = (word, off) => word.split('').map((ch, i) => `<i class="${(i + off) % 2 ? 'w' : 'b'}">${ch}</i>`).join('');
   function header(active) {
     return `<div class="tz-head">
-      <div class="tz-logo" data-go="/"><span class="tz-lz">${art('zilla')}</span><span class="tz-word">TOON<b>ZILLA</b><i>.com</i></span></div>
-      <nav class="tz-nav">${NAV.map(([p, l, e]) => `<a data-go="${p}" class="${active === p ? 'on' : ''}"><span>${e}</span>${l}</a>`).join('')}</nav>
+      <div class="tz-logo" data-go="/"><div class="tz-lrow">${logoRow('TOON', 0)}</div><div class="tz-lrow">${logoRow('ZILLA', 1)}</div></div>
+      <div class="tz-tool">
+        <div class="tz-ttop"><span>ToonZilla.com &raquo; ${active === '/' || !active ? 'Home' : (NAV.find(n => n[0] === active) || ['', 'Home'])[1]}</span><a data-go="/">Home</a> | <a data-go="/gallery">Toon Gallery</a> | <a class="tz-par">Parents</a></div>
+        <nav class="tz-nav">${NAV.map(([p, l, col]) => `<a data-go="${p}" style="--nc:${col}" class="${active === p ? 'on' : ''}">${l}</a>`).join('')}</nav>
+      </div>
     </div>`;
   }
   function footer(ctx) {
     return `<div class="tz-foot">
-      <marquee scrollamount="4">&#9733; NEW EPISODES of SPACE HAMSTER SQUAD every Friday! &#9733; Can YOU beat Zilla's high score in Skate Rat? &#9733; Make your own toon in the TOON MAKER! &#9733; Download FREE buddy icons! &#9733; Robo &amp; Granny movie coming summer 2004!!! &#9733;</marquee>
-      <div>You are visitor # ${ctx.counter(310772)} &nbsp;|&nbsp; <a data-go="/schedule">TV Schedule</a> &nbsp;|&nbsp; <a data-go="/downloads">Free Stuff</a> &nbsp;|&nbsp; &copy; 2003 ToonZilla Network. All toons are totally made up.</div>
-      <div class="tz-best">Best viewed at 800x600 with SkyWave Explorer 6.0 &nbsp; <span>FlashPlay 6 required</span></div>
+      <div class="tz-fl">[ <a data-go="/">Home</a> | <a data-go="/games">Games</a> | <a data-go="/shows">Shows</a> | <a data-go="/video">Video</a> | <a data-go="/schedule">Schedule</a> | <a data-go="/toonmaker">Toon Maker</a> | <a data-go="/downloads">Downloads</a> | <a data-go="/sitemap">Site Map</a> | <a class="tz-par">Parents</a> | <a class="tz-wm">E-mail the Webmaster</a> ]</div>
+      <div>&copy; 2003 ToonZilla Network. A Toon Company. All Rights Reserved. <a class="tz-par">Privacy Policy</a> | <a class="tz-par">Terms of Use</a></div>
+      <div class="tz-best">Visitors: ${ctx.counter(310772)} &nbsp; Best viewed at 800x600 &bull; <u>FlashPlay 6</u> required</div>
     </div>`;
   }
   function shell(page, ctx, active, inner) {
     page.innerHTML = `${header(active)}<div class="tz-body">${inner}</div>${footer(ctx)}`;
+    page.querySelectorAll('.tz-wm').forEach(a => a.onclick = () => mailWin(ctx, 'E-mail the Webmaster', 'webmaster@toonzilla.com', 'Dear Webmaster, your site is cool! Please add more '));
+    page.querySelectorAll('.tz-nav a').forEach(a => a.addEventListener('pointerdown', () => ctx.setStatus('http://www.toonzilla.com' + a.dataset.go + '/index.html')));
+    page.querySelectorAll('.tz-par').forEach(a => a.onclick = () => ctx.alert('<b>Note to Parents:</b><br>ToonZilla.com never asks kids for their real name, address or phone number. Ask a grown-up before you download anything!'));
   }
+  const bar = (title, extra = '') => `<div class="tz-bar">${title}${extra}</div>`;
+  // "Click to play" game thumbnail, 100x75 like the real thing
+  const thumb = (gm, label = 'Click to play') => `<div class="tz-g100" data-go="/games/${gm.id}" title="opens in a new window"><div class="tz-th" style="--c1:${gm.c1};--c2:${gm.c2}">${art(gm.art[0], gm.art[1])}</div><b>${gm.name}</b><u>${label}</u></div>`;
 
   /* ================= HOME ================= */
   const ZILLA_LINES = ['RAWR! That means "hi" in lizard!', 'Don\'t touch the screen! ...Okay, you can touch it.', 'I\'m 50 feet tall on the inside.', 'Have you tried Skate Rat? It\'s RAD!', 'My favorite channel is me!', 'Stay tuned, toon fans!', 'Bzzzt! Bad reception! Wiggle my antennas!', 'I ate a remote once. It was channel-licious.', 'Hehehe, that tickles!'];
   const MATCHUPS = [
     [['Captain Nibbles', 'hamster', {}], ['Granny Gertie', 'granny', {}]],
-    [['BOLT-9', 'robot', {}], ['Sheriff Tex Nebula', 'cowboy', {}]],
+    [['BOLT-9', 'robot', {}], ['Sheriff Tex', 'cowboy', {}]],
     [['Rizzo Ratbone', 'rat', {}], ['Noodle', 'snake', {}]],
     [['Emperor Meowzor', 'meowzor', {}], ['Zilla', 'zilla', {}]],
     [['Dumpster Dave', 'raccoon', {}], ['Slick Gloop', 'alien', {}]]
   ];
+  // "What's On Now / Up Next" strip; reads the same DAY[] as the TV Guide and show pages
   function schedStrip() {
     const now = nowSlot();
-    let h = '';
-    for (let i = -1; i <= 4; i++) {
-      const sl = (now + i + 48) % 48, sh = slotShow(sl), on = i === 0;
-      h += `<div class="tz-slot2 ${on ? 'now' : ''}" style="--c1:${sh.c1};--c2:${sh.c2}" ${sh.id ? `data-go="/shows/${sh.id}"` : ''}>
-        <small>${on ? '<b class="blink">ON NOW!</b>' : slotTime(sl)}</small><span>${sh.name}</span></div>`;
-    }
-    return `<div class="tz-sched"><div class="tz-schl" data-go="/schedule">TONIGHT<br><b>ON TZ &#9654;</b></div>${h}</div>`;
+    const it = (i) => { const sl = (now + i) % 48, sh = slotShow(sl), isNew = sl >= PRIME0 && sl <= PRIME1;
+      return `<a ${sh.id ? `data-go="/shows/${sh.id}"` : 'data-go="/schedule"'} style="--c2:${sh.c2}"><small>${slotTime(sl)}</small> ${sh.name}${isNew ? ' <b class="tz-nw">NEW</b>' : ''}</a>`; };
+    return `<div class="tz-sched"><span class="tz-schl">WHAT'S ON NOW:</span>${it(0)}<span class="tz-schl up">UP NEXT:</span>${it(1)}${it(2)}<a class="tz-schm" data-go="/schedule">Full Schedule &raquo;</a></div>`;
+  }
+  // Splash page: "Click here to ENTER", once per browser session (skipped for ?nointro test loads)
+  function splash(page, ctx, enter) {
+    ctx.setTitle('Welcome to ToonZilla.com!');
+    page.innerHTML = `<div class="tz-splash">
+      <div class="tz-splogo">${logoRow('TOON', 0)}<br>${logoRow('ZILLA', 1)}</div>
+      <div class="tz-spz">${art('zilla')}</div>
+      <button class="tz-enter">CLICK HERE TO ENTER &raquo;</button>
+      <p>Requires <b>FlashPlay 6</b>. <a class="tz-getfp">Get it here!</a><br><a class="tz-low">Low bandwidth version (no Flash)</a> &nbsp;|&nbsp; <a data-go="/sitemap">Site Map</a></p>
+      <small>Best viewed at 800x600 in SkyWave Explorer 6.0 &bull; &copy; 2003 ToonZilla Network. A Toon Company.</small>
+    </div>`;
+    const go = () => { try { sessionStorage.setItem('tz.entered', '1'); } catch (e) { } ctx.sfx.play('C5 E5 G5 C6', { tempo: 600, vol: 0.08 }); enter(); };
+    page.querySelector('.tz-enter').onclick = go;
+    page.querySelector('.tz-low').onclick = go;
+    page.querySelector('.tz-getfp').onclick = () => ctx.alert('<b>FlashPlay 6 is already installed!</b><br>You are good to go. Click ENTER!');
   }
   function home(page, ctx) {
-    const slides = [...GAMES.map(gm => ({ go: '/games/' + gm.id, c1: gm.c1, c2: gm.c2, art: gm.art, title: gm.name, blurb: gm.blurb, btn: 'PLAY NOW!', tag: 'NEW GAME!' })),
-      { go: '/toonmaker', c1: '#ff3cac', c2: '#ffe600', art: ['zilla', {}], title: 'Toon Maker', blurb: 'Build your own cartoon character from 50+ crazy parts and hang it in the Toon Gallery!', btn: 'MAKE A TOON!', tag: 'CREATE!' }];
+    let entered = /nointro/.test(location.search) || ctx.params.enter;
+    try { entered = entered || sessionStorage.getItem('tz.entered'); } catch (e) { entered = true; }
+    if (!entered) { splash(page, ctx, () => homeMain(page, ctx)); return; }
+    homeMain(page, ctx);
+  }
+  function homeMain(page, ctx) {
+    ctx.setTitle('ToonZilla.com - Toons, Games & More!');
+    const slides = [...GAMES.map(gm => ({ go: '/games/' + gm.id, c1: gm.c1, c2: gm.c2, art: gm.art, title: gm.name, blurb: gm.blurb, btn: 'PLAY NOW!', tag: 'FREE GAME!' })),
+      { go: '/toonmaker', c1: '#ff0099', c2: '#ffff00', art: ['zilla', {}], title: 'Toon Maker', blurb: 'Build your own cartoon character from 50+ crazy parts and hang it in the Toon Gallery!', btn: 'MAKE A TOON!', tag: 'CREATE!' }];
     shell(page, ctx, '/', `
       ${schedStrip()}
-      <div class="tz-row1">
+      <div class="tz-hrow">
         <div class="tz-car">
-          <div class="tz-track">${slides.map(sl => `<div class="tz-slide" style="--c1:${sl.c1};--c2:${sl.c2}">
+          <div class="tz-track">${slides.map((sl, i) => `<div class="tz-slide${i ? '' : ' on'}" style="--c1:${sl.c1};--c1b:${shade(sl.c1, 1.45)};--c2:${sl.c2}">
             <div class="tz-sart">${art(sl.art[0], sl.art[1])}</div>
-            <div class="tz-stxt"><em>${sl.tag}</em><h2>${sl.title}</h2><p>${sl.blurb}</p><button class="tz-btn" data-go="${sl.go}">${sl.btn} &#9654;</button></div>
+            <div class="tz-stxt"><em class="blink">${sl.tag}</em><h2>${sl.title}</h2><p>${sl.blurb}</p><button class="tz-btn" data-go="${sl.go}">${sl.btn} &#9658;</button></div>
           </div>`).join('')}</div>
-          <button class="tz-arr l">&#9664;</button><button class="tz-arr r">&#9654;</button>
-          <div class="tz-dots">${slides.map((_, i) => `<i data-i="${i}"></i>`).join('')}</div>
+          <button class="tz-arr l">&#9668;</button><button class="tz-arr r">&#9658;</button>
+          <div class="tz-dots">${slides.map((_, i) => `<i data-i="${i}">${i + 1}</i>`).join('')}</div>
         </div>
-        <div class="tz-side">
-          <div class="tz-zbox"><div class="tz-bub">Hi! I'm <b>Zilla</b>! Poke me!</div><div class="tz-mascot">${art('zilla')}</div></div>
-          <div class="tz-poll"><h3>WHO WOULD WIN?</h3><div class="tz-pollb"></div></div>
-        </div>
+        <div class="tz-gcol tz-box">${bar('GAMES', '<a data-go="/games">more &raquo;</a>')}<div class="tz-g4">${GAMES.map(gm => thumb(gm)).join('')}</div></div>
       </div>
-      <h2 class="tz-h">&#9733; TOONZILLA SHOWS &#9733;</h2>
-      <div class="tz-tiles">${SHOWS.map(sh => `<div class="tz-tile" data-go="/shows/${sh.id}" style="--c1:${sh.c1};--c2:${sh.c2}"><div class="tz-tart">${art(sh.art[0], sh.art[1])}</div><b>${sh.name}</b><small>${sh.time}</small></div>`).join('')}</div>
+      <div class="tz-h">${bar('SHOWS', '<a data-go="/shows">all shows &raquo;</a>')}</div>
+      <div class="tz-pods">${SHOWS.map(sh => `<div class="tz-pod" data-go="/shows/${sh.id}" style="--c1:${sh.c1};--c2:${sh.c2}"><div class="tz-pin">${art(sh.art[0], sh.art[1])}</div><b>${sh.name}</b><small>New @ ${sh.time}</small></div>`).join('')}</div>
       <div class="tz-row3">
-        <div class="tz-news"><h3>&#128240; ZILLA NEWS</h3><ul>
-          <li><b>12/05</b> Space Hamster Squad wins "Best Hamster Show" for the 3rd year!</li>
-          <li><b>12/01</b> NEW GAME: Robo Bash is here! Smash those toasters!</li>
-          <li><b>11/28</b> Over 9,000 toons made in the Toon Maker. You guys are CRAZY!</li></ul></div>
-        <div class="tz-promo" data-go="/downloads"><span>&#128190;</span><b>FREE STUFF!</b><small>Wallpapers &amp; buddy icons</small></div>
-        <div class="tz-promo p2" data-go="/gallery"><span>&#128444;&#65039;</span><b>TOON GALLERY</b><small>See your creations</small></div>
+        <div class="tz-news tz-box">${bar('ZILLA NEWS', '<span>updated 12/05/03</span>')}<ul>
+          <li><b>12/05</b> <i class="tz-nu blink">NEW!</i> Space Hamster Squad wins "Best Hamster Show" for the 3rd year!</li>
+          <li><b>12/01</b> <i class="tz-nu blink">NEW!</i> NEW GAME: <a data-go="/games/robo-bash">Robo Bash</a> is here! Smash those toasters!</li>
+          <li><b>11/28</b> Over 9,000 toons made in the <a data-go="/toonmaker">Toon Maker</a>. See them in the <a data-go="/gallery">Toon Gallery</a>!</li>
+          <li><b>11/20</b> New <a data-go="/video">video clips</a> and <a data-go="/downloads">buddy icons</a>. Zilla did it himself.</li></ul></div>
+        <div class="tz-box tz-zbox">${bar('ZILLA SAYS...')}<div class="tz-zin"><div class="tz-bub">Hi! I'm <b>Zilla</b>! Poke me!</div><div class="tz-mascot">${art('zilla')}</div></div></div>
+        <div class="tz-box tz-poll">${bar('WHO WOULD WIN?')}<div class="tz-pollb"></div></div>
+        <div class="tz-box tz-nl">${bar('ZILLA-MAIL')}<div>Get Zilla's newsletter!<input class="tz-nli" placeholder="your screen name" maxlength="16"><button class="tz-btn sm tz-nlb">Sign Up!</button></div></div>
       </div>`);
 
-    // ---- carousel ----
-    const track = page.querySelector('.tz-track'), dots = page.querySelectorAll('.tz-dots i');
+    // ---- banner rotator (instant swap, like a GIF ad rotator) ----
+    const sl = page.querySelectorAll('.tz-slide'), dots = page.querySelectorAll('.tz-dots i');
     let cur = 0, timer = 0;
-    const show = (i, snd) => { cur = (i + slides.length) % slides.length; track.style.transform = `translateX(${-cur * 100}%)`; dots.forEach((d, k) => d.classList.toggle('on', k === cur)); timer = 0; if (snd) ctx.sfx.whoosh(); };
+    const show = (i, snd) => { cur = (i + slides.length) % slides.length; sl.forEach((d, k) => d.classList.toggle('on', k === cur)); dots.forEach((d, k) => d.classList.toggle('on', k === cur)); timer = 0; if (snd) ctx.sfx.click(); };
     show(0);
     page.querySelector('.tz-arr.l').onclick = () => show(cur - 1, true);
     page.querySelector('.tz-arr.r').onclick = () => show(cur + 1, true);
     dots.forEach(d => d.onclick = () => show(+d.dataset.i, true));
-    ctx.interval(() => { if (++timer >= 5) show(cur + 1); }, 1000);
+    ctx.interval(() => { if (++timer >= 6) show(cur + 1); }, 1000);
     const car = page.querySelector('.tz-car'); let sx = null;
     car.addEventListener('pointerdown', e => { sx = e.clientX; });
     car.addEventListener('pointerup', e => { if (sx != null && Math.abs(e.clientX - sx) > 40) show(cur + (e.clientX < sx ? 1 : -1), true); sx = null; });
@@ -1633,6 +1719,14 @@
       bub.innerHTML = pokes >= 10 ? '<b>OKAY OKAY!</b> Here, take a sticker!' : pick(ZILLA_LINES);
       if (pokes === 10) { ctx.award('zilla', '📺', 'Zilla Tickler (poked Zilla 10x)'); ctx.confetti(40); }
     });
+
+    // ---- newsletter ----
+    page.querySelector('.tz-nlb').onclick = () => {
+      const v = page.querySelector('.tz-nli').value.trim();
+      if (!v) { ctx.sfx.error(); ctx.alert('Type a screen name first! (NOT your real name!)'); return; }
+      ctx.sfx.ding(); ctx.toast(`<b>Welcome to Zilla-Mail, ${esc(v)}!</b><br>Watch your inbox for RAWRs.`);
+      page.querySelector('.tz-nl > div:last-child').innerHTML = `<b>THANKS ${esc(v)}!</b><br>You're on the list!`;
+    };
 
     // ---- poll ----
     const pb = page.querySelector('.tz-pollb');
@@ -1650,7 +1744,7 @@
       } else {
         const cnt = base.map((v, i) => v + (i === votes ? 1 : 0)), tot = cnt[0] + cnt[1];
         pb.innerHTML = `<div class="tz-res">${m.map((c, i) => `<div class="tz-rrow ${i === votes ? 'me' : ''}"><span class="tz-rart">${art(c[1], c[2])}</span><div class="tz-rbar"><b>${c[0]}</b><div><i style="width:${Math.round(cnt[i] / tot * 100)}%"></i></div></div><em>${Math.round(cnt[i] / tot * 100)}%</em></div>`).join('')}</div>
-          <a class="tz-next">Next matchup &#9654;</a>`;
+          <small>${tot.toLocaleString()} votes</small> <a class="tz-next">Next matchup &raquo;</a>`;
         pb.querySelector('.tz-next').onclick = () => { mi = (mi + 1) % MATCHUPS.length; ctx.sfx.click(); drawPoll(); };
       }
     };
@@ -1661,95 +1755,191 @@
   function schedule(page, ctx) {
     ctx.setTitle('ToonZilla.com - TV Schedule');
     const now = nowSlot();
-    let cells = '';
-    for (let sl = 12; sl < 48; sl++) {
-      const sh = slotShow(sl);
-      cells += `<div class="tz-gcell ${sl === now ? 'now' : ''}" style="--c1:${sh.c1};--c2:${sh.c2}" ${sh.id ? `data-go="/shows/${sh.id}"` : ''}><small>${slotTime(sl)}</small><b>${sh.name}</b>${sl === now ? '<em class="blink">ON NOW</em>' : ''}</div>`;
+    const cell = sl => {
+      const sh = slotShow(sl), isNew = sl >= PRIME0 && sl <= PRIME1;
+      return `<td class="tz-gcell ${sl === now ? 'now' : ''}" style="--c1:${sh.c1};--c2:${sh.c2}" ${sh.id ? `data-go="/shows/${sh.id}"` : ''}><small>${slotTime(sl)}</small><b>${sh.name}</b>${sl === now ? '<em class="blink">ON NOW</em>' : isNew ? '<em class="tz-nw">NEW!</em>' : ''}</td>`;
+    };
+    let rows = '';
+    for (let r = 0; r < 6; r++) {
+      rows += `<tr><th>${['Morning', 'Late AM', 'Lunch', 'After School', 'Prime Toon', 'Night'][r]}</th>`;
+      for (let k = 0; k < 6; k++) rows += cell(12 + r * 6 + k);
+      rows += '</tr>';
     }
-    shell(page, ctx, '', `<h1 class="tz-ph">&#128250; TOONZILLA TV GUIDE <small>${new Date().toLocaleDateString(undefined, { weekday: 'long', month: 'long', day: 'numeric' })} &mdash; Eastern/Pacific</small></h1>
-      <div class="tz-guide">${cells}</div>
-      <p class="tz-note">Midnight - 6am: Zilla's Midnight Rerun Marathon. Check local listings. Schedule subject to change if Zilla eats the satellite again.</p>`);
+    rows += `<tr><th>Overnight</th><td colspan="6" class="tz-gcell ${now < 12 ? 'now' : ''}" style="--c1:#000;--c2:#cc66ff"><small>12:00am - 6:00am</small><b>Zilla's Midnight Rerun Marathon</b>${now < 12 ? '<em class="blink">ON NOW</em>' : ''}</td></tr>`;
+    shell(page, ctx, '/schedule', `<h1 class="tz-ph">TV SCHEDULE <small>${new Date().toLocaleDateString(undefined, { weekday: 'long', month: 'long', day: 'numeric' })} &bull; Eastern/Pacific</small></h1>
+      <table class="tz-guide">${rows}</table>
+      <div class="tz-legend tz-box">${bar('BRAND-NEW EPISODES WEEKDAYS 4-6PM!')}<div>${SHOWS.map(sh => `<a data-go="/shows/${sh.id}"><i style="background:${sh.c1};border-color:${sh.c2}"></i>${sh.name}</a> <b>${sh.time}</b>`).join(' &nbsp;|&nbsp; ')}</div></div>
+      <p class="tz-note">Check local listings. Schedule subject to change if Zilla eats the satellite again.</p>`);
   }
 
   /* ================= ARCADE ================= */
   function games(page, ctx) {
     ctx.setTitle('ToonZilla.com - Zilla\'s Arcade');
     shell(page, ctx, '/games', `
-      <div class="tz-arc-h"><span>&#128377;</span> ZILLA'S ARCADE <span>&#128377;</span><small>4 FREE GAMES &bull; NO QUARTERS NEEDED</small></div>
-      <div class="tz-cabs">${GAMES.map(gm => {
+      <div class="tz-ph">GAMES <small>4 FREE online games starring your favorite ToonZilla toons! <i class="tz-nu blink">NEW!</i> Robo Bash</small></div>
+      <div class="tz-glist">${GAMES.map(gm => {
         const best = hiTable(ctx, gm.id, GAME_DEFS[gm.id].defaults).list()[0];
-        return `<div class="tz-cab" style="--c1:${gm.c1};--c2:${gm.c2}" data-go="/games/${gm.id}">
-          <div class="tz-marq">${gm.name}</div>
-          <div class="tz-scr">${art(gm.art[0], gm.art[1])}</div>
-          <p>${gm.blurb}</p>
-          <div class="tz-hi">HI: ${esc(best[0])} ${Number(best[1]).toLocaleString()}</div>
-          <button class="tz-btn">PLAY &#9654;</button>
+        return `<div class="tz-gcard tz-box" style="--c1:${gm.c1};--c2:${gm.c2}">
+          ${thumb(gm)}
+          <div class="tz-gci"><b>${gm.name}</b>${gm.id === 'robo-bash' ? ' <i class="tz-nu blink">NEW!</i>' : ''}<p>${gm.blurb}</p>
+          <div class="tz-gcb"><button class="tz-btn sm tz-open" data-g="${gm.id}">PLAY &#9658;</button><span class="tz-hi">HI ${esc(best[0])} ${Number(best[1]).toLocaleString()}</span></div><small class="tz-ow">Click to play! (opens in a new window)</small></div>
         </div>`; }).join('')}</div>
-      <div class="tz-soon"><span class="tz-soart">${art('cowboy')}</span><div><b>COMING SOON: Cosmo Cowpokes &mdash; LASER LASSO!</b><br>Yee-haw! Rope runaway asteroids with Sheriff Tex. Coming Spring 2004. Maybe. If Zilla finishes it.</div></div>`);
+      <div class="tz-soon tz-box">${bar('COMING SOON!')}<div><span class="tz-soart">${art('cowboy')}</span><span><b>Cosmo Cowpokes: LASER LASSO!</b><br>Yee-haw! Rope runaway asteroids with Sheriff Tex. Coming Spring 2004. Maybe. If Zilla finishes it. <span class="under-construction">UNDER CONSTRUCTION</span></span></div></div>`);
+    page.querySelectorAll('.tz-open').forEach(b => b.onclick = e => { e.stopPropagation(); popGame(ctx, b.dataset.g); });
   }
+  // fake window.open(): a little "Opening new window..." blip, then the bare pop-up player page
+  function popGame(ctx, id) {
+    ctx.sfx.click(); ctx.setStatus('Opening page http://www.toonzilla.com/games/' + id + '.html...');
+    ctx.toast('<b>Opening new window...</b><br>Please disable your pop-up blocker!');
+    ctx.timeout(() => ctx.go('/games/' + id), 450);
+  }
+  // Games "open in a new window": the game page is a bare pop-up player with no site nav,
+  // just a title bar, the game, instructions underneath and a "Close Window" link.
   function gamePage(page, ctx) {
     const id = ctx.path.replace(/^\/games\//, '').replace(/\/$/, '');
     const gm = gameById(id);
     if (!gm) { games(page, ctx); return; }
     const G = GAME_DEFS[id];
-    ctx.setTitle('ToonZilla.com - ' + gm.name);
+    ctx.setTitle('ToonZilla Games :: ' + gm.name + ' - SkyWave Explorer');
     const sh = showById(gm.show);
-    shell(page, ctx, '/games', `
+    page.innerHTML = `<div class="tz-pop" style="--c1:${gm.c1};--c2:${gm.c2}">
+      <div class="tz-poph"><span class="tz-mini">${logoRow('TZ', 0)}</span><b>ToonZilla Games :: ${gm.name}</b><a class="tz-close" data-go="/games">[X] Close Window</a></div>
       <div class="tz-gp">
-        <div class="tz-gside" style="--c1:${gm.c1};--c2:${gm.c2}">
+        <div class="tz-gside">
           <div class="tz-gsart">${art(gm.art[0], gm.art[1])}</div>
-          <h2>${gm.name}</h2>
-          <p>${gm.how}</p>
-          <div class="tz-gbest">Top score:<br><b class="tz-gb"></b></div>
-          <button class="tz-btn sm" data-go="/games">&#9664; Arcade</button>
-          <button class="tz-btn sm alt" data-go="/shows/${sh.id}">The Show</button>
+          <p><b>HOW TO PLAY:</b><br>${gm.how}</p>
+          <div class="tz-gbest">TOP SCORE<br><b class="tz-gb"></b></div>
+          <a data-go="/shows/${sh.id}">${sh.name} website &raquo;</a>
         </div>
         <div class="tz-gmain"></div>
       </div>
-      <div class="tz-more">More games: ${GAMES.filter(x => x.id !== id).map(x => `<a data-go="/games/${x.id}">${x.name}</a>`).join(' &bull; ')}</div>`);
+      <div class="tz-popf">Having trouble? You need <u>FlashPlay 6</u> or higher. &bull; More games: ${GAMES.filter(x => x.id !== id).map(x => `<a data-go="/games/${x.id}">${x.name}</a>`).join(' | ')} &bull; &copy; 2003 ToonZilla Network</div>
+    </div>`;
     const paintBest = () => { const b = hiTable(ctx, id, G.defaults).list()[0]; page.querySelector('.tz-gb').textContent = b[0] + ' ' + Number(b[1]).toLocaleString(); };
     paintBest();
-    ctx.timeout(() => { const fe = page.querySelector('.flash-embed'); if (fe) fe.scrollIntoView({ block: 'center', behavior: 'smooth' }); }, 700);
+    ctx.timeout(() => { const fe = page.querySelector('.flash-embed'); if (fe) fe.scrollIntoView({ block: 'center', behavior: 'auto' }); }, 700);
     ctx.flash(page.querySelector('.tz-gmain'), { width: 640, height: 400, title: gm.name, bg: gm.c1, color: gm.c2, playLabel: 'Click to Play!' }).then(stage => {
       arcade(stage, ctx, Object.assign({}, G, { onOver: () => ctx.timeout(paintBest, 100) }));
+    });
+  }
+
+  /* ================= VIDEO ================= */
+  function video(page, ctx) {
+    ctx.setTitle('ToonZilla.com - Video');
+    const clips = SHOWS.flatMap((sh, si) => sh.eps.slice(0, 2).map((ep, k) => ({ sh, ep, ch: sh.chars[k], len: `0:${String(28 + ((si * 7 + k * 13) % 30)).padStart(2, '0')}` })));
+    shell(page, ctx, '/video', `<h1 class="tz-ph">VIDEO <small>Watch clips from your favorite toons! Requires ToonPlayer 7 &bull; 56k OK</small></h1>
+      <div class="tz-vgrid">${clips.map((c, i) => `<div class="tz-g100 tz-clip" data-i="${i}"><div class="tz-th" style="--c1:${c.sh.c1};--c2:${c.sh.c2}">${art(c.ch[1], c.ch[2])}<em>&#9658; ${c.len}</em></div><b>${c.ep[0]}</b><u>${c.sh.name}</u></div>`).join('')}</div>
+      <p class="tz-note">Clips too slow? Try the <a data-go="/schedule">TV Schedule</a> and watch it on actual TV!</p>`);
+    page.querySelectorAll('.tz-clip').forEach(el => el.onclick = () => {
+      const c = clips[+el.dataset.i]; ctx.sfx.click();
+      const w = ctx.window({ title: 'ToonPlayer - ' + c.ep[0], width: 280, cls: 'site-toonzilla tz-win', html: `<div class="tz-vp"><div class="tz-vscr" style="--c1:${c.sh.c1}"><div class="tz-vart">${art(c.ch[1], c.ch[2])}</div><div class="tz-vcap">Buffering... 0%</div></div><div class="tz-dlbar"><i></i></div><small class="tz-vt">0:00 / ${c.len}</small></div>` });
+      const cap = w.body.querySelector('.tz-vcap'), barI = w.body.querySelector('.tz-dlbar i'), vt = w.body.querySelector('.tz-vt');
+      const total = +c.len.split(':')[1]; let buf = 0, t = 0;
+      const lines = [c.ep[1], c.ch[3], 'RAWR! (Zilla says hi)', c.sh.tag];
+      const iv = ctx.interval(() => {
+        if (!w.el.isConnected) { clearInterval(iv); return; }
+        if (buf < 100) { buf = Math.min(100, buf + rnd(8, 22)); cap.textContent = 'Buffering... ' + Math.round(buf) + '%'; return; }
+        t += 0.5; barI.style.width = Math.min(100, t / total * 100) + '%';
+        vt.textContent = `0:${String(Math.floor(t)).padStart(2, '0')} / ${c.len}`;
+        cap.textContent = lines[Math.floor(t / 4) % lines.length];
+        if (t >= total) { clearInterval(iv); cap.textContent = 'THE END! Thanks for watching ToonZilla!'; ctx.sfx.ding(); }
+      }, 500);
     });
   }
 
   /* ================= SHOWS ================= */
   function shows(page, ctx) {
     ctx.setTitle('ToonZilla.com - Shows');
-    shell(page, ctx, '/shows', `<h1 class="tz-ph">&#128250; ALL TOONZILLA SHOWS</h1>
-      <div class="tz-slist">${SHOWS.map(sh => `<div class="tz-scard" data-go="/shows/${sh.id}" style="--c1:${sh.c1};--c2:${sh.c2};--c3:${sh.c3}">
-        <div class="tz-scart">${art(sh.art[0], sh.art[1])}</div>
-        <div><h2>${sh.name}</h2><em>${sh.tag}</em><p>${sh.desc}</p><small>Weekdays ${sh.time}</small></div>
+    shell(page, ctx, '/shows', `<h1 class="tz-ph">ALL TOONZILLA SHOWS <small>Click on a show to visit its OFFICIAL WEBSITE!</small></h1>
+      <div class="tz-slist">${SHOWS.map(sh => `<div class="tz-scard tz-box" data-go="/shows/${sh.id}" style="--c1:${sh.c1};--c2:${sh.c2};--c3:${sh.c3}">
+        ${bar(sh.name)}
+        <div class="tz-scin"><div class="tz-scart">${art(sh.art[0], sh.art[1])}</div>
+        <div><em>${sh.tag}</em><p>${sh.desc}</p><small><b>NEW episodes weekdays ${sh.time}</b> &bull; <a>Visit the ${sh.name} website &raquo;</a></small></div></div>
       </div>`).join('')}</div>`);
   }
+  // Each show is its own little MICROSITE: own header, own look and font, own nav,
+  // no global ToonZilla toolbar. Back via "<< Back to ToonZilla.com" or the mini logo.
+  const MS_LOOK = {
+    'space-hamster-squad': { font: "'VT323', monospace", fs: 20, fun: 'Real hamsters can stuff their cheeks with food half their body size. Captain Nibbles can fit 11 lasers.' },
+    'robo-and-granny': { font: "'Courier New', Courier, monospace", fs: 14, fun: 'BOLT-9\'s voice is made by talking through a desk fan. Granny\'s voice is made by an actual granny.' },
+    'skate-rat': { font: "Impact, 'Arial Black', 'Luckiest Guy', sans-serif", fs: 17, fun: 'Every trick in Skate Rat was drawn by a real skater. He fell down 412 times.' },
+    'noodle-express': { font: "'Bubblegum Sans', 'Comic Neue', sans-serif", fs: 17, fun: 'Noodle is 3,000 animated noodles long. The animators had to draw every single one. They are tired.' },
+    'cosmo-cowpokes': { font: "Georgia, 'Times New Roman', serif", fs: 15, fun: 'Sparky neighs in binary. 01001110 01000101 01001001 01000111 01001000 = NEIGH!' }
+  };
   function showPage(page, ctx) {
-    const id = ctx.path.replace(/^\/shows\//, '').replace(/\/$/, '');
+    const parts = ctx.path.replace(/^\/shows\//, '').replace(/\/$/, '').split('/');
+    const id = parts[0], sub = parts[1] || '';
     const sh = showById(id);
     if (!sh) { shows(page, ctx); return; }
-    ctx.setTitle('ToonZilla.com - ' + sh.name);
+    const L = MS_LOOK[id];
+    ctx.setTitle(sh.name + ' - Official Site - ToonZilla.com');
     const seen = ctx.store.get('seen', []);
     if (!seen.includes(id)) { seen.push(id); ctx.store.set('seen', seen); }
     const gm = sh.game && gameById(sh.game);
-    shell(page, ctx, '/shows', `
-      <div class="tz-show" style="--c1:${sh.c1};--c2:${sh.c2};--c3:${sh.c3}">
-        <div class="tz-banner">
+    const base = '/shows/' + id;
+    const MSNAV = [['', 'Home'], ['characters', 'Characters'], ['episodes', 'Episodes'], [gm ? 'game' : 'nogame', 'Play the Game'], ['wallpapers', 'Wallpapers']];
+    const profile = (ch) => {
+      ctx.sfx.pop();
+      ctx.window({ title: ch[0] + ' - Character Profile', width: 250, cls: 'site-toonzilla tz-win', html: `<div class="tz-prof" style="--c1:${sh.c1};--c2:${sh.c2}"><div class="tz-pfart">${art(ch[1], ch[2])}</div><b>${ch[0]}</b><p>${ch[3]}</p><small>from <i>${sh.name}</i>, weekdays ${sh.time} on ToonZilla</small></div>` });
+    };
+    let body = '';
+    if (sub === 'characters') {
+      body = `<div class="tz-msh2">MEET THE CHARACTERS</div><p class="tz-msc">Click on a character to learn more! (opens in a new window)</p>
+        <div class="tz-mschars">${sh.chars.map((ch, i) => `<div class="tz-mschar" data-c="${i}"><div class="tz-cart">${art(ch[1], ch[2])}</div><b>${ch[0]}</b><u>Profile &raquo;</u></div>`).join('')}</div>`;
+    } else if (sub === 'episodes') {
+      body = `<div class="tz-msh2">EPISODE GUIDE</div><p class="tz-msc">Click an episode title for the scoop! Scroll down for more episodes.</p>
+        <div class="tz-epbox">${sh.eps.map((ep, i) => `<div class="tz-ep"><div class="tz-eph"><span>#${101 + i}</span><b>"${ep[0]}"</b><i>[+]</i></div><p>${ep[1]}</p></div>`).join('')}</div>`;
+    } else {
+      body = `<div class="tz-banner">
           <div class="tz-bart">${art(sh.chars[0][1], sh.chars[0][2])}</div>
-          <div class="tz-btxt"><h1>${sh.name}</h1><em>${sh.tag}</em><p>${sh.desc}</p>
-            <div class="tz-air">&#128250; Weekdays at <b>${sh.time}</b> on ToonZilla!</div>
-            ${gm ? `<button class="tz-btn" data-go="/games/${gm.id}">&#127918; PLAY ${gm.name.toUpperCase()}</button>` : '<span class="tz-btn off">Game coming soon!</span>'}
+          <div class="tz-btxt"><em>${sh.tag}</em><p>${sh.desc}</p>
+            <div class="tz-bbtm">
+              ${gm ? `<button class="tz-btn tz-open" data-g="${gm.id}">PLAY ${gm.name.toUpperCase()} &#9658;</button>` : '<span class="tz-btn off">Game coming soon!</span>'}
+              <div class="tz-air"><b class="tz-nw">NEW</b> Weekdays <b>${sh.time}</b><br>Reruns: ${sh.reruns.join(', ')}</div>
+            </div>
           </div>
-          <div class="tz-bart b2">${art(sh.chars[2][1], sh.chars[2][2])}</div>
         </div>
-        <div class="tz-cols">
-          <div class="tz-chars"><h2>CHARACTERS</h2>${sh.chars.map(ch => `<div class="tz-char"><div class="tz-cart">${art(ch[1], ch[2])}</div><div><b>${ch[0]}</b><p>${ch[3]}</p></div></div>`).join('')}</div>
-          <div class="tz-eps"><h2>EPISODE GUIDE</h2><small>Tap an episode for the scoop!</small>${sh.eps.map((ep, i) => `<div class="tz-ep"><div class="tz-eph"><span>${101 + i}</span><b>"${ep[0]}"</b><i>&#9660;</i></div><p>${ep[1]}</p></div>`).join('')}</div>
-        </div>
-        <div class="tz-other">Other shows: ${SHOWS.filter(x => x.id !== id).map(x => `<a data-go="/shows/${x.id}">${x.name}</a>`).join(' &bull; ')}</div>
-      </div>`);
-    page.querySelectorAll('.tz-ep').forEach(ep => ep.querySelector('.tz-eph').onclick = () => { ep.classList.toggle('open'); ctx.sfx.pop(); });
+        <div class="tz-msrow">
+          <div class="tz-msbox"><div class="tz-msh2">CLICK ON A CHARACTER TO LEARN MORE!</div><div class="tz-mschars sm">${sh.chars.map((ch, i) => `<div class="tz-mschar" data-c="${i}"><div class="tz-cart">${art(ch[1], ch[2])}</div><b>${ch[0]}</b></div>`).join('')}</div></div>
+          <div class="tz-msbox"><div class="tz-msh2">FUN FACT!</div><p>${L.fun}</p><a class="tz-friend">Send this page to a friend!</a></div>
+        </div>`;
+    }
+    page.innerHTML = `<div class="tz-ms tz-ms-${id}" style="--c1:${sh.c1};--c1b:${shade(sh.c1, 1.4)};--c2:${sh.c2};--c3:${sh.c3};--msf:${L.font};--msfs:${L.fs}px">
+      <div class="tz-msload">Loading ${sh.name}...<div class="tz-dlbar"><i></i></div></div>
+      <div class="tz-mshead">
+        <a class="tz-back" data-go="/shows"><span class="tz-mini">${logoRow('TZ', 0)}</span>&laquo; Back to ToonZilla.com</a>
+        <div class="tz-mslogo"><h1>${sh.name}</h1><small>The Official Website</small></div>
+        <div class="tz-msart">${art(sh.chars[2][1], sh.chars[2][2])}</div>
+      </div>
+      <nav class="tz-msnav">${MSNAV.map(([k, l]) => `<a data-k="${k}" class="${k === sub ? 'on' : ''}">${l}</a>`).join('')}</nav>
+      <div class="tz-msbody">${body}</div>
+      <div class="tz-msfoot">[ <a data-go="${base}">${sh.name} Home</a> | <a data-go="${base}/characters">Characters</a> | <a data-go="${base}/episodes">Episodes</a> | <a data-go="/">ToonZilla.com Main Page</a> | <a data-go="/sitemap">Site Map</a> ]<br>&copy; 2003 ToonZilla Network. A Toon Company. All Rights Reserved. ${sh.name} and all related characters are made up.</div>
+    </div>`;
+    // fake "Loading..." interstitial, like a Flash microsite preloader
+    const ld = page.querySelector('.tz-msload'); ld.querySelector('i').style.width = '100%';
+    ctx.timeout(() => ld.remove(), 450);
+    page.querySelectorAll('.tz-msnav a').forEach(a => {
+      a.onpointerdown = () => ctx.setStatus('http://www.toonzilla.com/shows/' + id + '/' + (a.dataset.k || 'index') + '.html');
+      a.onclick = () => {
+        const k = a.dataset.k;
+        if (k === 'game') popGame(ctx, gm.id);
+        else if (k === 'nogame') ctx.alert('<b>Coming soon!</b><br>The ' + sh.name + ' game is still being built. Zilla promises. Check back Spring 2004!');
+        else if (k === 'wallpapers') ctx.go('/downloads');
+        else ctx.go(base + (k ? '/' + k : ''));
+      };
+    });
+    page.querySelectorAll('.tz-mschar').forEach(el => el.onclick = () => profile(sh.chars[+el.dataset.c]));
+    page.querySelectorAll('.tz-open').forEach(b => b.onclick = () => popGame(ctx, b.dataset.g));
+    page.querySelectorAll('.tz-ep').forEach(ep => ep.querySelector('.tz-eph').onclick = () => { ep.classList.toggle('open'); ep.querySelector('i').textContent = ep.classList.contains('open') ? '[-]' : '[+]'; ctx.sfx.pop(); });
+    const fr = page.querySelector('.tz-friend'); if (fr) fr.onclick = () => mailWin(ctx, 'Send this page to a friend!', 'your friend\'s e-mail', `Check out the ${sh.name} website at www.toonzilla.com! It's RAWR-some!`);
     if (SHOWS.every(s => seen.includes(s.id))) ctx.award('couch', '🛋️', 'Couch Potato (visited every show)');
+  }
+  // period "e-mail" form in a pop-up window (webmaster / send to a friend)
+  function mailWin(ctx, title, toLabel, msg) {
+    ctx.sfx.click();
+    const w = ctx.window({ title, width: 280, cls: 'site-toonzilla tz-win', html: `<div class="tz-mail"><label>To: <input class="to" placeholder="${toLabel}"></label><label>Message:<textarea rows="3">${msg}</textarea></label><p>Remember: never give out your real name, address or phone number online!</p><button class="xp-btn send">Send!</button> <button class="xp-btn cancel">Cancel</button></div>` });
+    w.body.querySelector('.cancel').onclick = () => w.close();
+    w.body.querySelector('.send').onclick = () => { ctx.sfx.ding(); w.close(); ctx.toast('<b>Message sent!</b><br>Zilla will deliver it personally. RAWR!'); };
   }
 
   /* ================= TOON MAKER (viewBox 0 0 200 200) ================= */
@@ -1827,7 +2017,7 @@
     ],
     color: ['#5fd13b', '#ff5fa2', '#38b6ff', '#ffd23f', '#b05cff', '#ff7a1f', '#e8262b', '#20c5b5', '#9aa3ad', '#f2e6d0', '#7a4a1d', '#3b3b4f']
   };
-  const TM_TABS = [['head', 'Head', '😀'], ['eyes', 'Eyes', '👀'], ['mouth', 'Mouth', '👄'], ['body', 'Body', '👕'], ['legs', 'Legs', '🦵'], ['color', 'Color', '🎨'], ['extra', 'Extra', '👑'], ['bg', 'Backdrop', '🌄']];
+  const TM_TABS = [['head', 'Head', '1'], ['eyes', 'Eyes', '2'], ['mouth', 'Mouth', '3'], ['body', 'Body', '4'], ['legs', 'Legs', '5'], ['color', 'Color', '6'], ['extra', 'Hats', '7'], ['bg', 'Backdrop', '8']];
   const TOON_NAMES = ['Blobby McGee', 'Sir Wigglesworth', 'Captain Pickles', 'Zorp', 'Mr. Noodleface', 'Princess Bonk', 'Doctor Snorkel', 'Lil\' Gizmo', 'Fuzzbutt', 'Professor Wobble', 'Turbo Tina', 'Gloopy Gus'];
   function randToon() { const o = {}; for (const k of ['head', 'eyes', 'mouth', 'body', 'legs', 'extra', 'bg']) o[k] = ri(0, TM[k].length - 1); o.color = ri(0, TM.color.length - 1); return o; }
   function toonSVG(o, cls) {
@@ -1843,13 +2033,13 @@
       <div class="tz-tm">
         <div class="tz-tml">
           <div class="tz-tmprev"></div>
-          <a class="tz-tmgal" data-go="/gallery">&#128444;&#65039; Toon Gallery (${ctx.store.get('gallery', []).length})</a>
+          <a class="tz-tmgal" data-go="/gallery">${ic('gallery')} Toon Gallery (${ctx.store.get('gallery', []).length})</a>
         </div>
         <div class="tz-tmr">
-          <h1 class="tz-tmh">TOON MAKER <small>Mix &amp; match to make your own cartoon star!</small></h1>
-          <div class="tz-tabs">${TM_TABS.map(([k, l, e]) => `<button data-k="${k}"><span>${e}</span>${l}</button>`).join('')}</div>
+          <h1 class="tz-tmh"><span>TOON MAKER</span> <small>Mix &amp; match to make your own cartoon star! <i class="tz-nu blink">NEW PARTS!</i></small></h1>
+          <div class="tz-tabs">${TM_TABS.map(([k, l, n]) => `<button data-k="${k}"><span>${n}</span>${l}</button>`).join('')}</div>
           <div class="tz-opts"></div>
-          <div class="tz-tmfoot"><button class="tz-btn rnd">&#127922; RANDOM!</button><button class="tz-btn alt save">&#128190; SAVE TO GALLERY</button><button class="tz-btn sm clr">Start over</button></div>
+          <div class="tz-tmfoot"><button class="tz-btn rnd">${ic('dice')} RANDOM!</button><button class="tz-btn alt save">${ic('downloads')} SAVE TO GALLERY</button><button class="tz-btn sm wht clr">Start over</button></div>
         </div>
       </div>`);
     const prev = page.querySelector('.tz-tmprev'), opts = page.querySelector('.tz-opts');
@@ -1858,6 +2048,7 @@
       if (bounce) { prev.classList.remove('boing'); void prev.offsetWidth; prev.classList.add('boing'); }
       ctx.store.set('draft', cfg);
       page.querySelectorAll('.tz-tabs button').forEach(b => b.classList.toggle('on', b.dataset.k === tab));
+      opts.classList.toggle('col', tab === 'color');
       if (tab === 'color') opts.innerHTML = TM.color.map((c, i) => `<button class="tz-sw ${cfg.color === i ? 'on' : ''}" data-i="${i}" style="background:${c}"></button>`).join('');
       else opts.innerHTML = TM[tab].map((p, i) => `<button class="tz-opt ${cfg[tab] === i ? 'on' : ''}" data-i="${i}">${toonSVG(Object.assign({}, cfg, { [tab]: i }), 'tz-mini')}<small>${p[0]}</small></button>`).join('');
     };
@@ -1882,10 +2073,10 @@
     ctx.setTitle('ToonZilla.com - Toon Gallery');
     const draw = () => {
       const gal = ctx.store.get('gallery', []);
-      shell(page, ctx, '/gallery', `<h1 class="tz-ph">&#128444;&#65039; THE TOON GALLERY <small>${gal.length} toon${gal.length === 1 ? '' : 's'} on display</small></h1>
+      shell(page, ctx, '/gallery', `<h1 class="tz-ph">THE TOON GALLERY <small>${gal.length} toon${gal.length === 1 ? '' : 's'} on display</small></h1>
         ${gal.length ? `<div class="tz-gal">${gal.map((it, i) => `<div class="tz-frame" data-i="${i}">${toonSVG(it.cfg)}<b>${esc(it.name)}</b><small>${new Date(it.t).toLocaleDateString()}</small></div>`).join('')}</div>`
-          : `<div class="tz-empty"><span>${art('zilla')}</span><div><b>The gallery is empty!</b><br>Zilla is lonely. Go make a toon and it will hang right here.<br><button class="tz-btn" data-go="/toonmaker">&#127912; MAKE A TOON</button></div></div>`}
-        <div class="tz-galex"><b>Zilla's Picks:</b> ${[0, 1, 2].map(k => { const r = randToonSeed(k); return `<span>${toonSVG(r)}</span>`; }).join('')} <em>&larr; made by toon fans like YOU!</em></div>`);
+          : `<div class="tz-empty"><span>${art('zilla')}</span><div><b>The gallery is empty!</b><br>Zilla is lonely. Go make a toon and it will hang right here.<br><button class="tz-btn" data-go="/toonmaker">${ic('toonmaker')} MAKE A TOON</button></div></div>`}
+        <div class="tz-galex tz-box">${bar('ZILLA\'S PICKS OF THE WEEK')}<div> ${[0, 1, 2].map(k => { const r = randToonSeed(k); return `<span>${toonSVG(r)}</span>`; }).join('')} <em>&larr; made by toon fans like YOU! Send yours in!</em></div></div>`);
       page.querySelectorAll('.tz-frame').forEach(f => f.onclick = () => {
         const it = gal[+f.dataset.i]; ctx.sfx.pop();
         const w = ctx.window({ title: it.name + '.toon', width: 230, cls: 'site-toonzilla tz-win', html: `<div class="tz-gw">${toonSVG(it.cfg)}<b>${esc(it.name)}</b><div><button class="xp-btn ed">Edit</button> <button class="xp-btn del">Delete</button></div></div>` });
@@ -1915,15 +2106,15 @@
   function downloads(page, ctx) {
     ctx.setTitle('ToonZilla.com - Free Downloads');
     const wps = SHOWS.map((sh, i) => ({ sh, i })).concat([{ sh: Object.assign({}, SHOWS[0], { name: 'Zilla Loves You', chars: [['Zilla', 'zilla', {}]], c1: '#111', c2: '#5fd13b' }), i: 0 }]);
-    shell(page, ctx, '/downloads', `<h1 class="tz-ph">&#128190; FREE DOWNLOADS! <small>Tap anything to download it to your computer!</small></h1>
-      <h2 class="tz-h2">&#128444;&#65039; DESKTOP WALLPAPERS <small>800x600 &amp; 1024x768</small></h2>
+    shell(page, ctx, '/downloads', `<h1 class="tz-ph">FREE DOWNLOADS! <small>Tap anything to download it to your computer!</small></h1>
+      <h2 class="tz-h2">${ic('gallery')} DESKTOP WALLPAPERS <small>800x600 &amp; 1024x768</small></h2>
       <div class="tz-wps">${wps.map((w, k) => `<button class="tz-wpb" data-k="${k}">${wallpaperSVG(w.sh, w.i)}<small>${w.sh.name}</small></button>`).join('')}</div>
-      <h2 class="tz-h2">&#128172; SKYCHAT BUDDY ICONS <small>Be the coolest kid on your buddy list!</small></h2>
+      <h2 class="tz-h2">${ic('star')} SKYCHAT BUDDY ICONS <i class="tz-nu blink">NEW!</i> <small>Be the coolest kid on your buddy list!</small></h2>
       <div class="tz-icons">${ICON_CH.map((ic, k) => `<button class="tz-ic ${k % 3 === 0 ? 'bob' : k % 3 === 1 ? 'spin' : ''}" data-k="${k}" style="--bg:${ic[2]}">${svg(`<rect width="64" height="64" fill="${ic[2]}"/><svg x="6" y="2" width="52" height="52" viewBox="0 0 100 100">${ART[ic[0]](ic[1])}</svg><text x="32" y="60" text-anchor="middle" font-family="Luckiest Guy" font-size="${ICON_TXT[k].length > 6 ? 9 : 12}" fill="#fff" stroke="#111" stroke-width=".8">${ICON_TXT[k]}</text>`, '0 0 64 64', 'tz-icsvg')}</button>`).join('')}</div>
       <p class="tz-note">Ask your parents before downloading anything! ToonZilla is not responsible if your computer becomes 100% more awesome.</p>`);
     const fakeDl = (file, size, done) => {
       ctx.sfx.click();
-      const w = ctx.window({ title: 'File Download', width: 300, cls: 'site-toonzilla tz-win', html: `<div class="tz-dl"><div class="tz-dlic">&#128196;&#10140;&#128193;</div><p>Saving:<br><b>${file}</b> from www.toonzilla.com</p><div class="tz-dlbar"><i></i></div><small class="tz-dlt">Estimated time left: calculating...</small></div>` });
+      const w = ctx.window({ title: 'File Download', width: 300, cls: 'site-toonzilla tz-win', html: `<div class="tz-dl"><div class="tz-dlic">${svg('<g stroke="#000" stroke-width="1.5"><path d="M6 4 H20 L26 10 V34 H6Z" fill="#fff"/><path d="M20 4 V10 H26" fill="#ddd"/><path d="M34 19 H44 M40 15 L44 19 L40 23" fill="none" stroke="#0a0" stroke-width="3"/><path d="M52 10 H62 L65 14 H78 V34 H52Z" fill="#fc0"/></g>', '0 0 80 38', 'tz-dlsvg')}</div><p>Saving:<br><b>${file}</b> from www.toonzilla.com</p><div class="tz-dlbar"><i></i></div><small class="tz-dlt">Estimated time left: calculating...</small></div>` });
       let p = 0; const bar = w.body.querySelector('.tz-dlbar i'), tx = w.body.querySelector('.tz-dlt');
       const iv = ctx.interval(() => {
         if (!w.el.isConnected) { clearInterval(iv); return; }
@@ -1931,7 +2122,7 @@
         tx.textContent = `${Math.round(size * p / 100)} KB of ${size} KB copied (${(rnd(3.2, 5.6)).toFixed(1)} KB/sec)`;
         if (p >= 100) {
           clearInterval(iv); ctx.sfx.ding();
-          w.body.innerHTML = `<div class="tz-dl"><div class="tz-dlic">&#9989;</div><p><b>Download Complete!</b><br>Saved to C:\\My Documents\\My Pictures\\${file}</p><button class="xp-btn">Close</button></div>`;
+          w.body.innerHTML = `<div class="tz-dl"><div class="tz-dlic">${svg('<rect x="2" y="2" width="20" height="20" fill="#0a0" stroke="#000" stroke-width="1.5"/><path d="M6 12 L10 16 L18 7" fill="none" stroke="#fff" stroke-width="3"/>', '0 0 24 24', 'tz-ic24')}</div><p><b>Download Complete!</b><br>Saved to C:\\My Documents\\My Pictures\\${file}</p><button class="xp-btn">Close</button></div>`;
           w.body.querySelector('button').onclick = () => w.close();
           done && done();
         }
@@ -1966,6 +2157,8 @@
       '/schedule': schedule,
       '/games': games,
       '/games/*': gamePage,
+      '/video': video,
+      '/sitemap': sitemap,
       '/shows': shows,
       '/shows/*': showPage,
       '/toonmaker': toonmaker,

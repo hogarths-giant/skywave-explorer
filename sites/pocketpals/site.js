@@ -8,16 +8,111 @@
   let uid = 0;
 
   /* ---------- shared bits ---------- */
-  const NAV = [['/', '🏠', 'Town'], ['/room', '🛋️', 'Room'], ['/games', '🎮', 'Games'], ['/pals', '👯', 'Pals'], ['/bracelet', '📿', 'Bracelets']];
+  // clip-art icons: flat fills, thick black outlines (viewBox 0 0 20 20)
+  const K = 'stroke="#000" stroke-width="1.5" stroke-linejoin="round"';
+  const ICONS = {
+    town: `<path d="M2 10 L10 3 L18 10Z" fill="#ff3399" ${K}/><rect x="4" y="10" width="12" height="8" fill="#fff" ${K}/><rect x="8.5" y="12.5" width="3" height="5.5" fill="#9933cc"/>`,
+    room: `<rect x="3.5" y="6" width="13" height="7" fill="#ff66cc" ${K}/><rect x="1.5" y="10" width="4" height="7" fill="#ff99dd" ${K}/><rect x="14.5" y="10" width="4" height="7" fill="#ff99dd" ${K}/><rect x="5.5" y="12" width="9" height="4" fill="#ffccee" ${K}/>`,
+    games: `<rect x="1.5" y="6.5" width="17" height="9" rx="3" fill="#9933cc" ${K}/><path d="M4.5 11h4M6.5 9v4" stroke="#fff" stroke-width="1.8"/><circle cx="13" cy="10" r="1.4" fill="#ffff00" stroke="#000" stroke-width=".8"/><circle cx="15.5" cy="12.5" r="1.4" fill="#00ffcc" stroke="#000" stroke-width=".8"/>`,
+    pals: `<path d="M1.5 19 C1.5 13 11.5 13 11.5 19Z" fill="#ff3399" ${K}/><circle cx="6.5" cy="8" r="4" fill="#ffcc99" ${K}/><path d="M8.5 19 C8.5 14 18.5 14 18.5 19Z" fill="#00cccc" ${K}/><circle cx="13.5" cy="9.5" r="4" fill="#cc8855" ${K}/>`,
+    bracelet: `<ellipse cx="10" cy="10" rx="7.5" ry="6" fill="none" stroke="#000" stroke-width="1"/>${[[10, 4, '#ff3399'], [16, 7, '#ffff00'], [16, 13, '#00ccff'], [10, 16, '#9933cc'], [4, 13, '#00cc66'], [4, 7, '#ff6600']].map(([x, y, c]) => `<circle cx="${x}" cy="${y}" r="2.6" fill="${c}" stroke="#000" stroke-width="1"/>`).join('')}`,
+    heart: `<path d="M10 17.5 C1.5 11.5 1.5 3.5 6 3.5 C8 3.5 10 5.5 10 7 C10 5.5 12 3.5 14 3.5 C18.5 3.5 18.5 11.5 10 17.5Z" fill="#ff3399" ${K}/><rect x="5" y="6" width="2.5" height="2.5" fill="#fff"/>`,
+    star: `<path d="M10 1.5 L12.4 7.2 18.5 7.6 13.8 11.5 15.3 17.5 10 14.2 4.7 17.5 6.2 11.5 1.5 7.6 7.6 7.2Z" fill="#ffff00" ${K}/>`,
+    trophy: `<path d="M5 3 H15 V8 C15 12 12 13 10 13 C8 13 5 12 5 8Z" fill="#ffcc00" ${K}/><path d="M5 5 H2.5 C2.5 9 4 10 5.5 10 M15 5 H17.5 C17.5 9 16 10 14.5 10" fill="none" stroke="#000" stroke-width="1.5"/><rect x="8.5" y="13" width="3" height="3" fill="#ffcc00" ${K}/><rect x="5.5" y="16" width="9" height="2.5" fill="#9933cc" ${K}/>`,
+    mail: `<rect x="2" y="4.5" width="16" height="11" fill="#fff" ${K}/><path d="M2 4.5 L10 11 L18 4.5" fill="none" ${K}/><path d="M10 14 C7 12 7.5 10 9 10 C9.6 10 10 10.6 10 10.6 C10 10.6 10.4 10 11 10 C12.5 10 13 12 10 14Z" fill="#ff3399"/>`,
+    shell: `<path d="M10 18 L3 9 C2 4 6 1.5 10 1.5 C14 1.5 18 4 17 9Z" fill="#ff99cc" ${K}/><path d="M10 17 L6 3.5 M10 17 L10 2 M10 17 L14 3.5" stroke="#cc3388" stroke-width="1.2"/>`,
+    dress: `<path d="M7 2 H13 L12 7 L17 18 H3 L8 7Z" fill="#ff66cc" ${K}/><path d="M8 7 H12" stroke="#000" stroke-width="1.2"/>`,
+    parent: `<rect x="3" y="5" width="14" height="12" rx="2" fill="#99ff66" ${K}/><path d="M3 9 H17" stroke="#000" stroke-width="1.5"/><path d="M7 3 V6 M13 3 V6" stroke="#000" stroke-width="2"/><path d="M10 15.5 C6.5 13.5 7 11 8.5 11 C9.3 11 10 11.8 10 11.8 C10 11.8 10.7 11 11.5 11 C13 11 13.5 13.5 10 15.5Z" fill="#ff3399"/>`,
+    flower: `${[0, 72, 144, 216, 288].map(a => `<circle cx="${(10 + Math.cos(a * Math.PI / 180) * 5).toFixed(1)}" cy="${(10 + Math.sin(a * Math.PI / 180) * 5).toFixed(1)}" r="4" fill="#ff66cc" stroke="#cc0099" stroke-width="1.2"/>`).join('')}<circle cx="10" cy="10" r="3.2" fill="#ffff00" stroke="#cc0099" stroke-width="1.2"/>`,
+    butterfly: `<path d="M10 9 C6 1 0 3 2 9 C3 12 7 11 10 10Z M10 9 C14 1 20 3 18 9 C17 12 13 11 10 10Z" fill="#33cccc" stroke="#6600cc" stroke-width="1.3"/><path d="M10 10 C7 12 3 14 5 17 C7 19 9 15 10 11Z M10 10 C13 12 17 14 15 17 C13 19 11 15 10 11Z" fill="#cc66ff" stroke="#6600cc" stroke-width="1.3"/><path d="M10 6 V15" stroke="#6600cc" stroke-width="2" stroke-linecap="round"/><circle cx="5" cy="7" r="1.3" fill="#fff"/><circle cx="15" cy="7" r="1.3" fill="#fff"/>`,
+    sparkle: `<path d="M10 1 C11 8 12 9 19 10 C12 11 11 12 10 19 C9 12 8 11 1 10 C8 9 9 8 10 1Z" fill="#ffff66" stroke="#ff3399" stroke-width="1.2"/>`
+  };
+  const ic = (k, s = 18) => `<svg class="pp-ic" viewBox="0 0 20 20" width="${s}" height="${s}">${ICONS[k]}</svg>`;
+  const NAV = [['/', 'heart', 'Pocket Town', 'pink'], ['/room', 'room', 'Room', 'aqua'], ['/games', 'games', 'Games', 'purple'], ['/pals', 'pals', 'Friends', 'lime'], ['/bracelet', 'bracelet', 'Bracelets', 'yellow'], ['/parents', 'parent', 'Parents', 'orange']];
+  // chunky bubbly logo: white letters, thick magenta outline, purple drop, heart on the "i"-spot
+  const LOGO = `<svg class="pp-logo-svg" viewBox="0 0 214 44" width="214" height="44">
+    <g font-family="'Bubblegum Sans', 'Luckiest Guy', sans-serif" font-size="34" text-anchor="start">
+      <text x="6" y="36" fill="#6600cc" stroke="#6600cc" stroke-width="9" stroke-linejoin="round">Pocket</text>
+      <text x="3" y="33" fill="#fff" stroke="#cc0099" stroke-width="7" stroke-linejoin="round" paint-order="stroke">Pocket</text>
+      <text x="111" y="36" fill="#6600cc" stroke="#6600cc" stroke-width="9" stroke-linejoin="round">Pals</text>
+      <text x="108" y="33" fill="#fff" stroke="#00aaaa" stroke-width="7" stroke-linejoin="round" paint-order="stroke">Pals</text>
+    </g>
+    <g transform="translate(92 4) scale(1.05)">${ICONS.heart}</g>
+    <g class="pp-tw" transform="translate(178 2) scale(.7)">${ICONS.sparkle}</g>
+    <text x="172" y="40" font-family="Verdana" font-weight="700" font-size="10" fill="#fff" stroke="#cc0099" stroke-width="3" paint-order="stroke">.com</text>
+  </svg>`;
   function header(active) {
     return `<div class="pp-head">
-      <div class="pp-logo" data-go="/"><span class="pp-logo-shell">🐚</span><span class="pp-logo-word">Pocket<b>Pals</b></span><small>.com</small></div>
-      <nav class="pp-nav">${NAV.map(([p, i, l]) => `<button class="pp-pill ${active === p ? 'on' : ''}" data-go="${p}"><span>${i}</span>${l}</button>`).join('')}</nav>
+      <div class="pp-logo" data-go="/">${LOGO}</div>
+      <nav class="pp-nav">${NAV.map(([p, i, l, c]) => `<button class="pp-navb ${c} ${active === p ? 'on' : ''}" data-go="${p}">${ic(i, 16)}${l}</button>`).join('')}</nav>
     </div>`;
   }
+  // duplicated plain-text links at the bottom (image nav was unreliable!) + tiny legal print
+  const legal = () => `<div class="pp-legal">
+      [ <a class="pp-a" data-go="/">Pocket Town</a> | <a class="pp-a" data-go="/room">Room</a> | <a class="pp-a" data-go="/games">Games</a> | <a class="pp-a" data-go="/pals">Friends Club</a> | <a class="pp-a" data-go="/bracelet">Bracelets</a> | <a class="pp-a" data-go="/guestbook">Guestbook</a> | <a class="pp-a" data-go="/parents">Parents</a> | <a class="pp-a" data-go="/sitemap">Site Map</a> | <a class="pp-a" data-pop="help">Help</a> ]<br>
+      <a class="pp-a" data-pop="privacy">Privacy Policy</a> | <a class="pp-a" data-pop="terms">Terms of Use</a> | <a class="pp-a" data-pop="send">Send this page to a friend!</a> | <a class="pp-a" data-pop="webmaster">E-mail the Webmaster</a><br>
+      &copy; 2003 PocketPals Co. All Rights Reserved. PocketPals and associated trademarks are owned by PocketPals Co. Best viewed in 800x600 with FlashPlay 6.</div>`;
+  const SECTIONS = { main: 'PocketPals.com', arcade: 'Pocket Arcade', club: 'the Friends Club' };
   function shell(active, inner) {
-    return `<div class="pp-bg"><i class="d1"></i><i class="d2"></i><i class="d3"></i></div><div class="pp-wrap">${header(active)}${inner}</div>`;
+    return `<div class="pp-wrap">${header(active)}${inner}${legal()}</div>`;
   }
+  // Pocket Arcade microsite: its own banner, icon-only game buttons, no global nav
+  function arcadeShell(active, inner) {
+    return `<div class="pp-wrap"><div class="pp-head pp-ahead">
+        <div class="pp-alogo" data-go="/games" data-status="Pocket Arcade - Main Lobby">${ic('star', 22)}<b>POCKET</b><i>ARCADE</i>${ic('star', 22)}</div>
+        <nav class="pp-anav">${Object.entries(GAMES).map(([k, G]) => `<button class="pp-aicon ${active === k ? 'on' : ''}" data-go="/games/${k}" data-status="Play ${G.title}!" aria-label="${G.title}">${gameArt[k]}</button>`).join('')}
+          <a class="pp-back" data-go="/" data-status="Go back to PocketPals.com">&laquo; Back to Main Page</a></nav>
+      </div>${inner}${legal()}</div>`;
+  }
+  // Friends Club microsite
+  function clubShell(inner, ctx) {
+    const who = ctx.store.get('member', '');
+    return `<div class="pp-wrap"><div class="pp-head pp-chead">
+        <div class="pp-clogo" data-go="/pals" data-status="Friends Club - Members Area">${ic('butterfly', 30)}<b>Friends Club</b>${ic('flower', 20)}</div>
+        <div class="pp-cwho">${who ? `Welcome back, <b>${esc(who)}</b>! &#9829;` : 'Guest Pass'} <span class="pp-online">${3 + (new Date().getMinutes() % 9)} members online</span></div>
+        <a class="pp-back" data-go="/" data-status="Go back to Pocket Town">&laquo; Back to Pocket Town</a>
+      </div>${inner}${legal()}</div>`;
+  }
+  const POPS = {
+    help: ['PocketPals Help', `<b>Need help?</b><ul><li>Click on the <b>heart compact</b> to open Pocket Town.</li><li>Click on a place in town to visit it.</li><li>Games need <b>FlashPlay 6</b>. If a game won't load, click Refresh!</li><li>Your rooms and scores are saved on this computer.</li></ul>Still stuck? Ask a grown-up!`],
+    privacy: ['Privacy Policy', `<b>PocketPals.com Privacy Policy</b><br><small>Last updated: March 3, 2003</small><p>PocketPals Co. respects the privacy of the children who visit our site. We do not collect last names, addresses, phone numbers or e-mail addresses from children. Screen names, rooms and high scores are stored only on your own computer ("cookies").</p><p>Parents may contact Customer Service at any time. This policy may change. Please check back often!</p>`],
+    terms: ['Terms of Use', `<b>Terms of Use</b><p>By using PocketPals.com you agree to have FUN, be nice to your friends and ask a grown-up before buying anything. All content &copy; 2003 PocketPals Co. All rights reserved. Do not copy our pictures to your own web page without permission (but you CAN link to us!).</p>`],
+    send: ['Send This Page to a Friend!', `<p>Tell your BFF about PocketPals!</p><p>Your first name:<br><input class="pp-in" maxlength="12"></p><p>Friend's first name:<br><input class="pp-in" maxlength="12"></p><button class="pp-btn pp-pop-ok">Send! &#9993;</button><p><small>We never save e-mail addresses.</small></p>`],
+    webmaster: ['E-mail the Webmaster', `<p>Found a broken link? Have an idea for a new game?</p><p><b>webmaster@pocketpals.com</b></p><p><small>Sorry, we can't answer every e-mail, but we read them all! &#9829;</small></p><button class="pp-btn pp-pop-ok">OK</button>`]
+  };
+  function popup(ctx, k, extra) {
+    const [title, html] = POPS[k] || extra;
+    ctx.sfx.pop();
+    const w = ctx.window({ title: title + ' - PocketPals.com', html: `<div class="pp-pop-in">${html}</div>`, width: 300, cls: 'site-pocketpals pp-pop' });
+    const ok = w.body.querySelector('.pp-pop-ok');
+    if (ok) ok.onclick = () => { ctx.sfx.ding(); if (k === 'send') ctx.toast('Your message is on its way! &#9993;'); w.close(); };
+    return w;
+  }
+  // per-page chrome wiring: section look, status-bar labels (mystery-meat nav), pop-up links, Loading... interstitial
+  function chrome(page, ctx, sec) {
+    page.classList.remove('pp-sec-main', 'pp-sec-arcade', 'pp-sec-club');
+    page.classList.add('pp-sec-' + sec);
+    ctx.on(page, 'pointerover', e => { const t = e.target.closest('[data-status]'); if (t) ctx.setStatus(t.dataset.status); });
+    ctx.on(page, 'pointerdown', e => { const t = e.target.closest('[data-status]'); if (t) ctx.setStatus(t.dataset.status); });
+    ctx.on(page, 'pointerout', e => { if (e.target.closest('[data-status]')) ctx.setStatus(''); });
+    page.querySelectorAll('[data-pop]').forEach(a => a.onclick = () => popup(ctx, a.dataset.pop));
+    const last = sessionStorage.getItem('pp.sec');
+    sessionStorage.setItem('pp.sec', sec);
+    if (last && last !== sec && sec !== 'main') {
+      const il = document.createElement('div'); il.className = 'pp-inter';
+      il.innerHTML = `<div><b>Loading ${SECTIONS[sec]}...</b><div class="pp-sbar"><div></div></div><small>Please wait. Tap to skip &raquo;</small></div>`;
+      page.querySelector('.pp-wrap').appendChild(il);
+      il.onclick = () => il.remove();
+      ctx.timeout(() => il.remove(), 1100);
+    }
+  }
+  const burstNew = (t = 'NEW!') => `<span class="pp-burst">${t}</span>`;
+  // 88x31 "link to us" badges
+  const BADGES = [
+    ['PocketPals', 'CLUB', '#ff3399', '#ffff00'], ['GIRLS', 'RULE!', '#9933cc', '#00ffff'],
+    ['Best viewed', '800 x 600', '#000080', '#ffffff'], ['Made w/', 'Notepad', '#ffffff', '#ff3399'], ['Pocket', 'WEBRING', '#00cccc', '#ffff00']
+  ];
+  const badges = () => `<div class="pp-badges">${BADGES.map(([a, b, bg, fg]) => `<span class="pp-88" style="background:${bg};color:${fg}"><i>${a}</i><b>${b}</b></span>`).join('')}</div>`;
   // DOM particle burst (sparkles, hearts...) inside a positioned container, coords in container px
   function burst(box, x, y, n = 14, chars = ['✦', '♥', '★', '✧'], colors = ['#ff6fb5', '#ffe14d', '#7fe8e0', '#c79bff', '#fff']) {
     for (let i = 0; i < n; i++) {
@@ -166,10 +261,10 @@
      ============================================================ */
   const PLACES = [
     { k: 'party', name: 'Party House', go: '/room', x: 78, y: 80, svg: `<path d="M6 26 L30 6 L54 26Z" fill="#ff6fb5" stroke="#c43d84" stroke-width="2"/><rect x="10" y="24" width="40" height="24" rx="3" fill="#fff4fb" stroke="#e58ab9" stroke-width="2"/><rect x="25" y="33" width="10" height="15" rx="4" fill="#b48cff"/><path d="M18 31 c-3 -3 -6 1 0 5 c6 -4 3 -8 0 -5Z" fill="#ff4f9a"/><path d="M42 31 c-3 -3 -6 1 0 5 c6 -4 3 -8 0 -5Z" fill="#ff4f9a"/><circle cx="12" cy="10" r="4" fill="#ffe14d"/><path d="M12 14 L12 24" stroke="#999"/><circle cx="48" cy="8" r="4" fill="#7fe0ff"/><path d="M48 12 L48 22" stroke="#999"/>` },
-    { k: 'mall', name: 'Mall', go: '/games/mall', x: 222, y: 80, svg: `<rect x="4" y="16" width="52" height="32" rx="3" fill="#e9ddff" stroke="#9b7ad8" stroke-width="2"/><path d="M4 16 L10 8 L50 8 L56 16Z" fill="#b48cff" stroke="#8a62d0" stroke-width="2"/><path d="M6 18 h48 v6 h-48z" fill="#ff9ccd"/><path d="M6 18 h8 v6 h-8z M22 18 h8 v6 h-8z M38 18 h8 v6 h-8z" fill="#fff"/><rect x="10" y="30" width="12" height="14" fill="#9fe6ff"/><rect x="38" y="30" width="12" height="14" fill="#9fe6ff"/><rect x="25" y="32" width="10" height="16" fill="#8a62d0"/><text x="30" y="15" font-size="7" font-family="Fredoka" font-weight="700" text-anchor="middle" fill="#fff">MALL</text>` },
+    { k: 'mall', name: 'Mall', go: '/games/mall', x: 222, y: 80, svg: `<rect x="4" y="16" width="52" height="32" rx="3" fill="#e9ddff" stroke="#9b7ad8" stroke-width="2"/><path d="M4 16 L10 8 L50 8 L56 16Z" fill="#b48cff" stroke="#8a62d0" stroke-width="2"/><path d="M6 18 h48 v6 h-48z" fill="#ff9ccd"/><path d="M6 18 h8 v6 h-8z M22 18 h8 v6 h-8z M38 18 h8 v6 h-8z" fill="#fff"/><rect x="10" y="30" width="12" height="14" fill="#9fe6ff"/><rect x="38" y="30" width="12" height="14" fill="#9fe6ff"/><rect x="25" y="32" width="10" height="16" fill="#8a62d0"/><text x="30" y="15" font-size="7" font-family="Verdana" font-weight="700" text-anchor="middle" fill="#fff">MALL</text>` },
     { k: 'pool', name: 'Pool', go: '/games/pool', x: 90, y: 150, svg: `<rect x="4" y="12" width="52" height="34" rx="12" fill="#fff" stroke="#9adbd6" stroke-width="3"/><rect x="9" y="17" width="42" height="24" rx="9" fill="#5fd8e8"/><path d="M12 27 q5 -4 10 0 t10 0 t10 0 t8 0" stroke="#fff" stroke-width="2" fill="none"/><circle cx="20" cy="33" r="6" fill="none" stroke="#ff6fb5" stroke-width="4"/><circle cx="40" cy="22" r="4" fill="#ffe14d"/><path d="M50 6 L50 14" stroke="#8a5a2b" stroke-width="2"/><path d="M50 6 c-6 -2 -10 2 -12 4 M50 6 c6 -2 10 2 12 4" stroke="#4cc46b" stroke-width="3" fill="none"/>` },
     { k: 'icecream', name: 'Ice Cream', go: '/games/sundae', x: 210, y: 150, svg: `<rect x="8" y="22" width="44" height="26" rx="3" fill="#fff8d6" stroke="#e6c25a" stroke-width="2"/><path d="M6 22 h48 l-4 -8 h-40z" fill="#7fe0d8" stroke="#3fb5aa" stroke-width="2"/><path d="M10 14 h6 l-2 8 h-6z M22 14 h6 l-1 8 h-6z M34 14 h6 l1 8 h-6z M46 14 h4 l2 8 h-6z" fill="#fff"/><path d="M30 0 L24 10 L36 10Z" fill="#e9a956" transform="translate(0 0)"/><circle cx="30" cy="-1" r="6" fill="#ff9ccd"/><rect x="14" y="30" width="12" height="18" fill="#ffb3d9"/><rect x="32" y="28" width="14" height="10" fill="#bff3ff"/>` },
-    { k: 'pals', name: 'Pals Club', go: '/pals', x: 150, y: 198, svg: `<rect x="10" y="20" width="40" height="28" rx="4" fill="#fff1b8" stroke="#e0b83a" stroke-width="2"/><path d="M6 22 L30 4 L54 22Z" fill="#ffd23f" stroke="#d9a92f" stroke-width="2"/><path d="${'M30 9 l2 4 4 .5 -3 3 1 4 -4 -2 -4 2 1 -4 -3 -3 4 -.5z'}" fill="#ff6fb5"/><rect x="25" y="32" width="10" height="16" rx="5" fill="#36c9bd"/><circle cx="17" cy="32" r="4" fill="#9fe6ff" stroke="#fff"/><circle cx="43" cy="32" r="4" fill="#9fe6ff" stroke="#fff"/>` },
+    { k: 'pals', name: 'Friends', go: '/pals', x: 150, y: 198, svg: `<rect x="10" y="20" width="40" height="28" rx="4" fill="#fff1b8" stroke="#e0b83a" stroke-width="2"/><path d="M6 22 L30 4 L54 22Z" fill="#ffd23f" stroke="#d9a92f" stroke-width="2"/><path d="${'M30 9 l2 4 4 .5 -3 3 1 4 -4 -2 -4 2 1 -4 -3 -3 4 -.5z'}" fill="#ff6fb5"/><rect x="25" y="32" width="10" height="16" rx="5" fill="#36c9bd"/><circle cx="17" cy="32" r="4" fill="#9fe6ff" stroke="#fff"/><circle cx="43" cy="32" r="4" fill="#9fe6ff" stroke="#fff"/>` },
     { k: 'beads', name: 'Bead Booth', go: '/bracelet', x: 150, y: 116, svg: `<path d="M10 22 h40 l-4 -10 h-32z" fill="#ff9ccd" stroke="#e05a9a" stroke-width="2"/><rect x="12" y="22" width="36" height="22" rx="3" fill="#fff" stroke="#e58ab9" stroke-width="2"/><circle cx="20" cy="33" r="4" fill="#ff6fb5"/><circle cx="30" cy="35" r="4" fill="#36c9bd"/><circle cx="40" cy="33" r="4" fill="#ffd23f"/><path d="M16 30 Q30 42 44 30" stroke="#b48cff" stroke-width="1.5" fill="none"/>` }
   ];
   function townMap() {
@@ -177,19 +272,47 @@
     const trees = [[40, 120], [258, 116], [118, 54], [182, 54], [116, 210], [186, 210], [60, 140], [244, 140]];
     return `<svg class="pp-map" viewBox="0 0 300 250">
       <defs><clipPath id="ppHeartClip"><path d="${HEART}" transform="translate(150 125) scale(.88) translate(-150 -125)"/></clipPath>
-      <radialGradient id="ppGrass" cx=".5" cy=".35" r=".7"><stop offset="0" stop-color="#d8ffc9"/><stop offset="1" stop-color="#8fe0a4"/></radialGradient></defs>
-      <path d="${HEART}" fill="url(#ppGrass)" transform="translate(150 125) scale(.88) translate(-150 -125)"/>
+      <pattern id="ppGrass" width="12" height="12" patternUnits="userSpaceOnUse"><rect width="12" height="12" fill="#99ee66"/><path d="M2 4 l1 -2 1 2 M8 10 l1 -2 1 2" stroke="#55bb33" stroke-width="1" fill="none"/></pattern></defs>
+      <path d="${HEART}" fill="url(#ppGrass)" stroke="#000" stroke-width="2" transform="translate(150 125) scale(.88) translate(-150 -125)"/>
       <g clip-path="url(#ppHeartClip)">
-        <path d="M170 0 C150 40 260 60 300 40 L300 0Z" fill="#9fe6ff" opacity=".7"/>
-        <path d="${roads}" stroke="#fff6dc" stroke-width="13" fill="none" stroke-linecap="round"/>
+        <path d="M170 0 C150 40 260 60 300 40 L300 0Z" fill="#66ccff"/>
+        <path d="${roads}" stroke="#000" stroke-width="15" fill="none" stroke-linecap="round"/><path d="${roads}" stroke="#ffeecc" stroke-width="12" fill="none" stroke-linecap="round"/>
         <path d="${roads}" stroke="#f0d79a" stroke-width="1.5" stroke-dasharray="4 5" fill="none"/>
-        ${trees.map(([x, y]) => `<g><rect x="${x - 1.5}" y="${y}" width="3" height="8" fill="#a0723f"/><circle cx="${x}" cy="${y - 2}" r="7" fill="#4cc46b"/><circle cx="${x - 2}" cy="${y - 4}" r="2.5" fill="#9ff0a8"/></g>`).join('')}
+        ${trees.map(([x, y]) => `<g><rect x="${x - 1.5}" y="${y}" width="3" height="8" fill="#a0723f"/><circle cx="${x}" cy="${y - 2}" r="7" fill="#33aa33" stroke="#000" stroke-width="1.5"/><rect x="${x - 4}" y="${y - 6}" width="3" height="3" fill="#99ff99"/></g>`).join('')}
         ${[[30, 96], [270, 96], [150, 230], [100, 186], [200, 186]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="3" fill="#ff9ccd"/><circle cx="${x}" cy="${y}" r="1.2" fill="#ffe14d"/>`).join('')}
       </g>
-      <path d="${HEART}" fill="none" stroke="rgba(255,255,255,.7)" stroke-width="2" transform="translate(150 125) scale(.88) translate(-150 -125)"/>
     </svg>`;
   }
+  // Flash intro / splash: once per browser session
+  function intro(page, ctx) {
+    page.innerHTML = `<div class="pp-intro">
+      <div class="pp-intro-movie">
+        <div class="pp-intro-logo">${LOGO}</div>
+        <div class="pp-intro-heart">${emblem('heart', '#ff66cc', '#cc0099')}</div>
+        <div class="pp-intro-tag">Tiny worlds... <b>BIG</b> fun!</div>
+        <div class="pp-intro-load"><div class="pp-sbar"><div></div></div><small class="pp-intro-pct">Loading Pocket Town... 0%</small></div>
+        <button class="pp-btn pp-enter hidden">Click here to ENTER &raquo;</button>
+        ${[[60, 60], [700, 80], [120, 260], [660, 250], [400, 40]].map(([x, y], i) => `<span class="pp-intro-tw" style="left:${x}px;top:${y}px;animation-delay:${i * .2}s">${ic('sparkle', 26)}</span>`).join('')}
+        <a class="pp-skip">Skip Intro &raquo;&raquo;</a>
+      </div>
+      <div class="pp-intro-foot">Requires <b>FlashPlay 6</b> or higher. <a class="pp-a pp-getflash">Get it here!</a> &nbsp;|&nbsp; <a class="pp-a" data-go="/sitemap">Low bandwidth version</a><br>&copy; 2003 PocketPals Co. All Rights Reserved.</div>
+    </div>`;
+    const enter = () => { sessionStorage.setItem('pp.intro', '1'); ctx.sfx.pop(); home(page, ctx); };
+    let pct = 0;
+    const bar = page.querySelector('.pp-intro-load .pp-sbar div'), lbl = page.querySelector('.pp-intro-pct');
+    bar.style.animation = 'none';
+    const iv = ctx.interval(() => {
+      pct = Math.min(100, pct + 9 + Math.floor(Math.random() * 12));
+      bar.style.width = pct + '%'; lbl.textContent = 'Loading Pocket Town... ' + pct + '%';
+      if (pct >= 100) { clearInterval(iv); page.querySelector('.pp-intro-load').classList.add('hidden'); page.querySelector('.pp-enter').classList.remove('hidden'); }
+    }, 160);
+    page.querySelector('.pp-enter').onclick = enter;
+    page.querySelector('.pp-skip').onclick = enter;
+    page.querySelector('.pp-getflash').onclick = () => ctx.alert('Good news! You already have FlashPlay 6 installed. Enjoy PocketPals!');
+    ctx.setStatus('Loading http://www.pocketpals.com/intro.swf ...');
+  }
   function home(page, ctx) {
+    if (sessionStorage.getItem('pp.intro') !== '1') { intro(page, ctx); return; }
     const opened = sessionStorage.getItem('pp.townOpen') === '1';
     const pal = PALS[new Date().getDate() % PALS.length];
     const news = [
@@ -206,67 +329,71 @@
         </div>
         <div class="pp-compact">
           <div class="pp-base">
-            <svg class="pp-base-shape" viewBox="0 0 300 250"><defs><linearGradient id="ppBaseG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9ff3ea"/><stop offset="1" stop-color="#3fc1b5"/></linearGradient></defs>
-              <path d="${HEART}" fill="url(#ppBaseG)" stroke="#2ea89c" stroke-width="4"/></svg>
+            <svg class="pp-base-shape" viewBox="0 0 300 250"><path d="${HEART}" fill="#33cccc" stroke="#000" stroke-width="5"/></svg>
             ${townMap()}
-            <div class="pp-places">${PLACES.map((p, i) => `<button class="pp-place pp-pl-${p.k}" data-k="${p.k}" style="left:${p.x}px;top:${p.y}px;--d:${.25 + i * .09}s"><svg viewBox="0 -8 60 58">${p.svg}</svg><span>${p.name}</span></button>`).join('')}</div>
+            <div class="pp-places">${PLACES.map((p, i) => `<button class="pp-place pp-pl-${p.k}" data-k="${p.k}" data-status="Visit the ${p.name}!" style="left:${p.x}px;top:${p.y}px;--d:${.25 + i * .09}s"><svg viewBox="0 -8 60 58">${p.svg}</svg><span>${p.name}</span></button>`).join('')}</div>
             <div class="pp-town-sign">Pocket Town</div>
           </div>
           <div class="pp-lid">
             <div class="pp-lid-front">
-              <svg viewBox="0 0 300 250"><defs>
-                <linearGradient id="ppLidG" x1="0" y1="0" x2=".3" y2="1"><stop offset="0" stop-color="#ffc2e4"/><stop offset=".55" stop-color="#ff6fb5"/><stop offset="1" stop-color="#e2458f"/></linearGradient>
-                <radialGradient id="ppGem" cx=".35" cy=".3" r=".7"><stop offset="0" stop-color="#fff"/><stop offset=".3" stop-color="#c8f6ff"/><stop offset="1" stop-color="#36c9bd"/></radialGradient></defs>
-                <path d="${HEART}" fill="url(#ppLidG)" stroke="#c43d84" stroke-width="4"/>
-                <path d="${HEART}" fill="none" stroke="#ffd6ec" stroke-width="3" transform="translate(150 125) scale(.9) translate(-150 -125)" stroke-dasharray="2 7" stroke-linecap="round"/>
-                <path d="M40 60 C50 30 90 22 112 34" stroke="#fff" stroke-width="12" stroke-linecap="round" fill="none" opacity=".55"/>
-                <path d="M28 96 C28 88 30 80 34 74" stroke="#fff" stroke-width="7" stroke-linecap="round" fill="none" opacity=".45"/>
-                <g class="pp-gem"><path d="M150 150 L128 128 L138 112 L162 112 L172 128Z" fill="url(#ppGem)" stroke="#fff" stroke-width="3"/><path d="M128 128 L172 128 M138 112 L150 128 L162 112 M150 128 L150 150" stroke="#fff" stroke-width="1.2" opacity=".8"/></g>
-                <text x="150" y="94" text-anchor="middle" font-family="Pacifico" font-size="28" fill="#fff" stroke="#c43d84" stroke-width="5" stroke-linejoin="round" paint-order="stroke">PocketPals</text>
+              <svg viewBox="0 0 300 250">
+                <path d="${HEART}" fill="#ff66cc" stroke="#cc0099" stroke-width="6"/>
+                <path d="${HEART}" fill="none" stroke="#ffccee" stroke-width="3" transform="translate(150 125) scale(.9) translate(-150 -125)" stroke-dasharray="3 6"/>
+                <path d="M44 70 C48 46 74 28 104 30" stroke="#fff" stroke-width="10" stroke-linecap="round" fill="none"/><circle cx="36" cy="90" r="5" fill="#fff"/>
+                <g class="pp-gem"><path d="M150 152 L126 128 L137 111 L163 111 L174 128Z" fill="#66ffff" stroke="#000" stroke-width="3" stroke-linejoin="round"/><path d="M126 128 L174 128 M137 111 L150 128 L163 111 M150 128 L150 152" stroke="#009999" stroke-width="1.5"/><path d="M139 116 L146 116 L141 124Z" fill="#fff"/></g>
+                <text x="150" y="94" text-anchor="middle" font-family="Pacifico" font-size="28" fill="#fff" stroke="#000" stroke-width="6" stroke-linejoin="round" paint-order="stroke">PocketPals</text>
               </svg>
-              <div class="pp-tapme">✦ Tap to open! ✦</div>
+              <div class="pp-tapme">&#9733; Tap to open! &#9733;</div>
               <div class="pp-clasp"></div>
             </div>
             <div class="pp-lid-back">
-              <svg viewBox="0 0 300 250"><defs><linearGradient id="ppMirror" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#eaf7ff"/><stop offset=".5" stop-color="#bfdcf3"/><stop offset=".52" stop-color="#e6f4ff"/><stop offset="1" stop-color="#a8cbe8"/></linearGradient></defs>
-                <path d="${HEART}" fill="#ffc2e4" stroke="#c43d84" stroke-width="4"/>
-                <path d="${HEART}" fill="url(#ppMirror)" transform="translate(150 125) scale(.84) translate(-150 -125)"/>
-                <path d="M70 50 L110 30 M60 76 L130 40" stroke="#fff" stroke-width="5" opacity=".7" stroke-linecap="round"/></svg>
+              <svg viewBox="0 0 300 250">
+                <path d="${HEART}" fill="#ff99cc" stroke="#000" stroke-width="5"/>
+                <path d="${HEART}" fill="#ccf0ff" stroke="#000" stroke-width="2" transform="translate(150 125) scale(.84) translate(-150 -125)"/>
+                <path d="M62 52 L104 30 L110 36 L68 58Z M58 76 L126 40 L130 46 L62 82Z" fill="#fff"/></svg>
               <div class="pp-mirror-txt">Welcome to<br><b>Pocket Town!</b><small>Where tiny is TERRIFIC</small></div>
-              <button class="pp-mirror-btn" data-go="/room">🛋️ Decorate a Room</button>
+              <button class="pp-btn pp-mirror-btn" data-go="/room">${ic('room', 16)} Decorate a Room</button>
             </div>
           </div>
         </div>
         <div class="pp-side pp-side-r">
-          <div class="pp-new"><b>✨ What's New</b>${news.slice(0, 3).map(n => `<p>${n[0] ? `<em>${n[0]}</em> ` : ''}${n[1]}</p>`).join('')}</div>
+          <div class="pp-box pp-new"><h3>${ic('star', 14)} What's New?</h3><div class="pp-boxin">${news.slice(0, 3).map(n => `<p>${n[0] ? `<em>${n[0]}</em> ` : '&raquo; '}${n[1]}</p>`).join('')}</div></div>
         </div>
-        <button class="pp-shut-btn">🔒 Snap<br>Shut</button>
+        <button class="pp-btn pp-shut-btn">Snap<br>Shut!</button>
+        <div class="pp-mapnote">${ic('sparkle', 14)} Click on a place in Pocket Town to visit it!</div>
         <div class="pp-fx"></div>
       </div>
+      <div class="pp-friends pp-box pp-box-aqua">
+        <h3>${ic('butterfly', 16)} Meet the Friends! ${burstNew()}</h3>
+        <div class="pp-fstrip">${PALS.map(p => `<a class="pp-fcirc" data-go="/pals?pal=${p.id}" data-status="Meet ${p.name}!" style="--c:${p.hex}"><span>${figure(p, p.outfit, { head: true })}</span><b>${p.short}</b></a>`).join('')}
+          <div class="pp-fblurb">Pippa, Coco, Mimi and Sunny are best friends who live in <b>Pocket Town</b>! <b>Click on a friend to learn more!</b> <a class="pp-a" data-go="/pals">Join the Friends Club &raquo;</a><br><a class="pp-a" data-go="/guestbook">Sign our Guestbook!</a> | <a class="pp-a" data-go="/contest">Bracelet Contest</a></div></div>
+      </div>
       <div class="pp-below">
-        <div class="pp-card pp-card-pink">
-          <h3>💌 Pocket Post</h3>
-          ${news.map(n => `<p>${n[0] ? `<em>${n[0]}</em> ` : '♥ '}${n[1]}</p>`).join('')}
+        <div class="pp-box pp-box-pink">
+          <h3>${ic('mail', 14)} Pocket Post</h3>
+          <div class="pp-boxin pp-scroll">${news.map(n => `<p>${n[0] ? `<em>${n[0]}</em> ` : '&hearts; '}${n[1]}</p>`).join('')}
+          <p class="pp-signup"><b>Sign up for our newsletter!</b><br><span class="pp-fakein">your e-mail</span> <a class="pp-a pp-join">Join!</a></p></div>
         </div>
-        <div class="pp-card pp-card-teal pp-potw">
-          <h3>⭐ Pal of the Week</h3>
-          <div class="pp-potw-in"><div class="pp-potw-fig">${figure(pal, palOutfit(ctx, pal))}</div>
-          <div><b style="color:${pal.hex}">${pal.name}</b><p>"${pal.quote}"</p><p><small>Fave color: ${pal.color}<br>Pet: ${pal.pet}</small></p><button class="gel-btn pink" data-go="/pals">Meet the Pals!</button></div></div>
+        <div class="pp-box pp-box-teal pp-potw">
+          <h3>${ic('flower', 14)} Friend of the Week</h3>
+          <div class="pp-boxin pp-potw-in"><div class="pp-potw-fig">${figure(pal, palOutfit(ctx, pal))}</div>
+          <div><b class="pp-potw-name" style="color:${pal.hex}">${pal.name}</b><p>"${pal.quote}"</p><p><small>Fave color: ${pal.color}<br>Pet: ${pal.pet}</small></p><button class="pp-btn" data-go="/pals">Meet the Friends!</button></div></div>
         </div>
-        <div class="pp-card pp-card-lilac">
-          <h3>🏆 My Top Scores</h3>
-          <table class="pp-scores">
-            <tr><td>🛍️ Mall Dash</td><td>${hi(ctx, 'mall')}</td></tr>
-            <tr><td>🏊 Pool Puzzle 3x3</td><td>${hi(ctx, 'pool3') ? hi(ctx, 'pool3') + ' moves' : '--'}</td></tr>
-            <tr><td>🏊 Pool Puzzle 4x4</td><td>${hi(ctx, 'pool4') ? hi(ctx, 'pool4') + ' moves' : '--'}</td></tr>
-            <tr><td>🍨 Sundae Stack</td><td>${hi(ctx, 'sundae')}</td></tr>
+        <div class="pp-box pp-box-lilac">
+          <h3>${ic('trophy', 14)} My Top Scores</h3>
+          <div class="pp-boxin"><table class="pp-scores">
+            <tr><th>Game</th><th>Best</th></tr>
+            <tr><td><a class="pp-a" data-go="/games/mall">Mall Dash</a></td><td>${hi(ctx, 'mall') || '--'}</td></tr>
+            <tr><td><a class="pp-a" data-go="/games/pool">Pool Puzzle 3x3</a></td><td>${hi(ctx, 'pool3') ? hi(ctx, 'pool3') + ' moves' : '--'}</td></tr>
+            <tr><td><a class="pp-a" data-go="/games/pool">Pool Puzzle 4x4</a></td><td>${hi(ctx, 'pool4') ? hi(ctx, 'pool4') + ' moves' : '--'}</td></tr>
+            <tr><td><a class="pp-a" data-go="/games/sundae">Sundae Stack</a></td><td>${hi(ctx, 'sundae') || '--'}</td></tr>
           </table>
-          <button class="gel-btn green" data-go="/games">Play Games ▶</button>
+          <button class="pp-btn green" data-go="/games">Play Games &#9658;</button></div>
         </div>
       </div>
       <div class="pp-foot">
-        <marquee scrollamount="3">♥ Pocket Town is OPEN! ♥ Collect all 8 PocketPals stickers! ♥ Tell your BFFs about PocketPals.com ♥ Snap it! Pack it! Take it everywhere! ♥</marquee>
-        <div>You are visitor # ${ctx.counter(27154)} &nbsp;|&nbsp; <span data-go="/pals">Meet the Pals</span> &nbsp;|&nbsp; Parents' Corner &nbsp;|&nbsp; &copy; 2002 PocketPals Co. All tiny rights reserved.</div>
+        <marquee scrollamount="4">&hearts; Pocket Town is OPEN! &hearts; Collect all 8 PocketPals stickers! &hearts; Tell your BFFs about PocketPals.com &hearts; Snap it! Pack it! Take it everywhere! &hearts;</marquee>
+        <div class="pp-foot-row"><span class="pp-ctr">You are visitor #<br>${ctx.counter(27154)}</span>${badges()}<span class="pp-uc" data-go="/contest"><span>&#9888; Bracelet Contest page<br><b>UNDER CONSTRUCTION</b></span></span></div>
       </div>`);
 
     const hero = page.querySelector('.pp-hero');
@@ -307,7 +434,9 @@
       burst(fx, (r.left + r.width / 2 - hr.left) / sc, (r.top + r.height / 2 - hr.top) / sc, 10);
       ctx.timeout(() => ctx.go(p.go), 420);
     });
-    ctx.sparkles(['#ff6fb5', '#fff', '#7fe8e0', '#ffe14d', '#c79bff']);
+    chrome(page, ctx, 'main');
+    page.querySelector('.pp-join').onclick = () => { ctx.sfx.ding(); ctx.alert('Thanks for signing up! The PocketPals Post comes out every Friday. (Remember to ask a grown-up first!)'); };
+    ctx.sparkles(['#ff3399', '#fff', '#00cccc', '#ffff00', '#9933cc']);
   }
 
   /* ============================================================
@@ -327,7 +456,7 @@
     ],
     decor: [
       { k: 'window', n: 'Window', s: 1.4, svg: `<rect x="8" y="8" width="44" height="40" rx="20" fill="#bff1ff" stroke="#fff" stroke-width="5"/><rect x="8" y="8" width="44" height="40" rx="20" fill="none" stroke="#b48cff" stroke-width="2"/><path d="M30 8 L30 48 M8 30 L52 30" stroke="#fff" stroke-width="3"/><circle cx="20" cy="20" r="5" fill="#ffe14d"/><path d="M34 40 q4 -6 8 0 q4 -4 6 2" fill="#fff"/><path d="M4 8 q8 26 0 46" stroke="#ff9ccd" stroke-width="6" fill="none"/><path d="M56 8 q-8 26 0 46" stroke="#ff9ccd" stroke-width="6" fill="none"/>` },
-      { k: 'poster', n: 'Heart Poster', s: 1, svg: `<rect x="10" y="8" width="40" height="46" rx="2" fill="#fff" stroke="#b48cff" stroke-width="2" transform="rotate(-4 30 30)"/><path d="M30 42 C14 32 14 18 24 18 C28 18 30 22 30 22 C30 22 32 18 36 18 C46 18 46 32 30 42Z" fill="#ff6fb5"/><circle cx="30" cy="8" r="3" fill="#36c9bd"/><text x="30" y="52" font-size="7" font-family="Fredoka" text-anchor="middle" fill="#8a62d0" font-weight="700">BFF 4EVA</text>` },
+      { k: 'poster', n: 'Heart Poster', s: 1, svg: `<rect x="10" y="8" width="40" height="46" rx="2" fill="#fff" stroke="#b48cff" stroke-width="2" transform="rotate(-4 30 30)"/><path d="M30 42 C14 32 14 18 24 18 C28 18 30 22 30 22 C30 22 32 18 36 18 C46 18 46 32 30 42Z" fill="#ff6fb5"/><circle cx="30" cy="8" r="3" fill="#36c9bd"/><text x="30" y="52" font-size="7" font-family="Comic Neue" text-anchor="middle" fill="#8a62d0" font-weight="700">BFF 4EVA</text>` },
       { k: 'rug', n: 'Shag Rug', s: 1.8, svg: `<ellipse cx="30" cy="34" rx="28" ry="12" fill="#c79bff" stroke="#9b6bff" stroke-width="2" stroke-dasharray="2 2"/><ellipse cx="30" cy="34" rx="18" ry="7" fill="#e4d1ff"/><ellipse cx="30" cy="34" rx="8" ry="3" fill="#ff9ccd"/>` },
       { k: 'plant', n: 'Plant', s: 1, svg: `<path d="M20 40 L40 40 L37 56 L23 56Z" fill="#ff9ccd" stroke="#d9649e" stroke-width="2"/><path d="M30 40 C26 30 16 26 10 28 C14 34 22 36 30 40Z M30 40 C34 28 44 22 50 24 C46 32 38 36 30 40Z M30 40 C28 26 30 14 34 8 C38 18 36 30 30 40Z" fill="#4cc46b" stroke="#2c9e4a" stroke-width="1.5"/>` },
       { k: 'flowers', n: 'Flowers', s: .9, svg: `<path d="M24 38 L36 38 L34 56 L26 56Z" fill="#bff1ff" stroke="#59b6d6" stroke-width="2" opacity=".9"/><path d="M30 38 L22 20 M30 38 L30 14 M30 38 L40 20" stroke="#2c9e4a" stroke-width="2"/>${[[22, 18, '#ff6fb5'], [30, 12, '#ffe14d'], [40, 18, '#b48cff']].map(([x, y, c]) => `<g>${[0, 72, 144, 216, 288].map(a => `<circle cx="${x + Math.cos(a * Math.PI / 180) * 4}" cy="${y + Math.sin(a * Math.PI / 180) * 4}" r="3.2" fill="${c}"/>`).join('')}<circle cx="${x}" cy="${y}" r="2.4" fill="#fff"/></g>`).join('')}` },
@@ -356,7 +485,7 @@
       { k: 'boombox', n: 'Boombox', s: 1, svg: `<path d="M18 16 C18 8 42 8 42 16" stroke="#9b6bff" stroke-width="3" fill="none"/><rect x="4" y="16" width="52" height="30" rx="6" fill="#c79bff" stroke="#8a62d0" stroke-width="2"/><circle cx="16" cy="32" r="9" fill="#3a3550"/><circle cx="44" cy="32" r="9" fill="#3a3550"/><circle cx="16" cy="32" r="4" fill="#7fe0ff"/><circle cx="44" cy="32" r="4" fill="#7fe0ff"/><rect x="24" y="22" width="12" height="7" rx="1" fill="#bff1ff"/><circle cx="27" cy="38" r="2" fill="#ff6fb5"/><circle cx="33" cy="38" r="2" fill="#ffe14d"/>` }
     ]
   };
-  const CATS = [['furniture', '🛏️', 'Furniture'], ['decor', '🖼️', 'Decor'], ['treats', '🧁', 'Treats'], ['fun', '🐱', 'Fun']];
+  const CATS = [['furniture', 'bed', 'Furniture'], ['decor', 'poster', 'Decor'], ['treats', 'cupcake', 'Treats'], ['fun', 'kitty', 'Fun']];
   const ITEM_BY = {}; Object.values(ITEMS).flat().forEach(it => ITEM_BY[it.k] = it);
   const itemSvg = (it) => `<svg viewBox="0 0 60 60" xmlns="http://www.w3.org/2000/svg">${it.svg}</svg>`;
   const WALLS = [
@@ -410,18 +539,19 @@
         </div>
         <div class="pp-dr">
           <div class="pp-tools">
-            <button data-t="smaller" title="Smaller">➖</button><button data-t="bigger" title="Bigger">➕</button>
-            <button data-t="rotl" title="Rotate">↺</button><button data-t="rotr" title="Rotate">↻</button>
-            <button data-t="flip" title="Flip">⇋</button><button data-t="del" title="Delete">🗑️</button>
+            <button data-t="smaller" title="Smaller">&minus;</button><button data-t="bigger" title="Bigger">+</button>
+            <button data-t="rotl" title="Rotate">&#8634;</button><button data-t="rotr" title="Rotate">&#8635;</button>
+            <button data-t="flip" title="Flip">&#8660;</button><button data-t="del" title="Delete" class="pp-del">&#10006;</button>
           </div>
-          <div class="pp-cats">${CATS.map(([k, i, n]) => `<button data-c="${k}"><span>${i}</span>${n}</button>`).join('')}</div>
+          <div class="pp-cats">${CATS.map(([k, i, n]) => `<button data-c="${k}">${itemSvg(ITEM_BY[i])}${n}</button>`).join('')}</div>
           <div class="pp-tray"></div>
-          <div class="pp-dbtns"><button class="gel-btn pink pp-snapbtn">🔒 Snap Shut!</button><button class="gel-btn orange pp-clearbtn">Clear</button></div>
+          <div class="pp-dbtns"><button class="pp-btn pp-snapbtn">Snap Shut! &#9829;</button><button class="pp-btn orange pp-clearbtn">Clear</button></div>
         </div>
         <div class="pp-fx"></div>
       </div>
-      <div class="pp-tip">💡 <b>Tip:</b> Drag stickers from the tray into your room. Tap one to pick it, then use ➖ ➕ ↺ ↻ ⇋. Drag it back out of the room to throw it away! Your rooms save automatically.</div>`);
+      <div class="pp-tip"><b class="pp-tag">TIP!</b> Drag stickers from the tray into your room. Tap one to pick it, then use <b>&minus; + &#8634; &#8635; &#8660;</b>. Drag it back out of the room to throw it away! Your rooms save automatically. <span class="pp-blink">&#9733; NEW: Pool Deck compact! &#9733;</span></div>`);
 
+    chrome(page, ctx, 'main');
     const des = page.querySelector('.pp-designer');
     const comp = page.querySelector('.pp-rcompact');
     const roomEl = page.querySelector('.pp-rroom');
@@ -446,7 +576,7 @@
       page.querySelectorAll('.pp-walls button').forEach(b => b.classList.toggle('on', +b.dataset.w === data.wall));
       page.querySelectorAll('.pp-floors button').forEach(b => b.classList.toggle('on', +b.dataset.f === data.floor));
       page.querySelector('.pp-rlid-em').innerHTML = emblem(R.shape, shade(R.rim, .14), R.rimDk);
-      page.querySelector('.pp-rlid-txt').innerHTML = `<b>My ${R.name}</b><small>is snapped shut &amp; saved!</small><span>Tap to open ✦</span>`;
+      page.querySelector('.pp-rlid-txt').innerHTML = `<b>My ${R.name}</b><small>is snapped shut &amp; saved!</small><span>Tap to open &#9733;</span>`;
     }
     function placeEl(el, it) {
       const base = 60 * it.s;
@@ -593,20 +723,41 @@
     stage.appendChild(c); return [c, c.getContext('2d')];
   }
   function rr(g, x, y, w, h, r) { g.beginPath(); g.moveTo(x + r, y); g.arcTo(x + w, y, x + w, y + h, r); g.arcTo(x + w, y + h, x, y + h, r); g.arcTo(x, y + h, x, y, r); g.arcTo(x, y, x + w, y, r); g.closePath(); }
-  function txt(g, s, x, y, size, fill, stroke, align = 'center', font = 'Fredoka') {
-    g.font = `700 ${size}px ${font}, 'Fredoka', sans-serif`; g.textAlign = align; g.textBaseline = 'middle';
+  const CF = "'Comic Neue', 'Comic Sans MS'";
+  function txt(g, s, x, y, size, fill, stroke, align = 'center', font = CF) {
+    g.font = `700 ${size}px ${font}, ${CF}, sans-serif`; g.textAlign = align; g.textBaseline = 'middle';
     if (stroke) { g.lineWidth = Math.max(3, size / 5); g.strokeStyle = stroke; g.lineJoin = 'round'; g.strokeText(s, x, y); }
     g.fillStyle = fill; g.fillText(s, x, y);
   }
   function emo(g, e, x, y, size) { g.font = `${size}px 'Apple Color Emoji','Segoe UI Emoji','Noto Color Emoji',sans-serif`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillStyle = '#000'; g.fillText(e, x, y); }
+  // 2003-Flash pill button: thick white rim, hard-stop gloss, magenta outline, hard drop shadow
   function gbtn(g, x, y, w, h, label, c1, c2, size = 20) {
-    g.save(); g.shadowColor = 'rgba(0,0,0,.25)'; g.shadowOffsetY = 4; g.shadowBlur = 6;
-    const gr = g.createLinearGradient(0, y, 0, y + h); gr.addColorStop(0, c1); gr.addColorStop(1, c2);
-    rr(g, x, y, w, h, h / 2); g.fillStyle = gr; g.fill(); g.restore();
-    g.lineWidth = 3; g.strokeStyle = '#fff'; rr(g, x, y, w, h, h / 2); g.stroke();
-    g.fillStyle = 'rgba(255,255,255,.45)'; rr(g, x + 8, y + 3, w - 16, h * .4, h * .2); g.fill();
-    txt(g, label, x + w / 2, y + h / 2 + 1, size, '#fff', 'rgba(0,0,0,.25)');
+    x = Math.round(x); y = Math.round(y); const r = h / 2;
+    g.fillStyle = '#660066'; rr(g, x + 3, y + 3, w, h, r); g.fill();
+    g.fillStyle = '#fff'; rr(g, x, y, w, h, r); g.fill();
+    g.save(); rr(g, x + 4, y + 4, w - 8, h - 8, r - 4); g.clip();
+    g.fillStyle = c2; g.fillRect(x, y, w, h); g.fillStyle = c1; g.fillRect(x, y, w, h / 2);
+    g.fillStyle = 'rgba(255,255,255,.6)'; rr(g, x + 12, y + 7, w - 24, 5, 2.5); g.fill(); g.restore();
+    g.strokeStyle = '#cc0099'; g.lineWidth = 2; rr(g, x + 1, y + 1, w - 2, h - 2, r - 1); g.stroke();
+    txt(g, label, x + w / 2, y + h / 2 + 1, size, '#fff', '#660066');
   }
+  // promo/dialog panel: pastel fill + sparkles, thick white rounded rim, colored outline, hard shadow, (c) line
+  function panel(g, x, y, w, h, col, foot = true) {
+    g.fillStyle = '#660066'; rr(g, x + 6, y + 6, w, h, 22); g.fill();
+    g.fillStyle = col; rr(g, x, y, w, h, 22); g.fill();
+    g.fillStyle = '#fff'; rr(g, x + 3, y + 3, w - 6, h - 6, 19); g.fill();
+    g.fillStyle = '#fff0fa'; rr(g, x + 10, y + 10, w - 20, h - 20, 13); g.fill();
+    g.fillStyle = '#ffccee'; for (let yy = y + 20; yy < y + h - 16; yy += 18) for (let xx = x + 20 + ((yy / 18) % 2) * 9; xx < x + w - 16; xx += 18) { g.fillRect(xx - 1, yy - 3, 2, 6); g.fillRect(xx - 3, yy - 1, 6, 2); }
+    g.strokeStyle = col; g.lineWidth = 2; rr(g, x + 10, y + 10, w - 20, h - 20, 13); g.stroke();
+    if (foot) txt(g, '© 2003 PocketPals Co.  www.pocketpals.com', x + w / 2, y + h - 20, 10, '#cc66aa', null, 'center', 'Verdana');
+  }
+  function hudBox(g, x, y, w, h, fill = '#ffffff') {
+    g.fillStyle = '#660066'; rr(g, x + 3, y + 3, w, h, 12); g.fill();
+    g.fillStyle = '#fff'; rr(g, x, y, w, h, 12); g.fill();
+    g.fillStyle = fill; rr(g, x + 3, y + 3, w - 6, h - 6, 9); g.fill();
+    g.strokeStyle = '#cc0099'; g.lineWidth = 1.5; rr(g, x + .5, y + .5, w - 1, h - 1, 12); g.stroke();
+  }
+  const LG = "'Luckiest Guy'";
   const inR = (p, x, y, w, h) => p.x >= x && p.x <= x + w && p.y >= y && p.y <= y + h;
   // particles
   function Parts() {
@@ -618,7 +769,7 @@
       draw(g) {
         for (const p of a) {
           const al = 1 - p.t / p.life; g.globalAlpha = Math.max(0, al);
-          if (p.txt) txt(g, p.txt, p.x, p.y, 20, p.c, '#fff');
+          if (p.txt) txt(g, p.txt, p.x, p.y, 20, p.c, '#000');
           else if (p.ch) { g.fillStyle = p.c; g.font = `700 ${p.s * 2.4}px sans-serif`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(p.ch, p.x, p.y); }
           else { g.fillStyle = p.c; g.beginPath(); g.arc(p.x, p.y, p.s, 0, 7); g.fill(); }
         }
@@ -667,13 +818,11 @@
   const STORE_COLS = ['#ffc2e4', '#c9b2ff', '#9fe6ff', '#fff1a8', '#b8f5d0', '#ffd0b0'];
 
   function mallDash(stage, ctx) {
-    const W = 640, H = 400, T = 36, COLS = 17, ROWS = 10, OX = 14, OY = 38;
+    // 760x400 stage: maze on the left (612x360), side panel on the right with the d-pad (never covers the maze)
+    const W = 760, H = 400, T = 36, COLS = 17, ROWS = 10, OX = 4, OY = 36, PX = 622;
     const [cv, g] = mkCanvas(stage, W, H);
     const pad = document.createElement('div'); pad.className = 'pp-dpad';
-    pad.innerHTML = '<button data-d="0,-1" class="u">▲</button><button data-d="-1,0" class="l">◀</button><button data-d="1,0" class="r">▶</button><button data-d="0,1" class="d">▼</button>';
-    pad.style.cssText = 'position:absolute;right:6px;bottom:6px;width:138px;height:138px;display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(3,1fr);gap:2px;opacity:.6;touch-action:none';
-    const AREAS = { u: '1 / 2', l: '2 / 1', r: '2 / 3', d: '3 / 2' };
-    pad.querySelectorAll('button').forEach(b => { b.style.cssText = `grid-area:${AREAS[b.className]};border-radius:12px;border:2px solid #fff;background:linear-gradient(#e6dcff,#b48cff);color:#fff;font:18px sans-serif;padding:0;box-shadow:0 3px 0 #8a62d0;touch-action:none`; });
+    pad.innerHTML = '<button data-d="0,-1" class="u">&#9650;</button><button data-d="-1,0" class="l">&#9664;</button><button data-d="1,0" class="r">&#9654;</button><button data-d="0,1" class="d">&#9660;</button>';
     stage.appendChild(pad);
     const P = Parts();
     let state = 'title', level = 1, score = 0, lives = 3, time = 60, map, player, carts = [], items = [], total = 0, invuln = 0, msgT = 0, best = hi(ctx, 'mall'), want = [0, 0], tick = 0, shake = 0, lastSec = 99, newBest = false;
@@ -689,12 +838,12 @@
       while (q.length) { const [x, y] = q.shift(); for (const [dx, dy] of DIRS) { const nx = x + dx, ny = y + dy, k = nx + ',' + ny; if (open(nx, ny) && !seen.has(k)) { seen.add(k); q.push([nx, ny]); } } }
       const cells = [...seen].map(s => s.split(',').map(Number)).filter(([x, y]) => Math.abs(x - ps[0]) + Math.abs(y - ps[1]) > 2);
       for (let i = cells.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [cells[i], cells[j]] = [cells[j], cells[i]]; }
-      total = Math.min(5 + level * 2, 15);
+      total = Math.min(4 + level * 2, 15);
       items = cells.slice(0, total).map(([x, y]) => ({ x, y, e: pick(LOOT), bob: Math.random() * 6 }));
-      const nCarts = Math.min(1 + level, 6);
+      const nCarts = Math.min(level, 5); // level 1: a single lazy cart
       const spots = cs.concat(cells.filter(([x, y]) => Math.abs(x - ps[0]) + Math.abs(y - ps[1]) > 9));
-      carts = spots.slice(0, nCarts).map(([x, y]) => { const m = mover(x, y); m.sx = x; m.sy = y; m.spd = 2.3 + level * 0.3 + Math.random() * .3; return m; });
-      time = 60; want = [0, 0]; invuln = 1.2; lastSec = 99;
+      carts = spots.slice(0, nCarts).map(([x, y]) => { const m = mover(x, y); m.sx = x; m.sy = y; m.spd = (level === 1 ? 1.7 : 2.0 + level * 0.3) + Math.random() * .3; m.wait = 2.5; return m; });
+      time = level === 1 ? 75 : 60; want = [0, 0]; invuln = 1.2; lastSec = 99;
     }
     function step(m, dist, decide) {
       let guard = 0;
@@ -715,7 +864,7 @@
     const decideC = m => {
       const opts = DIRS.filter(([dx, dy]) => open(m.tx + dx, m.ty + dy) && !((m.dx || m.dy) && dx === -m.dx && dy === -m.dy));
       if (!opts.length) return [-m.dx, -m.dy];
-      if (Math.random() < 0.12 + level * 0.06) { opts.sort((a, b) => Math.hypot(m.tx + a[0] - player.x, m.ty + a[1] - player.y) - Math.hypot(m.tx + b[0] - player.x, m.ty + b[1] - player.y)); return opts[0]; }
+      if (Math.random() < (level === 1 ? 0.05 : level * 0.07)) { opts.sort((a, b) => Math.hypot(m.tx + a[0] - player.x, m.ty + a[1] - player.y) - Math.hypot(m.tx + b[0] - player.x, m.ty + b[1] - player.y)); return opts[0]; }
       return pick(opts);
     };
     function setWant(d) {
@@ -743,14 +892,14 @@
     cv.addEventListener('pointermove', e => {
       if (!sw) return; const p = ctx.toLocal(cv, e);
       const dx = p.x - sw.x, dy = p.y - sw.y;
-      if (Math.hypot(dx, dy) > 22) { setWant(Math.abs(dx) > Math.abs(dy) ? [Math.sign(dx), 0] : [0, Math.sign(dy)]); sw.x = p.x; sw.y = p.y; sw.used = true; }
+      if (Math.hypot(dx, dy) > 18) { setWant(Math.abs(dx) > Math.abs(dy) ? [Math.sign(dx), 0] : [0, Math.sign(dy)]); sw.x = p.x; sw.y = p.y; sw.used = true; }
     });
     const up = e => {
       if (!sw) return; const used = sw.used; sw = null;
       if (used || state !== 'play') return;
       const p = ctx.toLocal(cv, e);
       const dx = p.x - (OX + player.x * T + T / 2), dy = p.y - (OY + player.y * T + T / 2);
-      if (Math.hypot(dx, dy) > 10) setWant(Math.abs(dx) > Math.abs(dy) ? [Math.sign(dx), 0] : [0, Math.sign(dy)]);
+      if (p.x < PX && Math.hypot(dx, dy) > 10) setWant(Math.abs(dx) > Math.abs(dy) ? [Math.sign(dx), 0] : [0, Math.sign(dy)]);
     };
     cv.addEventListener('pointerup', up); cv.addEventListener('pointercancel', () => sw = null);
     pad.addEventListener('pointerdown', e => {
@@ -775,7 +924,7 @@
       if (sec <= 10 && sec !== lastSec && sec > 0) { lastSec = sec; ctx.sfx.tone(sec <= 3 ? 1200 : 900, .06, { type: 'square', vol: .06 }); }
       if (time <= 0) { time = 0; over("Time's up! The mall is closing!"); return; }
       step(player, 4.6 * dt, decideP);
-      carts.forEach(c => step(c, c.spd * dt, decideC));
+      carts.forEach(c => { if (c.wait > 0) { c.wait -= dt; return; } step(c, c.spd * dt, decideC); });
       invuln -= dt;
       for (let i = items.length - 1; i >= 0; i--) {
         const it = items[i];
@@ -790,9 +939,10 @@
       }
       if (invuln <= 0) {
         for (const c of carts) {
-          if (Math.hypot(c.x - player.x, c.y - player.y) < .7) {
-            lives--; invuln = 2; shake = 8; ctx.sfx.hit();
-            Object.assign(c, { x: c.sx, y: c.sy, tx: c.sx, ty: c.sy, dx: 0, dy: 0 }); // cart rolls back to its corner
+          if (Math.hypot(c.x - player.x, c.y - player.y) < .55) { // forgiving hitbox
+            c.wait = 1.5;
+            lives--; invuln = 2.5; shake = 8; ctx.sfx.hit();
+            Object.assign(c, { x: c.sx, y: c.sy, tx: c.sx, ty: c.sy, dx: 0, dy: 0, wait: 2 }); // cart rolls back to its corner
             const px = OX + player.x * T + T / 2, py = OY + player.y * T + T / 2;
             P.add(px, py, 16, ['#ff4f4f', '#ffb000', '#fff'], { ch: ['✶', '💥'] }); P.text(px, py - 16, 'Bonk!', '#e0218a');
             if (lives <= 0) { over('Oh no! You got bumped by too many carts!'); return; }
@@ -819,11 +969,12 @@
         const px = OX + x * T, py = OY + y * T;
         const edge = x === 0 || y === 0 || x === COLS - 1 || y === ROWS - 1;
         const col = edge ? '#b48cff' : STORE_COLS[(x * 7 + y * 3 + level) % STORE_COLS.length];
-        g.fillStyle = col; rr(g, px + 1, py + 1, T - 2, T - 2, 7); g.fill();
-        g.fillStyle = 'rgba(255,255,255,.55)'; rr(g, px + 4, py + 3, T - 8, 8, 4); g.fill();
+        g.fillStyle = col; g.fillRect(px + 1, py + 1, T - 2, T - 2);
+        g.strokeStyle = '#000'; g.lineWidth = 2; g.strokeRect(px + 2, py + 2, T - 4, T - 4);
+        g.fillStyle = '#fff'; g.fillRect(px + 5, py + 5, T - 14, 4);
         if (!edge && open(x, y + 1)) { // storefront awning
           for (let i = 0; i < 4; i++) { g.fillStyle = i % 2 ? '#fff' : '#ff6fb5'; g.fillRect(px + 2 + i * (T - 4) / 4, py + T - 11, (T - 4) / 4, 6); }
-          g.fillStyle = 'rgba(80,40,120,.25)'; g.fillRect(px + 4, py + T - 5, T - 8, 3);
+          g.fillStyle = '#000'; g.fillRect(px + 3, py + T - 5, T - 6, 2);
         } else if (edge) { g.fillStyle = 'rgba(255,255,255,.25)'; g.fillRect(px + 6, py + 14, 6, 6); g.fillRect(px + T - 12, py + 14, 6, 6); }
       }
     }
@@ -843,57 +994,70 @@
     function draw() {
       g.save();
       if (shake) g.translate(rnd(-shake, shake), rnd(-shake, shake));
-      const bg = g.createLinearGradient(0, 0, 0, H); bg.addColorStop(0, '#e4d1ff'); bg.addColorStop(1, '#ffd6ec');
-      g.fillStyle = bg; g.fillRect(-10, -10, W + 20, H + 20);
+      g.fillStyle = '#cc99ff'; g.fillRect(-10, -10, W + 20, H + 20);
+      g.fillStyle = '#bb88ee'; for (let y = 0; y < H; y += 16) for (let x = (y / 16) % 2 * 8; x < W; x += 16) g.fillRect(x, y, 8, 8);
       if (map) {
         drawMap();
         for (const it of items) {
-          const px = OX + it.x * T + T / 2, py = OY + it.y * T + T / 2 + Math.sin(tick * 4 + it.bob) * 2.5;
-          g.fillStyle = 'rgba(255,230,80,.35)'; g.beginPath(); g.arc(px, py, 13 + Math.sin(tick * 6 + it.bob), 0, 7); g.fill();
-          emo(g, it.e, px, py + 1, 20);
+          const px = OX + it.x * T + T / 2, py = OY + it.y * T + T / 2 + (Math.floor(tick * 4 + it.bob) % 2) * 2;
+          g.fillStyle = '#ffff66'; g.beginPath(); g.arc(px, py, 13, 0, 7); g.fill(); g.strokeStyle = '#000'; g.lineWidth = 1.5; g.stroke();
+          emo(g, it.e, px, py + 1, 19);
         }
         for (const c of carts) {
           const px = OX + c.x * T + T / 2, py = OY + c.y * T + T / 2;
           g.save(); g.translate(px, py); if (c.dx > 0) g.scale(-1, 1);
+          if (c.wait > 0) g.globalAlpha = Math.floor(tick * 6) % 2 ? .55 : 1;
           g.rotate(Math.sin(tick * 20 + c.spd) * .08);
           emo(g, '🛒', 0, 0, 26); g.restore();
         }
         drawPlayer();
       }
       P.draw(g);
-      // HUD
-      g.fillStyle = 'rgba(255,255,255,.85)'; rr(g, 6, 4, W - 12, 30, 15); g.fill();
-      g.strokeStyle = '#b48cff'; g.lineWidth = 2; rr(g, 6, 4, W - 12, 30, 15); g.stroke();
-      txt(g, `🛍️ ${total - items.length}/${total}`, 20, 19, 17, '#8a62d0', null, 'left');
-      txt(g, `⏱ ${Math.ceil(time)}`, 150, 19, 17, time < 10 ? '#ff2f6f' : '#36a99f', null, 'left');
-      txt(g, 'Level ' + level, 250, 19, 17, '#ff4f9a', null, 'left');
-      txt(g, '♥'.repeat(Math.max(0, lives)) + '♡'.repeat(Math.max(0, 3 - lives)), 360, 19, 20, '#ff4f9a', null, 'left');
-      txt(g, 'Score ' + score, 630 - 14, 19, 17, '#8a62d0', null, 'right');
+      // HUD bar over the maze
+      hudBox(g, OX, 3, COLS * T, 29, '#ffccee');
+      txt(g, `Goodies ${total - items.length}/${total}`, OX + 12, 18, 16, '#660099', null, 'left');
+      txt(g, `Time ${Math.ceil(time)}`, OX + 190, 18, 16, time < 10 && Math.floor(tick * 4) % 2 ? '#ff0000' : '#006666', null, 'left');
+      txt(g, 'Level ' + level, OX + 330, 18, 16, '#cc0066', null, 'left');
+      txt(g, '\u2665'.repeat(Math.max(0, lives)) + '\u2661'.repeat(Math.max(0, 3 - lives)), OX + COLS * T - 12, 18, 20, '#ff0066', null, 'right');
+      // side panel
+      hudBox(g, PX, 3, W - PX - 5, H - 9, '#ffffcc');
+      g.fillStyle = '#ff66cc'; rr(g, PX + 4, 6, W - PX - 13, 52, 9); g.fill();
+      txt(g, 'MALL', PX + 66, 20, 22, '#ffff00', '#000', 'center', LG);
+      txt(g, 'DASH!', PX + 66, 43, 22, '#fff', '#000', 'center', LG);
+      txt(g, 'SCORE', PX + 66, 74, 12, '#660099', null, 'center', 'Verdana');
+      hudBox(g, PX + 12, 84, 108, 28, '#000');
+      txt(g, String(score).padStart(5, '0'), PX + 66, 99, 20, '#33ff33', null, 'center', "'VT323', monospace");
+      txt(g, 'BEST ' + best, PX + 66, 126, 12, '#660099', null, 'center', 'Verdana');
+      txt(g, 'Swipe the maze', PX + 66, 156, 13, '#333');
+      txt(g, 'or use the', PX + 66, 172, 13, '#333');
+      txt(g, 'arrows!', PX + 66, 188, 13, '#333');
+      txt(g, '\u25BC', PX + 66, 212 + Math.floor(tick * 3) % 2 * 3, 14, '#ff3399');
       g.restore();
       // overlays
       if (state === 'title' || state === 'over' || state === 'ready' || state === 'clear') {
-        if (state !== 'ready' && state !== 'clear') { g.fillStyle = 'rgba(90,40,140,.55)'; g.fillRect(0, 0, W, H); }
+        const cx = OX + COLS * T / 2;
+        if (state !== 'ready' && state !== 'clear') { g.fillStyle = '#330066'; for (let y = 0; y < H; y += 2) for (let x = (y / 2) % 2 * 2; x < PX - 2; x += 4) g.fillRect(x, y, 2, 2); }
         if (state === 'title') {
-          g.fillStyle = '#fff'; rr(g, 120, 60, 400, 290, 30); g.fill(); g.strokeStyle = '#ff6fb5'; g.lineWidth = 6; rr(g, 120, 60, 400, 290, 30); g.stroke();
-          txt(g, 'Mall Dash!', W / 2, 105, 46, '#ff4f9a', '#fff', 'center', 'Luckiest Guy');
-          emo(g, '🛍️', 200, 160, 40); emo(g, '👠', 320, 160, 40); emo(g, '🛒', 440, 160, 40);
-          txt(g, 'Grab every goodie before the mall closes!', W / 2, 205, 17, '#6b3fd0');
-          txt(g, 'Swipe, tap a direction, or use the arrows.', W / 2, 230, 15, '#6b3fd0');
-          txt(g, 'Dodge the runaway shopping carts!', W / 2, 252, 15, '#e0218a');
-          gbtn(g, 230, 278, 180, 50, '▶ Start!', '#ff9ccd', '#ff4f9a', 24);
-          txt(g, 'Best: ' + best, W / 2, 340, 13, '#999');
+          panel(g, cx - 210, 48, 420, 310, '#ff3399');
+          txt(g, 'Mall Dash!', cx, 92, 46, '#ff3399', '#000', 'center', LG);
+          emo(g, '🛍️', cx - 100, 146, 36); emo(g, '👠', cx, 146, 36); emo(g, '🛒', cx + 100, 146, 36);
+          txt(g, 'Grab every goodie before the mall closes!', cx, 188, 17, '#660099');
+          txt(g, 'Swipe, tap a direction, or use the arrow pad.', cx, 210, 15, '#660099');
+          txt(g, 'Dodge the runaway shopping carts!', cx, 231, 15, '#cc0066');
+          gbtn(g, cx - 90, 252, 180, 50, '\u25B6 START', '#ff99dd', '#ff3399', 24);
+          txt(g, 'Best: ' + best, cx, 320, 13, '#666', null, 'center', 'Verdana');
         } else if (state === 'ready') {
-          txt(g, 'Level ' + level, W / 2, H / 2 - 20, 54, '#ff4f9a', '#fff', 'center', 'Luckiest Guy');
-          txt(g, msgT > .5 ? 'Get Ready...' : 'SHOP!', W / 2, H / 2 + 30, 30, '#8a62d0', '#fff');
+          txt(g, 'Level ' + level, cx, H / 2 - 20, 54, '#ffff00', '#000', 'center', LG);
+          txt(g, msgT > .5 ? 'Get Ready...' : 'SHOP!', cx, H / 2 + 30, 30, '#fff', '#000');
         } else if (state === 'clear') {
-          txt(g, 'All Bagged Up!', W / 2, H / 2 - 10, 50, '#36c9bd', '#fff', 'center', 'Luckiest Guy');
+          txt(g, 'All Bagged Up!', cx, H / 2 - 10, 50, '#00ffcc', '#000', 'center', LG);
         } else {
-          g.fillStyle = '#fff'; rr(g, 140, 70, 360, 260, 30); g.fill(); g.strokeStyle = '#b48cff'; g.lineWidth = 6; rr(g, 140, 70, 360, 260, 30); g.stroke();
-          txt(g, 'Game Over', W / 2, 112, 44, '#8a62d0', '#fff', 'center', 'Luckiest Guy');
-          txt(g, over.reason || '', W / 2, 152, 15, '#e0218a');
-          txt(g, 'Score: ' + score, W / 2, 192, 32, '#ff4f9a');
-          txt(g, newBest ? '★ NEW HIGH SCORE! ★' : 'Best: ' + best, W / 2, 226, 18, newBest ? '#e0a800' : '#999');
-          if (msgT > .8) gbtn(g, 220, 250, 200, 50, '↻ Play Again', '#9ff3ea', '#36c9bd', 22);
+          panel(g, cx - 190, 58, 380, 290, '#9933cc');
+          txt(g, 'GAME OVER', cx, 100, 44, '#9933cc', '#000', 'center', LG);
+          txt(g, over.reason || '', cx, 140, 15, '#cc0066');
+          txt(g, 'Score: ' + score, cx, 180, 32, '#ff3399', '#000');
+          txt(g, newBest ? '\u2605 NEW HIGH SCORE! \u2605' : 'Best: ' + best, cx, 214, 18, newBest ? '#ff9900' : '#666');
+          if (msgT > .8) gbtn(g, cx - 100, 240, 200, 50, '\u21BB Play Again', '#66ffee', '#00aaaa', 22);
         }
       }
     }
@@ -968,7 +1132,7 @@
     function newGame(n) {
       N = n; board = [...Array(N * N).keys()];
       let e = N * N - 1, prev = -1;
-      for (let i = 0; i < (N === 3 ? 140 : 360); i++) {
+      for (let i = 0; i < (N === 3 ? 36 : 300); i++) { // 3x3 = a gentle mix-up for little fingers
         const ex = e % N, ey = Math.floor(e / N);
         const nb = [[ex - 1, ey], [ex + 1, ey], [ex, ey - 1], [ex, ey + 1]].filter(([x, y]) => x >= 0 && y >= 0 && x < N && y < N).map(([x, y]) => y * N + x).filter(p => p !== prev);
         const p = pick(nb); [board[e], board[p]] = [board[p], board[e]]; prev = e; e = p;
@@ -1007,7 +1171,7 @@
       ctx.award(N === 3 ? 'pool' : 'pool4', N === 3 ? '🏊' : '🏆', N === 3 ? 'Pool Puzzle Solved!' : 'Puzzle Pro (4x4)');
     }
     const BTN = {
-      m3: [410, 176, 100, 42], m4: [520, 176, 100, 42], shuffle: [410, 290, 210, 44], peek: [410, 342, 100, 40], nums: [520, 342, 100, 40]
+      m3: [414, 168, 98, 42], m4: [522, 168, 98, 42], shuffle: [414, 282, 206, 44], peek: [414, 336, 98, 44], nums: [522, 336, 98, 44]
     };
     cv.addEventListener('pointerdown', e => {
       e.preventDefault();
@@ -1026,17 +1190,17 @@
       if (running) time += dt;
       if (solved) winT += dt;
       peekT = Math.max(0, peekT - dt);
-      const bg = g.createLinearGradient(0, 0, W, H); bg.addColorStop(0, '#bff6f2'); bg.addColorStop(1, '#ffd6ec');
-      g.fillStyle = bg; g.fillRect(0, 0, W, H);
-      g.fillStyle = 'rgba(255,255,255,.4)'; for (let i = 0; i < 12; i++) { g.beginPath(); g.arc((i * 97 + tick * 10) % (W + 40) - 20, 40 + (i * 53) % 340, 6 + (i % 3) * 4, 0, 7); g.fill(); }
+      g.fillStyle = '#99ffee'; g.fillRect(0, 0, W, H);
+      g.fillStyle = '#66eedd'; for (let y = 0; y < H; y += 20) for (let x = (y / 20) % 2 * 10; x < W; x += 20) { g.beginPath(); g.arc(x + 5, y + 5, 3, 0, 7); g.fill(); }
       // board frame (shell compact rim)
-      g.fillStyle = '#5fd8d0'; rr(g, BX - 12, BY - 12, S + 24, S + 24, 26); g.fill();
-      g.strokeStyle = '#2ea89c'; g.lineWidth = 3; rr(g, BX - 12, BY - 12, S + 24, S + 24, 26); g.stroke();
-      g.fillStyle = 'rgba(255,255,255,.5)'; rr(g, BX - 6, BY - 9, S + 12, 6, 3); g.fill();
-      g.fillStyle = '#3a8a90'; g.fillRect(BX, BY, S, S);
+      g.fillStyle = '#000'; g.fillRect(BX - 7, BY - 7, S + 24, S + 24);
+      g.fillStyle = '#33cccc'; g.fillRect(BX - 12, BY - 12, S + 24, S + 24);
+      g.fillStyle = '#99ffff'; g.fillRect(BX - 10, BY - 10, S + 20, 3); g.fillRect(BX - 10, BY - 10, 3, S + 20);
+      g.strokeStyle = '#000'; g.lineWidth = 2; g.strokeRect(BX - 11, BY - 11, S + 22, S + 22); g.strokeRect(BX - 1, BY - 1, S + 2, S + 2);
+      g.fillStyle = '#006666'; g.fillRect(BX, BY, S, S);
       if (intro || solved || peekT > 0) {
         g.drawImage(pic, BX, BY);
-        if (peekT > 0 && !solved && !intro) { g.fillStyle = 'rgba(255,255,255,.0)'; txt(g, 'Peeking! 👀', BX + S / 2, BY + S - 24, 22, '#fff', '#ff4f9a'); }
+        if (peekT > 0 && !solved && !intro) txt(g, 'Peeking!', BX + S / 2, BY + S - 24, 22, '#fff', '#000');
       } else {
         const t = ts(), k = Math.min(1, dt * 18);
         board.forEach((id, i) => {
@@ -1046,38 +1210,41 @@
           const sx = (id % N) * t, sy = Math.floor(id / N) * t;
           const x = BX + ax[id], y = BY + ay[id];
           g.drawImage(pic, sx, sy, t, t, x + 1.5, y + 1.5, t - 3, t - 3);
-          g.strokeStyle = 'rgba(255,255,255,.9)'; g.lineWidth = 3; rr(g, x + 2, y + 2, t - 4, t - 4, 8); g.stroke();
-          g.fillStyle = 'rgba(255,255,255,.22)'; rr(g, x + 5, y + 5, t - 10, t * .22, 6); g.fill();
-          if (nums) { g.fillStyle = 'rgba(255,79,154,.9)'; g.beginPath(); g.arc(x + 16, y + 16, 11, 0, 7); g.fill(); txt(g, String(id + 1), x + 16, y + 17, 14, '#fff'); }
+          g.strokeStyle = '#fff'; g.lineWidth = 2; g.strokeRect(x + 3, y + 3, t - 6, t - 6);
+          g.strokeStyle = '#000'; g.lineWidth = 2; g.strokeRect(x + 1, y + 1, t - 2, t - 2);
+          if (nums) { g.fillStyle = '#000'; g.fillRect(x + 7, y + 7, 22, 22); g.fillStyle = '#ff3399'; g.fillRect(x + 5, y + 5, 22, 22); txt(g, String(id + 1), x + 16, y + 17, 15, '#fff'); }
         });
       }
       if (intro) {
-        g.fillStyle = 'rgba(255,255,255,.85)'; rr(g, BX + 30, BY + 120, S - 60, 120, 20); g.fill();
-        txt(g, 'Tap to mix it up!', BX + S / 2, BY + 160, 26, '#ff4f9a', '#fff', 'center', 'Luckiest Guy');
-        txt(g, 'Slide the tiles to fix the pool picture.', BX + S / 2, BY + 200, 14, '#2ea89c');
+        panel(g, BX + 24, BY + 110, S - 48, 140, '#ff3399', false);
+        txt(g, 'Tap to mix it up!', BX + S / 2, BY + 152, 26, '#ff3399', '#000', 'center', LG);
+        txt(g, 'Slide the tiles to fix', BX + S / 2, BY + 190, 16, '#006666');
+        txt(g, 'the pool picture!', BX + S / 2, BY + 210, 16, '#006666');
       }
-      // panel
-      txt(g, 'Pool Party', 515, 30, 34, '#ff4f9a', '#fff', 'center', 'Luckiest Guy');
-      txt(g, 'PUZZLE', 515, 62, 26, '#36c9bd', '#fff', 'center', 'Luckiest Guy');
-      g.save(); g.translate(515, 118); g.rotate(Math.sin(tick * 2) * .04);
-      g.fillStyle = '#fff'; rr(g, -46, -40, 92, 80, 10); g.fill(); g.drawImage(pic, -40, -34, 80, 68 * 1); g.restore();
-      const sel = (k, on) => { const [x, y, w, h] = BTN[k]; gbtn(g, x, y, w, h, k === 'm3' ? '3 x 3' : '4 x 4', on ? '#ff9ccd' : '#e8e0f0', on ? '#ff4f9a' : '#b9a8cc', 19); };
+      // side panel
+      hudBox(g, 404, 6, 226, 386, '#ffffcc');
+      g.fillStyle = '#ff66cc'; rr(g, 408, 10, 218, 72, 9); g.fill();
+      txt(g, 'Pool Party', 517, 30, 32, '#ffff00', '#000', 'center', LG);
+      txt(g, 'PUZZLE', 517, 61, 26, '#fff', '#000', 'center', LG);
+      g.save(); g.translate(517, 122); g.rotate(Math.floor(tick * 2) % 2 ? .05 : -.05);
+      g.fillStyle = '#000'; g.fillRect(-40, -30, 88, 68); g.fillStyle = '#fff'; g.fillRect(-44, -34, 88, 68);
+      g.drawImage(pic, -40, -30, 80, 60); g.strokeStyle = '#000'; g.lineWidth = 1.5; g.strokeRect(-44, -34, 88, 68); g.restore();
+      const sel = (k, on) => { const [x, y, w, h] = BTN[k]; gbtn(g, x, y, w, h, k === 'm3' ? '3 x 3' : '4 x 4', on ? '#ff99dd' : '#eeeeee', on ? '#ff3399' : '#999999', 19); };
       sel('m3', N === 3); sel('m4', N === 4);
       const b = hi(ctx, 'pool' + N);
-      txt(g, `Moves: ${moves}`, 412, 238, 19, '#6b3fd0', null, 'left');
-      txt(g, `Time: ${Math.floor(time / 60)}:${String(Math.floor(time % 60)).padStart(2, '0')}`, 520, 238, 19, '#6b3fd0', null, 'left');
-      txt(g, `Best ${N}x${N}: ${b ? b + ' moves' : '--'}`, 515, 266, 16, '#e0218a');
-      gbtn(g, ...BTN.shuffle, '🔀 New Shuffle', '#9ff3ea', '#2ea89c', 19);
-      gbtn(g, ...BTN.peek, '👀 Peek', '#fff3a0', '#f0b400', 17);
-      gbtn(g, ...BTN.nums, nums ? '123 ✓' : '123', '#d9c6ff', '#9b6bff', 17);
+      txt(g, `Moves: ${moves}`, 414, 238, 18, '#660099', null, 'left');
+      txt(g, `Time: ${Math.floor(time / 60)}:${String(Math.floor(time % 60)).padStart(2, '0')}`, 522, 238, 18, '#660099', null, 'left');
+      txt(g, `Best ${N}x${N}: ${b ? b + ' moves' : '--'}`, 517, 264, 15, '#cc0066');
+      gbtn(g, ...BTN.shuffle, '↻ New Shuffle', '#66ffee', '#00aaaa', 19);
+      gbtn(g, ...BTN.peek, 'Peek', '#ffff66', '#ffaa00', 18);
+      gbtn(g, ...BTN.nums, nums ? '123 ✓' : '123', '#cc99ff', '#7733cc', 18);
       if (solved) {
-        const s = Math.min(1, winT * 3);
+        const s = Math.min(1, Math.floor(winT * 12) / 4);
         g.save(); g.translate(BX + S / 2, BY + S / 2); g.scale(s, s);
-        g.fillStyle = 'rgba(255,255,255,.92)'; rr(g, -150, -70, 300, 140, 24); g.fill();
-        g.strokeStyle = '#ff6fb5'; g.lineWidth = 5; rr(g, -150, -70, 300, 140, 24); g.stroke();
-        txt(g, 'Splash-tastic!', 0, -32, 34, '#ff4f9a', '#fff', 'center', 'Luckiest Guy');
-        txt(g, `Solved in ${moves} moves`, 0, 6, 20, '#2ea89c');
-        txt(g, win.newBest ? '★ New best! ★' : 'Tap to play again', 0, 40, 16, win.newBest ? '#e0a800' : '#8a62d0');
+        panel(g, -150, -74, 300, 148, '#ff3399', false);
+        txt(g, 'Splash-tastic!', 0, -34, 34, '#ff3399', '#000', 'center', LG);
+        txt(g, `Solved in ${moves} moves`, 0, 6, 20, '#006666');
+        txt(g, win.newBest ? '★ New best! ★' : 'Tap to play again', 0, 40, 16, win.newBest ? '#ff9900' : '#660099');
         g.restore();
       }
       P.draw(g);
@@ -1119,13 +1286,16 @@
       const r = Math.random();
       let it;
       if (r < .1) it = { t: 'cherry' };
-      else if (r < .22 && elapsed > 8) it = { t: 'pickle' };
+      else if (r < .2 && elapsed > 30) it = { t: 'pickle' }; // no pickles in the first 30s
       else {
         const need = order.list[order.next];
         const pool = served < 2 ? 4 : 6;
-        it = { t: 'scoop', f: Math.random() < .5 ? need : Math.floor(Math.random() * pool) };
+        it = { t: 'scoop', f: Math.random() < (elapsed < 30 ? .65 : .5) ? need : Math.floor(Math.random() * pool) };
       }
-      it.x = rnd(40, W - 40); it.y = -24; it.vy = Math.min(110 + elapsed * 2.2, 230) + rnd(0, 40); it.rot = rnd(-1, 1); it.vr = rnd(-2, 2);
+      // gentle start: slow scoops that land near the cone, speeding up after ~30s
+      const near = elapsed < 30 && Math.random() < .6;
+      it.x = near ? clamp(cone.x + rnd(-170, 170), 40, W - 40) : rnd(40, W - 40); it.y = -24;
+      it.vy = (elapsed < 30 ? 85 + elapsed * 1.2 : Math.min(120 + (elapsed - 30) * 2, 230)) + rnd(0, 30); it.rot = rnd(-1, 1); it.vr = rnd(-2, 2);
       falling.push(it);
     }
     function topple(why) {
@@ -1146,15 +1316,18 @@
       if (served >= 3) ctx.award('sundae', '🍨', 'Sundae Chef (3 orders)');
       newOrder();
     }
-    const setTarget = e => { const p = ctx.toLocal(cv, e); cone.tx = clamp(p.x, 30, W - 30); };
-    let down = false;
+    // relative drag: put your finger anywhere (e.g. high up) and slide, so it never hides the cone
+    let down = null;
     cv.addEventListener('pointerdown', e => {
       e.preventDefault();
-      if (state === 'title' || (state === 'over' && msgT > .8)) { start(); setTarget(e); return; }
-      down = true; if (state === 'play') setTarget(e);
+      if (state === 'title' || (state === 'over' && msgT > .8)) { start(); return; }
+      if (state === 'play') { const p = ctx.toLocal(cv, e); down = { x: p.x, tx: cone.tx }; }
     });
-    cv.addEventListener('pointermove', e => { if (state === 'play' && (down || e.pointerType === 'mouse')) setTarget(e); });
-    cv.addEventListener('pointerup', () => down = false); cv.addEventListener('pointercancel', () => down = false);
+    cv.addEventListener('pointermove', e => {
+      if (state !== 'play' || !down) return;
+      const p = ctx.toLocal(cv, e); cone.tx = clamp(down.tx + (p.x - down.x) * 1.15, 30, W - 30);
+    });
+    cv.addEventListener('pointerup', () => down = null); cv.addEventListener('pointercancel', () => down = null);
     ctx.on(window, 'keydown', e => { if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') { keys[e.key] = 1; e.preventDefault(); } });
     ctx.on(window, 'keyup', e => { keys[e.key] = 0; });
 
@@ -1172,26 +1345,28 @@
       cone.x = clamp(cone.x + cone.vx * dt, 24, W - 24);
       const n = stack.length;
       if (n) {
-        const alpha = -(24 - 1.2 * n) * theta - 1.5 * omega - cone.acc * 0.0008 * (0.6 + n * 0.14) + Math.sin(tick * 3.1) * 0.05 * n;
+        const easy = elapsed < 30 ? .6 : 1;
+        const alpha = -(24 - 1.2 * n) * theta - (elapsed < 30 ? 2.4 : 1.5) * omega - cone.acc * 0.0008 * (0.6 + n * 0.14) * easy + Math.sin(tick * 3.1) * 0.05 * n * easy;
         omega += alpha * dt; theta += omega * dt;
         if (Math.abs(theta) > .62) { topple('Toppled! Oh no!'); return; }
         if (n >= 10) { topple('Too tall! Timber!'); return; }
         if (Math.abs(theta) > .38) { warnT -= dt; if (warnT <= 0) { warnT = .25; ctx.sfx.tone(300 + Math.abs(theta) * 400, .06, { type: 'triangle', vol: .08 }); } }
       } else { theta *= .9; omega = 0; }
       spawnT -= dt;
-      if (spawnT <= 0) { spawn(); spawnT = Math.max(.55, 1.15 - elapsed * .008) * rnd(.8, 1.2); }
+      if (spawnT <= 0) { spawn(); spawnT = (elapsed < 30 ? 1.3 : Math.max(.6, 1.2 - (elapsed - 30) * .008)) * rnd(.85, 1.15); }
       const h = n * SH + 4;
       const topX = cone.x + Math.sin(theta) * h, topY = CY - Math.cos(theta) * h;
       for (let i = falling.length - 1; i >= 0; i--) {
         const it = falling[i];
         it.y += it.vy * dt; it.rot += it.vr * dt;
-        if (it.y >= topY - 24 && it.y <= topY + 8 && Math.abs(it.x - topX) < 30) {
+        const reach = elapsed < 30 ? 40 : 32; // forgiving catch width
+        if (it.y >= topY - 26 && it.y <= topY + 14 && Math.abs(it.x - topX) < reach) {
           falling.splice(i, 1);
-          const off = (it.x - topX) / 30;
+          const off = (it.x - topX) / reach;
           if (it.t === 'cherry') { score += 25; omega *= .3; theta *= .5; ctx.sfx.coin(); P.text(topX, topY - 30, 'Steady! +25', '#ff3f6f'); P.add(topX, topY, 10, ['#ff3f6f', '#fff']); continue; }
           if (it.t === 'pickle') { omega += (off || .5) * 2.2 + Math.sign(off || 1) * .6; ctx.sfx.error(); P.text(topX, topY - 30, 'EWW! Pickle!', '#3a9a3a'); lives--; flash = 'pickle'; msgT = .4; if (lives <= 0) { lives = 1; topple('Pickled!'); return; } continue; }
           stack.push(it.f);
-          omega += off * .9;
+          omega += off * (elapsed < 30 ? .5 : .9);
           if (it.f === order.list[order.next]) {
             order.next++; score += 5; ctx.sfx.pop(); ctx.sfx.tone(600 + order.next * 120, .1, { type: 'sine', vol: .12 });
             P.add(topX, topY - 10, 8, [FLAV[it.f].c, '#fff'], { ch: ['✦', '♥'] });
@@ -1214,14 +1389,14 @@
       g.save(); g.clip(); g.strokeStyle = 'rgba(150,90,30,.6)'; g.lineWidth = 1.5;
       for (let i = -60; i < 60; i += 9) { g.beginPath(); g.moveTo(x + i, y); g.lineTo(x + i + 40, y + 60); g.stroke(); g.beginPath(); g.moveTo(x + i, y); g.lineTo(x + i - 40, y + 60); g.stroke(); }
       g.restore();
-      g.fillStyle = '#f5c27a'; rr(g, x - 26, y - 4, 52, 8, 4); g.fill();
+      g.fillStyle = '#f5c27a'; g.fillRect(x - 26, y - 4, 52, 8); g.strokeStyle = '#000'; g.lineWidth = 1.5; g.strokeRect(x - 26, y - 4, 52, 8);
     }
     function draw() {
       // parlor
-      for (let x = 0; x < W; x += 40) { g.fillStyle = (x / 40) % 2 ? '#ffe3f1' : '#fff7fb'; g.fillRect(x, 0, 40, H); }
-      g.fillStyle = '#ff9ccd'; for (let x = 0; x < W; x += 40) { g.beginPath(); g.arc(x + 20, 0, 22, 0, Math.PI); g.fill(); }
-      g.fillStyle = '#7fe0d8'; g.fillRect(0, 372, W, 28); g.fillStyle = '#bff6f2'; g.fillRect(0, 372, W, 6);
-      g.fillStyle = 'rgba(255,255,255,.5)'; for (let x = 10; x < W; x += 60) g.fillRect(x, 384, 30, 4);
+      for (let x = 0; x < W; x += 40) { g.fillStyle = (x / 40) % 2 ? '#ffccee' : '#ffffff'; g.fillRect(x, 0, 40, H); }
+      g.fillStyle = '#ff3399'; g.strokeStyle = '#000'; g.lineWidth = 2; for (let x = 0; x < W; x += 40) { g.beginPath(); g.arc(x + 20, 0, 22, 0, Math.PI); g.fill(); g.stroke(); }
+      g.fillStyle = '#000'; g.fillRect(0, 370, W, 2); g.fillStyle = '#33cccc'; g.fillRect(0, 372, W, 28); g.fillStyle = '#99ffff'; g.fillRect(0, 372, W, 5);
+      g.fillStyle = '#fff'; for (let x = 10; x < W; x += 60) g.fillRect(x, 384, 30, 4);
       // fly-offs
       for (const f of fly) {
         if (f.serve) { g.save(); g.translate(f.x, f.y); g.rotate(f.r * .2); drawCone(0, 0); f.stack.forEach((s, i) => drawScoop(g, s, 0, -(i + 1) * SH, R)); g.restore(); }
@@ -1232,7 +1407,7 @@
         if (cone) {
           drawCone(cone.x, CY);
           stack.forEach((f, i) => { const h = (i + 1) * SH; drawScoop(g, f, cone.x + Math.sin(theta) * h, CY - Math.cos(theta) * h + 6, R, theta * (1 + i * .05)); });
-          if (state === 'play' && stack.length === order.next && order.next === 0) txt(g, '▼', cone.x, CY - 30 - Math.sin(tick * 6) * 4, 16, '#ff6fb5');
+          if (state === 'play' && stack.length === order.next && order.next === 0) txt(g, '▼', cone.x, CY - 30 - (Math.floor(tick * 4) % 2) * 4, 16, '#ff3399', '#000');
         }
         for (const it of falling) {
           if (it.t === 'scoop') drawScoop(g, it.f, it.x, it.y, R, it.rot * .3);
@@ -1240,42 +1415,44 @@
         }
         P.draw(g);
         // order card
-        g.fillStyle = '#fff'; rr(g, 8, 8, 70 + order.list.length * 40, 64, 14); g.fill();
-        g.strokeStyle = '#ff6fb5'; g.lineWidth = 3; rr(g, 8, 8, 70 + order.list.length * 40, 64, 14); g.stroke();
-        txt(g, 'ORDER', 42, 28, 15, '#ff4f9a'); txt(g, '#' + (served + 1), 42, 50, 20, '#8a62d0');
+        const ow = 70 + order.list.length * 40;
+        hudBox(g, 8, 8, ow, 64, '#ffffff');
+        g.fillStyle = '#ff66cc'; rr(g, 11, 11, 60, 58, 9); g.fill();
+        txt(g, 'ORDER', 41, 27, 14, '#fff', '#000', 'center', 'Verdana');
+        txt(g, '#' + (served + 1), 41, 50, 20, '#ffff00', '#000');
         order.list.forEach((f, i) => {
           drawScoop(g, f, 92 + i * 40, 44, 14);
-          if (i < order.next) txt(g, '✔', 100 + i * 40, 30, 20, '#2bb673', '#fff');
-          else if (i === order.next) { g.strokeStyle = '#ffb000'; g.lineWidth = 3; g.beginPath(); g.arc(92 + i * 40, 40, 19 + Math.sin(tick * 8) * 1.5, 0, 7); g.stroke(); }
+          if (i < order.next) txt(g, '✔', 100 + i * 40, 30, 20, '#00cc33', '#000');
+          else if (i === order.next && Math.floor(tick * 4) % 2) { g.strokeStyle = '#ff0000'; g.lineWidth = 3; g.strokeRect(74 + i * 40, 24, 36, 40); }
         });
         // hud
-        g.fillStyle = 'rgba(255,255,255,.85)'; rr(g, W - 190, 8, 182, 54, 14); g.fill();
-        txt(g, 'Score ' + score, W - 18, 25, 19, '#8a62d0', null, 'right');
-        txt(g, '♥'.repeat(Math.max(0, lives)) + '♡'.repeat(Math.max(0, 3 - lives)), W - 18, 48, 20, '#ff4f9a', null, 'right');
-        // wobble meter
+        hudBox(g, W - 168, 8, 160, 56, '#ffffcc');
+        txt(g, 'SCORE', W - 158, 23, 11, '#660099', null, 'left', 'Verdana');
+        txt(g, String(score).padStart(5, '0'), W - 16, 24, 20, '#ff3399', null, 'right', "'VT323', monospace");
+        txt(g, '♥'.repeat(Math.max(0, lives)) + '♡'.repeat(Math.max(0, 3 - lives)), W - 16, 47, 20, '#ff0066', null, 'right');
+        // wobble meter: chunky GIF-style blocks
         const wv = Math.min(1, Math.abs(theta) / .62);
-        g.fillStyle = 'rgba(255,255,255,.85)'; rr(g, 10, 330, 120, 36, 10); g.fill();
-        txt(g, 'WOBBLE', 70, 341, 11, '#8a62d0');
-        g.fillStyle = '#eee'; rr(g, 18, 350, 104, 9, 4); g.fill();
-        g.fillStyle = wv > .6 ? '#ff3f6f' : wv > .35 ? '#ffb000' : '#3fd08a'; rr(g, 18, 350, Math.max(9, 104 * wv), 9, 4); g.fill();
+        hudBox(g, 10, 328, 124, 38, '#ffffff');
+        txt(g, 'WOBBLE-O-METER', 72, 338, 9, '#660099', null, 'center', 'Verdana');
+        for (let i = 0; i < 10; i++) { g.fillStyle = i < Math.round(wv * 10) ? (i > 6 ? '#ff0000' : i > 3 ? '#ffaa00' : '#00cc33') : '#dddddd'; g.fillRect(16 + i * 11, 346, 9, 13); }
         if (flash === 'pickle') { g.fillStyle = 'rgba(80,200,80,.25)'; g.fillRect(0, 0, W, H); }
       }
       if (state === 'title' || state === 'over') {
-        g.fillStyle = 'rgba(255,111,181,.35)'; g.fillRect(0, 0, W, H);
-        g.fillStyle = '#fff'; rr(g, 120, 40, 400, 320, 30); g.fill(); g.strokeStyle = '#7fe0d8'; g.lineWidth = 6; rr(g, 120, 40, 400, 320, 30); g.stroke();
+        g.fillStyle = '#ff3399'; for (let y = 0; y < H; y += 2) for (let x = (y / 2) % 2 * 2; x < W; x += 4) g.fillRect(x, y, 2, 2);
+        panel(g, 120, 34, 400, 334, '#33cccc');
         if (state === 'title') {
-          txt(g, 'Sundae Stack', W / 2, 84, 46, '#ff4f9a', '#fff', 'center', 'Luckiest Guy');
-          drawCone(W / 2, 200); [0, 2, 3].forEach((f, i) => drawScoop(g, f, W / 2 + Math.sin(tick * 3) * i * 2, 194 - (i + 1) * SH + 6, R, Math.sin(tick * 3) * .05 * i));
-          txt(g, 'Drag to move the cone. Catch the flavors', W / 2, 272, 15, '#6b3fd0');
-          txt(g, 'on the ORDER card, in order! 🍒 steadies. 🥒 = ew!', W / 2, 292, 15, '#6b3fd0');
-          gbtn(g, 240, 304, 160, 44, '▶ Scoop!', '#9ff3ea', '#2ea89c', 22);
-          txt(g, 'Best: ' + best, 470, 326, 13, '#999');
+          txt(g, 'Sundae Stack', W / 2, 80, 46, '#ff3399', '#000', 'center', LG);
+          drawCone(W / 2, 196); [0, 2, 3].forEach((f, i) => drawScoop(g, f, W / 2 + (Math.floor(tick * 3) % 2 ? i * 2 : -i * 2), 190 - (i + 1) * SH + 6, R));
+          txt(g, 'Slide your finger anywhere to move the cone.', W / 2, 270, 15, '#660099');
+          txt(g, 'Catch the flavors on the ORDER card, in order!', W / 2, 290, 15, '#660099');
+          gbtn(g, 240, 302, 160, 42, '▶ SCOOP!', '#66ffee', '#00aaaa', 22);
+          txt(g, 'Best: ' + best, 462, 323, 13, '#666', null, 'center', 'Verdana');
         } else {
-          txt(g, 'Shop Closed!', W / 2, 92, 46, '#8a62d0', '#fff', 'center', 'Luckiest Guy');
-          txt(g, 'Orders served: ' + served, W / 2, 148, 20, '#36a99f');
-          txt(g, 'Score: ' + score, W / 2, 190, 34, '#ff4f9a');
-          txt(g, newBest ? '★ NEW HIGH SCORE! ★' : 'Best: ' + best, W / 2, 230, 18, newBest ? '#e0a800' : '#999');
-          if (msgT > .8) gbtn(g, 220, 270, 200, 50, '↻ Play Again', '#ff9ccd', '#ff4f9a', 22);
+          txt(g, 'Shop Closed!', W / 2, 90, 46, '#9933cc', '#000', 'center', LG);
+          txt(g, 'Orders served: ' + served, W / 2, 144, 20, '#006666');
+          txt(g, 'Score: ' + score, W / 2, 184, 34, '#ff3399', '#000');
+          txt(g, newBest ? '★ NEW HIGH SCORE! ★' : 'Best: ' + best, W / 2, 224, 18, newBest ? '#ff9900' : '#666');
+          if (msgT > .8) gbtn(g, 220, 258, 200, 50, '↻ Play Again', '#ff99dd', '#ff3399', 22);
         }
       }
     }
@@ -1283,9 +1460,9 @@
   }
 
   const GAMES = {
-    mall: { fn: mallDash, title: 'Mall Dash', icon: '🛍️', bg: '#b48cff', color: '#fff', desc: 'Race through the Pocket Mall grabbing goodies before closing time. Dodge runaway carts!', how: 'Swipe, tap where you want to go, or use the arrow pad. Clear the level to move up!', hk: 'mall', fmt: v => v || '--' },
-    pool: { fn: poolPuzzle, title: 'Pool Party Puzzle', icon: '🏊', bg: '#36c9bd', color: '#fff', desc: 'Oh no! The Pocket Pool picture got all mixed up. Slide the tiles to fix it!', how: 'Tap a tile next to (or in line with) the empty space to slide it. Try 4x4 if you dare!', hk: 'pool3', fmt: v => v ? v + ' moves (3x3)' : '--' },
-    sundae: { fn: sundaeStack, title: 'Sundae Stack', icon: '🍨', bg: '#ff6fb5', color: '#fff', desc: 'Catch falling scoops on your cone to fill customer orders. Don\'t let it wobble over!', how: 'Drag left and right to move the cone. Move smooth to keep the stack steady!', hk: 'sundae', fmt: v => v || '--' }
+    mall: { fn: mallDash, w: 760, title: 'Mall Dash', icon: '&#9829;', bg: '#9933cc', color: '#fff', desc: 'Race through the Pocket Mall grabbing goodies before closing time. Dodge runaway carts!', how: 'Swipe on the maze, tap where you want to go, or use the arrow pad on the right. Clear the level to move up!', hk: 'mall', fmt: v => v || '--' },
+    pool: { fn: poolPuzzle, title: 'Pool Party Puzzle', icon: '&#9733;', bg: '#00aaaa', color: '#fff', desc: 'Oh no! The Pocket Pool picture got all mixed up. Slide the tiles to fix it!', how: 'Tap a tile next to (or in line with) the empty space to slide it. Try 4x4 if you dare!', hk: 'pool3', fmt: v => v ? v + ' moves (3x3)' : '--' },
+    sundae: { fn: sundaeStack, title: 'Sundae Stack', icon: '&#10047;', bg: '#ff3399', color: '#fff', desc: 'Catch falling scoops on your cone to fill customer orders. Don\'t let it wobble over!', how: 'Put your finger anywhere and slide left or right to move the cone. Move smooth to keep the stack steady!', hk: 'sundae', fmt: v => v || '--' }
   };
   const gameArt = {
     mall: `<svg viewBox="0 0 120 80"><rect x="6" y="20" width="108" height="56" rx="8" fill="#e9ddff" stroke="#8a62d0" stroke-width="3"/><path d="M6 20 L16 6 H104 L114 20Z" fill="#b48cff"/><path d="M10 22 h100 v10 h-100z" fill="#ff9ccd"/><path d="M10 22 h12 v10 h-12z M34 22 h12 v10 h-12z M58 22 h12 v10 h-12z M82 22 h12 v10 h-12z" fill="#fff"/><text x="60" y="18" font-family="Luckiest Guy" font-size="12" fill="#fff" text-anchor="middle">POCKET MALL</text><text x="30" y="64" font-size="22" text-anchor="middle">👜</text><text x="60" y="64" font-size="22" text-anchor="middle">👠</text><text x="90" y="64" font-size="22" text-anchor="middle">🛒</text></svg>`,
@@ -1293,31 +1470,36 @@
     sundae: `<svg viewBox="0 0 120 80"><path d="M48 46 L72 46 L60 78Z" fill="#e9a956" stroke="#b37a35" stroke-width="2"/><circle cx="60" cy="40" r="12" fill="#ff9ccd" stroke="#e0679f" stroke-width="2"/><circle cx="62" cy="24" r="12" fill="#a8f0cc" stroke="#4cc48a" stroke-width="2"/><circle cx="58" cy="9" r="11" fill="#9a5b34" stroke="#6b3b1e" stroke-width="2"/><text x="24" y="40" font-size="20" text-anchor="middle">🍒</text><circle cx="96" cy="30" r="9" fill="#fff3cf" stroke="#e5cf8a" stroke-width="2"/><path d="M96 44 v8 M92 48 l4 4 4 -4" stroke="#ff6fb5" stroke-width="2" fill="none"/></svg>`
   };
   function gamesIndex(page, ctx) {
-    ctx.setTitle('PocketPals.com - Games!');
-    page.innerHTML = shell('/games', `
-      <h2 class="pp-h2">🎮 Pocket Games <small>Play &amp; win stickers!</small></h2>
-      <div class="pp-games">${Object.entries(GAMES).map(([k, G], i) => `
-        <div class="pp-gcard" style="--c:${G.bg};--i:${i}" data-go="/games/${k}">
-          <div class="pp-gart">${gameArt[k]}</div>
-          <b>${G.title}</b>
-          <p>${G.desc}</p>
-          <div class="pp-gbest">🏆 Best: ${G.fmt(hi(ctx, G.hk))}</div>
-          <button class="gel-btn pink">▶ Play!</button>
-        </div>`).join('')}</div>`);
+    ctx.setTitle('Pocket Arcade - PocketPals.com');
+    page.innerHTML = arcadeShell('', `
+      <div class="pp-alobby">
+        <div class="pp-amarq"><marquee scrollamount="5">&#9733; WELCOME TO THE POCKET ARCADE &#9733; Win stickers for your Sticker Book! &#9733; NEW GAME: Sundae Stack! &#9733; High scores are saved on YOUR computer &#9733;</marquee></div>
+        <div class="pp-games">${Object.entries(GAMES).map(([k, G]) => `
+          <div class="pp-gcard" style="--c:${G.bg}" data-go="/games/${k}" data-status="Play ${G.title}!">
+            <div class="pp-gart">${gameArt[k]}</div>
+            <b class="pp-gname">${G.title}</b>
+            <p>${G.desc}</p>
+            <div class="pp-gfoot"><span class="pp-gbest">HI-SCORE <b>${G.fmt(hi(ctx, G.hk))}</b></span><button class="pp-btn">&#9658; PLAY!</button></div>
+          </div>`).join('')}</div>
+        <div class="pp-gnote">Click on a game to play! &nbsp;Games need the <b>FlashPlay 6</b> plug-in. <a class="pp-a" data-pop="help">Having trouble?</a></div>
+      </div>`);
+    chrome(page, ctx, 'arcade');
   }
   function gamePage(page, ctx) {
     const key = ctx.path.split('/')[2];
     const G = GAMES[key];
     if (!G) { gamesIndex(page, ctx); return; }
-    ctx.setTitle('PocketPals.com - ' + G.title);
-    const others = Object.entries(GAMES).filter(([k]) => k !== key);
-    page.innerHTML = shell('/games', `
+    ctx.setTitle(G.title + ' - Pocket Arcade');
+    page.innerHTML = arcadeShell(key, `
       <div class="pp-gamebox"><div class="pp-flash"></div></div>
       <div class="pp-gameinfo">
-        <div class="pp-card pp-card-pink"><h3>${G.icon} How to Play</h3><p>${G.how}</p><p>🏆 Your best: <b>${G.fmt(hi(ctx, G.hk))}</b></p></div>
-        <div class="pp-card pp-card-teal"><h3>More Games</h3>${others.map(([k, o]) => `<button class="gel-btn" data-go="/games/${k}">${o.icon} ${o.title}</button>`).join(' ')}</div>
+        <div class="pp-box pp-box-pink"><h3>${G.icon} How to Play</h3><div class="pp-boxin"><p>${G.how}</p><p>${ic('trophy', 13)} Your best: <b>${G.fmt(hi(ctx, G.hk))}</b></p></div></div>
+        <div class="pp-box pp-box-teal"><h3>&raquo; Game Tips</h3><div class="pp-boxin"><p><a class="pp-a pp-tips">Printable instructions (opens in a new window)</a></p><p><a class="pp-a" data-go="/games">&laquo; Back to the Arcade Lobby</a></p></div></div>
       </div>`);
-    ctx.flash(page.querySelector('.pp-flash'), { width: 640, height: 400, title: G.icon + ' ' + G.title, bg: `radial-gradient(circle at 50% 35%, ${shade(G.bg, .12)}, ${shade(G.bg, -.18)})`, color: '#fff' })
+    chrome(page, ctx, 'arcade');
+    page.querySelector('.pp-tips').onclick = () => popup(ctx, null, [G.title + ' Instructions', `<div class="pp-print"><b>${G.title}</b><p>${G.desc}</p><p><b>HOW TO PLAY:</b> ${G.how}</p><p><small>Print this page and keep it next to your computer!</small></p><button class="pp-btn pp-pop-ok">&#9113; Print</button></div>`]);
+    const W = G.w || 640;
+    ctx.flash(page.querySelector('.pp-flash'), { width: W, height: 400, title: G.icon + ' ' + G.title, bg: `repeating-conic-gradient(${shade(G.bg, .1)} 0 25%, ${G.bg} 0 50%) 0 0/24px 24px`, color: '#fff' })
       .then(stage => G.fn(stage, ctx));
   }
 
@@ -1353,20 +1535,50 @@
   }
   const SLOTS = [['top', 'Tops'], ['bottom', 'Bottoms'], ['shoes', 'Shoes'], ['extra', 'Extras']];
 
+  // members-only gate for the Friends Club ("Sign Up Now! It's FREE!")
+  function clubGate(page, ctx) {
+    ctx.setTitle('Friends Club - Members Only!');
+    page.innerHTML = clubShell(`
+      <div class="pp-gate">
+        <div class="pp-box pp-box-aqua pp-gate-box">
+          <h3>${ic('heart', 14)} MEMBERS ONLY!</h3>
+          <div class="pp-boxin">
+            <div class="pp-gate-row"><div class="pp-gate-pics">${PALS.map(p => `<span style="--c:${p.hex}">${figure(p, p.outfit, { head: true })}</span>`).join('')}</div>
+            <div><p><b>The Friends Club is just for PocketPals members.</b> Members can dress up the friends in snap-on fashions, read their secret profiles and more!</p>
+            <p class="pp-gate-free">Sign Up Now! It's <b>FREE!</b> ${burstNew('FREE!')}</p>
+            <button class="pp-btn green pp-signup-btn">Sign Up! &#9829;</button> <button class="pp-btn teal pp-guest-btn">Enter as a Guest</button>
+            <p><small>Ask your parents before signing up. Only pick a pretend <u>screen name</u> - never use your real name! <a class="pp-a" data-pop="privacy">Privacy Policy</a></small></p></div></div>
+          </div>
+        </div>
+      </div>`, ctx);
+    chrome(page, ctx, 'club');
+    page.querySelector('.pp-signup-btn').onclick = async () => {
+      const n = await ctx.prompt('Pick a pretend screen name for the Friends Club (no real names!):', 'SparkleGirl' + (10 + Math.floor(Math.random() * 89)));
+      if (!n) return;
+      ctx.store.set('member', n.replace(/[^A-Za-z0-9 _-]/g, '').slice(0, 16) || 'PocketFriend');
+      ctx.sfx.win(); ctx.confetti(30);
+      await ctx.alert('Welcome to the Friends Club! Your membership card is ready.');
+      pals(page, ctx);
+    };
+    page.querySelector('.pp-guest-btn').onclick = () => { sessionStorage.setItem('pp.guest', '1'); ctx.sfx.pop(); pals(page, ctx); };
+  }
   function pals(page, ctx) {
-    ctx.setTitle('PocketPals.com - Meet the Pals!');
+    if (!ctx.store.get('member', '') && sessionStorage.getItem('pp.guest') !== '1') { clubGate(page, ctx); return; }
+    ctx.setTitle('Friends Club - Meet the Friends!');
     let cur = Math.max(0, PALS.findIndex(p => p.id === (ctx.params.pal || ctx.store.get('pal.cur', 'pippa'))));
-    page.innerHTML = shell('/pals', `
+    page.innerHTML = clubShell(`
       <div class="pp-pals">
-        <div class="pp-paltabs">${PALS.map((p, i) => `<button class="pp-paltab" data-i="${i}" style="--c:${p.hex}">${figure(p, p.outfit, { head: true })}<small>${p.short}</small></button>`).join('')}</div>
+        <div class="pp-paltabs">${PALS.map((p, i) => `<button class="pp-paltab" data-i="${i}" data-status="${p.name}" style="--c:${p.hex}">${figure(p, p.outfit, { head: true })}<small>${p.short}</small></button>`).join('')}</div>
         <div class="pp-palstage"><div class="pp-pedestal"></div><div class="pp-figwrap"></div><div class="pp-fx"></div>
-          <button class="gel-btn orange pp-surprise">🎲 Surprise Me!</button></div>
-        <div class="pp-ward">
-          <div class="pp-ward-h">👗 Snap-On Fashion! <small>Tap to snap on rubbery clothes</small></div>
+          <button class="pp-btn orange pp-surprise">&#9733; Surprise Me!</button></div>
+        <div class="pp-ward pp-box">
+          <h3>${ic('dress', 14)} Snap-On Fashion! <small>tap to snap on rubbery clothes</small></h3>
           ${SLOTS.map(([k, n]) => `<div class="pp-wrow"><span>${n}</span><div class="pp-wopts" data-slot="${k}">${WARD[k].map((o, i) => `<button data-i="${i}" title="${o.n}">${wardIcon(k, o)}</button>`).join('')}</div></div>`).join('')}
         </div>
         <div class="pp-profile"></div>
-      </div>`);
+      </div>
+      <div class="pp-tip"><b class="pp-tag">CLUB TIP!</b> Click on a friend's picture to learn more about her. Tap the clothes to snap them on!</div>`, ctx);
+    chrome(page, ctx, 'club');
     const figWrap = page.querySelector('.pp-figwrap');
     const fx = page.querySelector('.pp-fx');
     const prof = page.querySelector('.pp-profile');
@@ -1385,7 +1597,7 @@
     function drawProfile() {
       const p = PALS[cur];
       prof.style.setProperty('--c', p.hex);
-      prof.innerHTML = `<div class="pp-prof-name">${p.name}</div>
+      prof.innerHTML = `<div class="pp-prof-bar">${ic('sparkle', 13)} FRIEND PROFILE</div><div class="pp-prof-name">${p.name}</div>
         <div class="pp-prof-q">"${esc(p.quote)}"</div>
         <dl>
           <dt>Fave Color</dt><dd><i style="background:${p.hex}"></i>${p.color}</dd>
@@ -1393,7 +1605,12 @@
           <dt>Pet</dt><dd>${p.pet}</dd>
           <dt>Birthday</dt><dd>${p.star} ${p.bday}</dd>
         </dl>
-        <button class="gel-btn pink pp-hi">💬 Say Hi!</button>`;
+        <button class="pp-btn pp-hi">Say Hi! &#9993;</button>
+        <a class="pp-a pp-facts">${p.short}'s Fun Facts! (opens in a new window)</a>`;
+      prof.querySelector('.pp-facts').onclick = () => {
+        const F = { pippa: ['Favorite food: strawberry pancakes', 'Can sing 47 songs by heart', 'Has 3 hairbrushes (one is a microphone)'], coco: ['Favorite food: sushi rolls', 'Can hold her breath for 30 seconds!', 'Owns 112 seashells'], mimi: ['Favorite food: mango smoothies', 'Has painted every wall in her room', 'Trades stickers on Saturdays'], sunny: ['Favorite food: chocolate chip cookies', 'Can skate backwards', 'Wants to be a baker AND an astronaut'] }[p.id];
+        popup(ctx, null, [p.name + "'s Fun Facts", `<div class="pp-facts-pop" style="--c:${p.hex}"><div class="pp-facts-fig">${figure(p, palOutfit(ctx, p))}</div><div><b>${p.name}</b><ul>${F.map(f => `<li>${f}</li>`).join('')}<li>Birthday: ${p.bday}</li></ul><button class="pp-btn pp-pop-ok">Close Window</button></div></div>`]);
+      };
       prof.querySelector('.pp-hi').onclick = () => {
         const lines = { pippa: ['OMG hiii!! Wanna sing karaoke? 🎤', 'Duchess says hi too! 🐰', 'Sparkle power!! ✨'], coco: ['Cannonball!!! 💦', 'I found a purple shell today!', 'Race you to the pool!'], mimi: ['I painted you a rainbow 🌈', 'Wanna swap stickers?', 'Pancake is napping on my sketchbook lol'], sunny: ['I just baked choc chip cookies!! 🍪', 'Skate party at 3!', 'Biscuit ate my homework. For real!'] }[p.id];
         ctx.sfx.imMsg(); ctx.toast(`<b style="color:${p.hex}">${p.short}:</b> ${pick(lines)}`);
@@ -1434,15 +1651,15 @@
   const BEADC = ['#ff6fb5', '#ff2f8f', '#7fe0d8', '#2ea8d8', '#c79bff', '#8a62d0', '#ffe14d', '#ff9a3c', '#ffffff', '#4cc46b'];
   const BSHAPES = [['round', '●'], ['heart', '♥'], ['star', '★'], ['flower', '✿'], ['cube', '◆'], ['letter', 'ABC']];
   function beadSvg(b, x, y, rot) {
-    const c = b.c, d = shade(c === '#ffffff' ? '#dddddd' : c, -.2);
-    const st = `fill="${c}" stroke="${d}" stroke-width="1.8"`;
-    const hl = `<ellipse cx="-4" cy="-5" rx="4" ry="2.6" fill="#fff" opacity=".7" transform="rotate(-30 -4 -5)"/>`;
+    const c = b.c;
+    const st = `fill="${c}" stroke="#000" stroke-width="1.5"`;
+    const hl = `<rect x="-6" y="-7" width="4" height="3" fill="#fff"/>`;
     let s;
     if (b.s === 'heart') s = `<path d="M0 11 C-14 2 -13 -10 -6 -10 C-3 -10 0 -7 0 -5 C0 -7 3 -10 6 -10 C13 -10 14 2 0 11Z" ${st}/>${hl}`;
     else if (b.s === 'star') s = `<path d="${starPath(0, 1, 14, 6.5)}" ${st} stroke-linejoin="round"/>${hl}`;
-    else if (b.s === 'flower') s = `${[0, 72, 144, 216, 288].map(a => `<circle cx="${(Math.cos(a * Math.PI / 180) * 7).toFixed(1)}" cy="${(Math.sin(a * Math.PI / 180) * 7).toFixed(1)}" r="5.5" ${st}/>`).join('')}<circle r="4.5" fill="#ffe14d" stroke="#e0b72a"/>`;
+    else if (b.s === 'flower') s = `${[0, 72, 144, 216, 288].map(a => `<circle cx="${(Math.cos(a * Math.PI / 180) * 7).toFixed(1)}" cy="${(Math.sin(a * Math.PI / 180) * 7).toFixed(1)}" r="5.5" ${st}/>`).join('')}<circle r="4.5" fill="#ffe14d" stroke="#000" stroke-width="1.2"/>`;
     else if (b.s === 'cube') s = `<rect x="-9" y="-9" width="18" height="18" rx="3" ${st} transform="rotate(45)"/>${hl}`;
-    else if (b.s === 'letter') { s = `<rect x="-11" y="-11" width="22" height="22" rx="4" fill="#fff" stroke="#cdb6e6" stroke-width="1.8"/><text y="1" text-anchor="middle" dominant-baseline="central" font-family="Fredoka" font-weight="700" font-size="15" fill="${c === '#ffffff' ? '#ff4f9a' : c}">${esc(b.l)}</text>`; rot = 0; }
+    else if (b.s === 'letter') { s = `<rect x="-11" y="-11" width="22" height="22" rx="2" fill="#fff" stroke="#000" stroke-width="1.5"/><text y="1" text-anchor="middle" dominant-baseline="central" font-family="Verdana" font-weight="700" font-size="14" fill="${c === '#ffffff' ? '#ff4f9a' : c}">${esc(b.l)}</text>`; rot = 0; }
     else s = `<circle r="11" ${st}/>${hl}`;
     return `<g class="pp-bead" transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${rot.toFixed(1)})"><g>${s}</g></g>`;
   }
@@ -1477,7 +1694,7 @@
       <g transform="translate(${ELL.cx} ${ELL.cy - ELL.ry})"><circle r="9" fill="#ffe7a3" stroke="#d9a92f" stroke-width="2.5"/><circle r="4" fill="#fff"/>
       <path d="M-4 8 C-10 22 -18 26 -14 32 M4 8 C10 22 18 26 14 32" stroke="${sc}" stroke-width="3" fill="none" stroke-linecap="round"/></g>
       ${beads}
-      ${big && !n ? `<text x="190" y="128" text-anchor="middle" font-family="Fredoka" font-size="16" fill="#b48cff">Tap a bead color to start stringing!</text>` : ''}
+      ${big && !n ? `<text x="190" y="128" text-anchor="middle" font-family="Comic Neue" font-weight="700" font-size="17" fill="#9933cc">Tap a bead color to start stringing!</text>` : ''}
     </svg>`;
   }
   function bracelet(page, ctx) {
@@ -1494,10 +1711,11 @@
           <div class="pp-bshapes">${BSHAPES.map(([k, g]) => `<button data-s="${k}">${g}</button>`).join('')}</div>
           <div class="pp-lbl">3. Tap a color to add a bead!</div>
           <div class="pp-bcolors">${BEADC.map(c => `<button data-c="${c}" style="--c:${c}"></button>`).join('')}</div>
-          <div class="pp-bacts"><button class="gel-btn orange pp-undo">↶ Undo</button><button class="gel-btn pp-clear">✕ Clear</button><button class="gel-btn pink big pp-send">💌 Send to a Pal!</button></div>
+          <div class="pp-bacts"><button class="pp-btn orange pp-undo">&#8630; Undo</button><button class="pp-btn purple pp-clear">&#10006; Clear</button><button class="pp-btn big pp-send">${ic('mail', 18)} Send to a Pal!</button></div>
         </div>
         <div class="pp-modal hidden"></div>
       </div>`);
+    chrome(page, ctx, 'main');
     const view = page.querySelector('.pp-bview'), fx = page.querySelector('.pp-fx'), modal = page.querySelector('.pp-modal');
     const save = () => ctx.store.set('bracelet', d);
     function draw(popLast) {
@@ -1542,7 +1760,7 @@
       const MSGS = ['BFFs 4-Ever! ♥', 'You\'re the coolest!', 'Happy Birthday!!', 'Thanks for being my pal!', 'Sparkle on, girl!'];
       modal.classList.remove('hidden');
       modal.innerHTML = `<div class="pp-ecard">
-        <div class="pp-ecard-h">💌 Send a Bracelet E-Card <b class="pp-x">✕</b></div>
+        <div class="pp-ecard-h"><span>${ic('mail', 16)} Send a Bracelet E-Card!</span><b class="pp-x">&#10006;</b></div>
         <div class="pp-ecard-b">
           <div class="pp-ecard-prev">${braceletSvg(d, false)}</div>
           <div class="pp-ecard-f">
@@ -1550,7 +1768,7 @@
             <div class="pp-eto">${PALS.map((p, i) => `<button data-i="${i}" style="--c:${p.hex}">${figure(p, palOutfit(ctx, p), { head: true })}<small>${p.short}</small></button>`).join('')}</div>
             <div class="pp-lbl">Message:</div>
             <div class="pp-emsg">${MSGS.map((m, i) => `<button data-i="${i}">${m}</button>`).join('')}</div>
-            <button class="gel-btn green big pp-go">Send it! ✉</button>
+            <button class="pp-btn green pp-go">Send it! &#9993;</button>
           </div>
         </div></div>`;
       const sync = () => { modal.querySelectorAll('.pp-eto button').forEach(b => b.classList.toggle('on', +b.dataset.i === to)); modal.querySelectorAll('.pp-emsg button').forEach(b => b.classList.toggle('on', +b.dataset.i === msg)); };
@@ -1561,17 +1779,17 @@
       modal.querySelector('.pp-go').onclick = () => {
         const p = PALS[to];
         const card = modal.querySelector('.pp-ecard');
-        card.innerHTML = `<div class="pp-sending"><div class="pp-env">✉️</div><div class="pp-sbar"><div></div></div><p>Sending to <b>${p.short}</b>'s PocketPals mailbox...</p></div>`;
+        card.innerHTML = `<div class="pp-sending"><div class="pp-env">${ic('mail', 60)}</div><div class="pp-sbar"><div></div></div><p>Sending to <b>${p.short}</b>'s PocketPals mailbox...</p></div>`;
         ctx.sfx.whoosh();
         ctx.timeout(() => ctx.sfx.modem ? ctx.sfx.tone(1200, .3, { type: 'sine', vol: .05 }) : 0, 300);
         ctx.timeout(() => {
           const replies = { pippa: 'OMG it\'s SO cute!!! I\'m wearing it RIGHT NOW!! ♥♥♥', coco: 'Whoa!! It matches my swimsuit! Thanks bestie!! 🐚', mimi: 'It\'s like a tiny rainbow painting!! I love love LOVE it!', sunny: 'This is sweeter than my cookies!! Making you one back!! ☀️' };
           card.innerHTML = `<div class="pp-sent">
-            <div class="pp-sent-h">✔ Bracelet Sent!</div>
+            <div class="pp-sent-h">&#10004; Bracelet Sent!</div>
             <div class="pp-sent-b"><div class="pp-sent-fig">${figure(p, palOutfit(ctx, p))}</div>
             <div><p>Your bracelet e-card <i>"${esc(MSGS[msg])}"</i> was delivered to <b style="color:${p.hex}">${p.name}</b>!</p>
             <div class="pp-reply"><b>${p.short} says:</b> ${replies[p.id]}</div>
-            <button class="gel-btn pink pp-ok">Yay! 💖</button></div></div></div>`;
+            <button class="pp-btn pp-ok">Yay! &#9829;</button></div></div></div>`;
           ctx.sfx.imMsg(); ctx.sfx.win(); ctx.confetti(50);
           const n = ctx.store.get('sent', 0) + 1; ctx.store.set('sent', n);
           ctx.award('bracelet', '📿', 'Friendship Bracelet Sent');
@@ -1580,6 +1798,103 @@
       };
     };
     draw();
+  }
+
+  /* ============================================================
+     PARENTS + COLLECT THE TOYS
+     ============================================================ */
+  function parents(page, ctx) {
+    ctx.setTitle('PocketPals.com - Parents & Toys');
+    const toys = [
+      ['heart', '#ff8fc8', '#cc0099', 'Heart Bedroom Compact', 'Pippa\'s room with a snap-shut heart lid, tiny vanity and loveseat!', 'Ages 4+'],
+      ['star', '#ffd84d', '#cc9900', 'Starlight Cafe Compact', 'Serve sundaes at the cutest cafe in Pocket Town. Includes Sunny!', 'Ages 4+'],
+      ['shell', '#5fd8d0', '#009999', 'Seashell Pool Deck', 'A shell that opens to a sparkly pool with a real water slide*!', 'Ages 4+']
+    ];
+    page.innerHTML = shell('/parents', `
+      <div class="pp-par">
+        <div class="pp-box pp-box-lilac pp-par-note">
+          <h3>${ic('parent', 14)} A Note for Parents</h3>
+          <div class="pp-boxin">
+            <p><b>Welcome, Moms &amp; Dads!</b> PocketPals.com is a safe, fun place for girls ages 4-10 to play games, decorate rooms and make friendship bracelets.</p>
+            <p>&raquo; We never ask kids for their last name, address or phone number.</p>
+            <p>&raquo; Bracelet e-cards are only sent to the PocketPals friends &mdash; never to real e-mail addresses.</p>
+            <p>&raquo; Game scores are saved only on <i>your</i> computer.</p>
+            <p><a class="pp-a pp-print">Print a Pocket Town coloring page!</a></p>
+          </div>
+        </div>
+        <div class="pp-box pp-box-pink pp-par-toys">
+          <h3>${ic('star', 14)} Collect Them All! ${burstNew()}</h3>
+          <div class="pp-toys">${toys.map(([sh, c, d, n, t, a]) => `<div class="pp-toy"><span class="pp-toy-art">${emblem(sh, c, d)}</span><b>${n}</b><p>${t}</p><small>${a} &middot; <a class="pp-a pp-buy">Where to buy</a></small></div>`).join('')}</div>
+          <div class="pp-fine">*Water slide is pretend. Dolls and accessories sold separately. Small parts &mdash; not for children under 3. Batteries not included.</div>
+        </div>
+      </div>`);
+    chrome(page, ctx, 'main');
+    page.querySelectorAll('.pp-buy').forEach(b => b.onclick = () => { ctx.sfx.ding(); ctx.alert('Look for PocketPals compacts in the toy aisle at your favorite store!'); });
+    page.querySelector('.pp-print').onclick = () => { ctx.sfx.click(); ctx.alert('Your printer is warming up... (Pretend! Ask a grown-up to help you print.)'); };
+  }
+
+  /* ---------- Site Map, Guestbook, Under Construction ---------- */
+  function sitemap(page, ctx) {
+    ctx.setTitle('PocketPals.com - Site Map');
+    const L = (go, t) => `<a class="pp-a" data-go="${go}">${t}</a>`;
+    page.innerHTML = shell('/sitemap', `
+      <div class="pp-box pp-box-lilac pp-plain"><h3>${ic('star', 14)} Site Map</h3><div class="pp-boxin">
+        <p>Can't find what you're looking for? Here is <b>everything</b> on PocketPals.com!</p>
+        <ul class="pp-tree">
+          <li>${L('/', 'PocketPals Home (Pocket Town)')}<ul>
+            <li>${L('/room', 'Pocket Room Designer')}</li>
+            <li>${L('/bracelet', 'Friendship Bracelet Maker')}<ul><li>Bracelet E-Cards</li><li>${L('/contest', 'Bracelet Contest')} <i>(coming soon!)</i></li></ul></li>
+            <li>${L('/guestbook', 'Guestbook')}</li></ul></li>
+          <li>${L('/games', 'Pocket Arcade')}<ul>${Object.entries(GAMES).map(([k, G]) => `<li>${L('/games/' + k, G.title)}</li>`).join('')}</ul></li>
+          <li>${L('/pals', 'Friends Club')} <i>(members only)</i><ul>${PALS.map(p => `<li>${L('/pals?pal=' + p.id, p.name)}</li>`).join('')}</ul></li>
+          <li>${L('/parents', 'Parents &amp; Toys')}<ul><li>A Note for Parents</li><li>Collect Them All!</li><li><a class="pp-a" data-pop="privacy">Privacy Policy</a></li></ul></li>
+        </ul></div></div>`);
+    chrome(page, ctx, 'main');
+  }
+  const GB_SEED = [
+    ['Kayla_Rox', 'Rhode Island', 'i LOVE this site!!!! pippa is my fav!!! &hearts;&hearts;&hearts;', '03/14/2003'],
+    ['BFF_Jess', 'Ohio', 'mall dash is sooo hard but fun. I got to level 3!!', '03/11/2003'],
+    ['princess_em', 'Texas', 'can u make a horse compact?? plz plz plz', '03/09/2003'],
+    ['SunnyFan88', 'Ontario', 'Hi from Canada!! cool site :)', '03/02/2003'],
+    ['lil_mermaid', 'Florida', 'coco is the best swimmer ever. i made her a bracelet!', '02/27/2003']
+  ];
+  function guestbook(page, ctx) {
+    ctx.setTitle('PocketPals.com - Sign our Guestbook!');
+    const mine = ctx.store.get('gb', []);
+    const MSG = ['I LOVE PocketPals!!!', 'This site is SO cute!', 'Please make more games!', 'Pippa is my favorite!', 'Coco rules!', 'Mimi is the coolest!', 'Sunny is my BFF!', 'Hi everybody!!'];
+    page.innerHTML = shell('/guestbook', `
+      <div class="pp-gb">
+        <div class="pp-box pp-box-pink pp-gb-form"><h3>${ic('mail', 14)} Sign our Guestbook!</h3><div class="pp-boxin">
+          <p>Screen name:<br><input class="pp-in pp-gb-name" maxlength="14" value="${esc(ctx.store.get('member', ''))}"></p>
+          <p>Where are you from?<br><select class="pp-in pp-gb-from">${['Pocket Town', 'USA', 'Canada', 'UK', 'Australia', 'Somewhere else!'].map(x => `<option>${x}</option>`).join('')}</select></p>
+          <p>Message:<br><select class="pp-in pp-gb-msg">${MSG.map(m => `<option>${m}</option>`).join('')}</select></p>
+          <button class="pp-btn pp-gb-sign">Sign it! &#9998;</button>
+          <p><small>Please don't put your real name or address! Messages are checked by the webmaster.</small></p></div></div>
+        <div class="pp-box pp-box-teal pp-gb-list"><h3>${ic('heart', 14)} Guestbook Entries <small>(<span class="pp-gb-n">${GB_SEED.length + mine.length}</span> signatures!)</small></h3>
+          <div class="pp-boxin pp-scroll pp-gb-entries"></div></div>
+      </div>`);
+    chrome(page, ctx, 'main');
+    const list = page.querySelector('.pp-gb-entries');
+    const draw = () => { page.querySelector('.pp-gb-n').textContent = GB_SEED.length + mine.length; list.innerHTML = mine.concat(GB_SEED.map(e => ({ n: e[0], f: e[1], m: e[2], d: e[3] }))).map((e, i) => `<div class="pp-gb-e"><b>${esc(e.n)}</b> <small>from ${esc(e.f)} - ${e.d}</small><br>${i < mine.length ? esc(e.m) : e.m}</div><hr>`).join(''); };
+    draw();
+    page.querySelector('.pp-gb-sign').onclick = () => {
+      const n = page.querySelector('.pp-gb-name').value.replace(/[^A-Za-z0-9 _-]/g, '').trim();
+      if (!n) { ctx.sfx.error(); ctx.alert('Please type a screen name!'); return; }
+      const d = new Date(); const ds = `${String(d.getMonth() + 1).padStart(2, '0')}/${String(d.getDate()).padStart(2, '0')}/2003`;
+      mine.unshift({ n, f: page.querySelector('.pp-gb-from').value, m: page.querySelector('.pp-gb-msg').value, d: ds });
+      ctx.store.set('gb', mine.slice(0, 20)); ctx.sfx.ding(); draw(); list.scrollTop = 0;
+      ctx.toast('Thanks for signing our guestbook! &#9829;');
+    };
+  }
+  function contest(page, ctx) {
+    ctx.setTitle('PocketPals.com - Bracelet Contest');
+    page.innerHTML = shell('/contest', `
+      <div class="pp-box pp-box-lilac pp-plain pp-uc-page"><h3>${ic('bracelet', 14)} Bracelet Contest</h3><div class="pp-boxin">
+        <div class="pp-uc-sign"><span>&#9888;</span><b>UNDER CONSTRUCTION</b><span>&#9888;</span></div>
+        <p><b>This section is coming soon!</b> Our elves are busy stringing beads. Check back in April 2003 for the BIG Friendship Bracelet Contest!</p>
+        <p>In the meantime, <a class="pp-a" data-go="/bracelet">practice making bracelets</a> or <a class="pp-a" data-go="/guestbook">sign our guestbook</a>.</p>
+        <p><a class="pp-a" data-go="/">&laquo; Back to the Main Page</a></p></div></div>`);
+    chrome(page, ctx, 'main');
   }
 
   /* ============================================================ */
@@ -1599,7 +1914,11 @@
       '/games': gamesIndex,
       '/games/*': gamePage,
       '/pals': pals,
-      '/bracelet': bracelet
+      '/bracelet': bracelet,
+      '/parents': parents,
+      '/sitemap': sitemap,
+      '/guestbook': guestbook,
+      '/contest': contest
     }
   });
 })();

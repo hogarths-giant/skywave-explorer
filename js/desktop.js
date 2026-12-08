@@ -1,4 +1,4 @@
-/* Tablet / large-screen mode: the browser becomes a window on an Aero desktop,
+/* Tablet / large-screen mode: the browser becomes a window on an XP-style desktop,
    with a taskbar, Start menu, clock and site shortcuts. Only active when the
    CSS media query in shell.css (".tablet" sizes) matches. */
 (function () {

@@ -32,7 +32,8 @@ no modules, no external network requests, no image files required (use CSS, inli
 - Pages should fill at least the visible height (the shell sets `min-height` on the page root); set your
   background on the root via CSS `.site-mysite { background: ... }`.
 - All CSS **must be scoped** under `.site-<id>` so sites never collide.
-- Fonts available (bundled): 'Fredoka' (400-700), 'Comic Neue' (400,700), 'Press Start 2P', 'Pacifico',
+- **Read STYLE_GUIDE.md before styling anything.** Pages must look like real 2000–2004 sites, not polished modern ones.
+- Fonts available (bundled): 'Fredoka' (400-700, avoid: it reads as modern), 'Comic Neue' (400,700), 'Press Start 2P', 'Pacifico',
   'Luckiest Guy', 'Lobster', 'VT323', 'Bubblegum Sans'. Plus web-safe fallbacks (Verdana, Georgia, Trebuchet MS, Impact...).
   Always put a bundled font first, since phones lack Comic Sans/Trebuchet.
 - Touch is the primary input. Use pointer events (`pointerdown/move/up`), not mouse-only or hover-only interactions.
@@ -64,7 +65,7 @@ Or call `ctx.go('/games')`.
 | `ctx.setTitle(t)`, `ctx.setStatus(t)` | browser title / status bar text |
 | `ctx.relayout()` | call if you change page height in a way ResizeObserver might miss (rarely needed) |
 
-Shared CSS classes from the shell you may use: `.gel-btn` (+ `.green .pink .orange .big`) glossy aqua button,
+Shared CSS classes from the shell you may use: `.gel-btn` (+ `.green .pink .orange .big`) chunky 2003 web button,
 `.xp-btn`, `.hit-counter`, `.blink`, `.rainbow-text`, `.under-construction`. `<marquee>` works too.
 
 ## Games

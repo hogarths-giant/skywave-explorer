@@ -23,6 +23,7 @@
 <link rel="stylesheet" href="sites/toonzilla/style.css">
 <link rel="stylesheet" href="sites/slimetime/style.css">
 <link rel="stylesheet" href="sites/snowball/style.css">
+<link rel="stylesheet" href="sites/pipsqueak/style.css">
 </head>
 <body>
 
@@ -37,9 +38,11 @@
   <div class="boot-sky"></div>
   <div class="boot-bubbles"></div>
   <div class="boot-card">
+    <div class="boot-title"><span>&#9742; Connect to SkyWave Online</span><b>?</b><b>&#x2715;</b></div>
+    <div class="boot-inner">
     <div class="boot-logo">
       <div class="boot-orb"><span>~</span></div>
-      <div class="boot-word">SkyWave<small>Explorer 2003</small></div>
+      <div class="boot-word">SkyWave<small>Explorer 2003 &bull; Version 6.0</small></div>
     </div>
     <div class="boot-steps">
       <div class="boot-step" data-step="0"><i></i>Dialing 555-0199...</div>
@@ -50,6 +53,7 @@
     <div class="boot-bar"><div class="boot-fill"></div></div>
     <button id="connectBtn" class="gel-btn big">Connect to the Internet</button>
     <label class="boot-check"><input type="checkbox" id="skipSound"> Turn off modem noises</label>
+    </div>
   </div>
   <div class="boot-foot">&copy; 2003 SkyWave Online &bull; Unlimited hours only $9.95/mo!*</div>
 </div>
@@ -80,10 +84,11 @@
     <button class="orb" id="btnFwd" title="Forward"><svg viewBox="0 0 24 24"><path d="M9.5 5l7 7-7 7" /></svg></button>
     <button class="tool" id="btnReload" title="Refresh"><svg viewBox="0 0 24 24"><path d="M19 12a7 7 0 1 1-2.05-4.95M19 4v4h-4" /></svg></button>
     <button class="tool" id="btnHome" title="Home"><svg viewBox="0 0 24 24"><path d="M4 11 12 4l8 7M6 10v9h4v-5h4v5h4v-9" /></svg></button>
+    <span class="addr-label">Address</span>
     <div id="addr">
       <span id="addrIcon" class="favicon"></span>
       <input id="addrInput" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false">
-      <button id="addrGo">Go</button>
+      <button id="addrGo"><i>&#10140;</i>Go</button>
     </div>
     <button class="tool" id="btnStar" title="Favorites"><svg viewBox="0 0 24 24"><path d="m12 3.5 2.6 5.3 5.9.9-4.3 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8-4.3-4.1 5.9-.9z" /></svg></button>
     <button class="tool" id="btnStickers" title="Sticker Book"><svg viewBox="0 0 24 24"><path d="M5 4h10l4 4v12H5zM15 4v4h4" /><circle cx="10.5" cy="13" r="2.5"/></svg><b id="stickerCount">0</b></button>
@@ -91,7 +96,7 @@
     <div id="throbber"><div class="globe"></div></div>
   </div>
   <div id="bookmarks">
-    <span class="bm-label">Links</span>
+    <span class="bm-label">Links &raquo;</span>
     <div id="bmList"></div>
   </div>
   <div id="viewport">
@@ -122,6 +127,8 @@
 <script src="sites/toonzilla/site.js"></script>
 <script src="sites/slimetime/site.js"></script>
 <script src="sites/snowball/site.js"></script>
+<script src="sites/pipsqueak/cakes.js"></script>
+<script src="sites/pipsqueak/site.js"></script>
 <script src="js/boot.js"></script>
 </body>
 </html>

@@ -144,19 +144,41 @@
   };
 
   /* ================= shared chrome ================= */
+  /* little clip-art icons (flat fills, black outlines) for nav + headings */
+  const ICO = {
+    home: '<path d="M1.5 10 L10 2.5 L18.5 10Z" fill="#ff3333"/><rect x="4" y="10" width="12" height="8" fill="#ffcc00"/><rect x="8.5" y="12.5" width="3.5" height="5.5" fill="#0066cc"/>',
+    tv: '<path d="M6.5 1.5 L10 5 L13.5 1.5" fill="none"/><rect x="1.5" y="5" width="17" height="12.5" fill="#ff9900"/><rect x="3.5" y="7" width="10" height="8.5" fill="#33ccff"/><circle cx="16" cy="9" r="1" fill="#000"/><circle cx="16" cy="13" r="1" fill="#000"/>',
+    dice: '<rect x="2.5" y="2.5" width="15" height="15" fill="#fff"/><g fill="#ff0000" stroke="none"><circle cx="6.5" cy="6.5" r="1.6"/><circle cx="10" cy="10" r="1.6"/><circle cx="13.5" cy="13.5" r="1.6"/></g>',
+    note: '<path d="M7.5 15 V4 L16.5 2 V13" fill="none" stroke-width="2"/><circle cx="5.5" cy="15" r="3" fill="#cc33ff"/><circle cx="14.5" cy="13" r="3" fill="#cc33ff"/>',
+    apple: '<path d="M10 6.5 V2.5" fill="none"/><path d="M10 4.5 Q13 1 16 3 Q13 6 10 4.5Z" fill="#00cc00"/><path d="M10 7 Q4 4 3 10 Q3.5 17 8 18 Q10 17.2 12 18 Q16.5 17 17 10 Q16 4 10 7Z" fill="#ff0000"/>',
+    scissors: '<circle cx="5" cy="14.5" r="3" fill="#ffcc00"/><circle cx="15" cy="14.5" r="3" fill="#ffcc00"/><path d="M7 12.5 L15 2 M13 12.5 L5 2" fill="none" stroke-width="2"/>',
+    printer: '<rect x="5" y="2" width="10" height="6" fill="#fff"/><rect x="1.5" y="7" width="17" height="8" fill="#999999"/><rect x="5" y="12" width="10" height="6" fill="#fff"/><circle cx="15.5" cy="9.5" r="1" fill="#00ff00" stroke="none"/>',
+    star: '<path d="M10 1.5 L12.5 7.5 L18.5 7.8 L13.8 11.8 L15.4 18 L10 14.5 L4.6 18 L6.2 11.8 L1.5 7.8 L7.5 7.5Z" fill="#ffff00"/>'
+  };
+  const ico = (k, cls = '') => `<svg class="pk-ico ${cls}" viewBox="0 0 20 20" stroke="#000" stroke-width="1.4" stroke-linejoin="round">${ICO[k]}</svg>`;
+  const NEW = '<b class="pk-new">NEW!</b>';
+
+  // Pip's head only, for the round logo badge
+  const pipHead = () => `<svg class="pk-logo-pip" viewBox="-46 -40 92 72">${pip()}</svg>`;
   function header(on) {
-    const L = [['/', '🏠', 'Home', 'home'], ['/shows', '📺', 'Shows', 'shows'], ['/games', '🎲', 'Games', 'games'], ['/singalong', '🎵', 'Sing-Along', 'sing']];
-    const word = 'PuddleKids'.split('').map((c, i) => `<i style="--d:${i * 0.12}s">${c}</i>`).join('');
-    return `<div class="pk-head">
-      <div class="pk-logo" data-go="/">${art(pip(), 'pk-logo-pip')}<span class="pk-word">${word}</span><small>.org</small></div>
-      <nav class="pk-nav">${L.map(l => `<a data-go="${l[0]}" class="${on === l[3] ? 'on' : ''}"><span>${l[1]}</span>${l[2]}</a>`).join('')}
-        <a data-go="/parents" class="pk-grown ${on === 'parents' ? 'on' : ''}">Parents &amp;<br>Teachers</a></nav>
+    const L = [['/', 'Home', 'home', '#ff3333'], ['/shows', 'Shows', 'shows', '#ff9900'], ['/games', 'Games', 'games', '#33bb33'], ['/singalong', 'Sing-Along', 'sing', '#3366ff']];
+    const word = 'PuddleKids'.split('').map((c, i) => `<i style="--d:${(i * 0.1).toFixed(1)}s">${c}</i>`).join('');
+    return `<div class="pk-top"><span>PuddleKids.org &middot; for kids ages 3-7</span>
+        <span><a data-go="/parents" class="${on === 'parents' ? 'on' : ''}">Parents &amp; Teachers</a> | <a data-go="/shop" class="${on === 'shop' ? 'on' : ''}">Shop</a> | <a data-go="/shows">Program Schedule</a></span></div>
+      <div class="pk-head">
+      <div class="pk-logo" data-go="/"><span class="pk-logo-ring">${pipHead()}</span><span class="pk-word">${word}</span></div>
+      <nav class="pk-nav">${L.map(l => `<a data-go="${l[0]}" class="${on === l[2] ? 'on' : ''}" style="--nc:${l[3]}">${l[1]}</a>`).join('')}</nav>
     </div>`;
   }
   function footer(ctx) {
     return `<div class="pk-foot">
-      <div class="pk-fund">PuddleKids is made possible by: <span>🏛️ The Puddleton Foundation</span> <span>🥣 Oatie-O's Breakfast Rings</span> and <b>Viewers Like You.</b> Thank you!</div>
-      <div class="pk-foot2">${ctx.counter(20417)} &nbsp;·&nbsp; <a data-go="/parents">Parents &amp; Teachers</a> &nbsp;·&nbsp; <a data-go="/parents">Privacy Policy</a> &nbsp;·&nbsp; &copy; 2002 Puddleton Public Media</div>
+      <div class="pk-fund"><b>PuddleKids is made possible by:</b>
+        <span class="pk-spon s1">The Puddleton Foundation</span>
+        <span class="pk-spon s2"><b>O</b>Oatie-O's Breakfast Rings</span>
+        and <u>Viewers Like You.</u> Thank you!</div>
+      <div class="pk-foot2">[ <a data-go="/">Home</a> | <a data-go="/shows">Shows</a> | <a data-go="/games">Games</a> | <a data-go="/singalong">Sing-Along</a> | <a data-go="/parents">Parents &amp; Teachers</a> | <a data-go="/shop">Shop</a> | <a data-go="/sitemap">Site Map</a> | <a data-go="/parents">Privacy Policy</a> ]<br>
+        Questions? <a class="pk-webmaster">E-mail the Webmaster</a>.<br>
+        &copy; 2002 Puddleton Public Media. All rights reserved. PuddleKids, Pip and the PuddleKids logo are trademarks of Puddleton Public Media.</div>
     </div>`;
   }
   function burst(host, x, y, o = {}) {
@@ -181,7 +203,7 @@
   function panel(stage, html) {
     let p = stage.querySelector('.pk-ov');
     if (!p) { p = document.createElement('div'); p.className = 'pk-ov'; stage.appendChild(p); }
-    p.innerHTML = `<div class="pk-ovbox">${html}</div>`;
+    p.innerHTML = `<div class="pk-ovbox">${html}<div class="pk-ovcopy">&copy; 2002 Puddleton Public Media &middot; FlashPlay 6</div></div>`;
     p.classList.remove('hidden');
     return p;
   }
@@ -199,7 +221,7 @@
     body.querySelector('.pk-pcancel').onclick = () => { ctx.sfx.click(); done(false); };
     body.querySelector('.pk-pok').onclick = () => {
       ctx.sfx.click();
-      body.innerHTML = `<div class="pk-pdlg pk-printing"><div class="pk-ptxt">🖨️ Printing <b>${docName}</b>...<br><small>Page 1 of 1 to HP DeskJet 840C on LPT1:</small></div><div class="pk-pbar"><div></div></div></div>`;
+      body.innerHTML = `<div class="pk-pdlg pk-printing"><div class="pk-ptxt">${ico('printer')} Printing <b>${docName}</b>...<br><small>Page 1 of 1 to HP DeskJet 840C on LPT1:</small></div><div class="pk-pbar"><div></div></div></div>`;
       const bar = body.querySelector('.pk-pbar > div');
       let p = 0;
       const iv = setInterval(() => {
@@ -207,7 +229,7 @@
         ctx.sfx.noise(0.07, { freq: 2500 + Math.random() * 1500, vol: 0.05 });
         if (p >= 100) {
           clearInterval(iv);
-          body.innerHTML = `<div class="pk-pdlg pk-printing"><div class="pk-ptxt">✅ <b>Done!</b> Your page is waiting at the printer.<br><small>(Ask a grown-up to help you get it. Low on cyan ink.)</small></div><div class="pk-pbtns"><button class="xp-btn pk-pdone">OK</button></div></div>`;
+          body.innerHTML = `<div class="pk-pdlg pk-printing"><div class="pk-ptxt">${ico('star')} <b>Done!</b> Your page is waiting at the printer.<br><small>(Ask a grown-up to help you get it. Low on cyan ink.)</small></div><div class="pk-pbtns"><button class="xp-btn pk-pdone">OK</button></div></div>`;
           ctx.sfx.ding();
           body.querySelector('.pk-pdone').onclick = () => { ctx.sfx.click(); done(true); };
         }
@@ -225,24 +247,24 @@
     bugs: { name: 'The Letter Bugs', ax: 366, ay: 104, below: true, go: '/games/letterbugs', btn: 'Letter Bug Pop', lines: ['Bzzz! We\'re the Letter Bugs! Let\'s spell some words!', 'A! B! C! Buzz buzz buzz!', 'Letters make words, and words make STORIES! Bzzz!'] }
   };
   function sign(x, y, text, color) {
-    const w = text.length * 8.2 + 22;
-    return `<g class="pk-sign"><rect x="${x - w / 2}" y="${y - 11}" width="${w}" height="22" rx="11" fill="${color}" stroke="#fff" stroke-width="2.5"/><text x="${x}" y="${y + 5}" text-anchor="middle">${text}</text></g>`;
+    const w = text.length * 8.4 + 18;
+    return `<g class="pk-sign"><rect x="${x - w / 2 + 3}" y="${y - 8}" width="${w}" height="22" fill="#000"/><rect x="${x - w / 2}" y="${y - 11}" width="${w}" height="22" fill="${color}" stroke="#000" stroke-width="2"/><rect x="${x - w / 2 + 2}" y="${y - 9}" width="${w - 4}" height="3" fill="#fff" opacity=".45"/><text x="${x}" y="${y + 5}" text-anchor="middle">${text}</text></g>`;
   }
-  const puff = (x, y, s) => `<g transform="translate(${x},${y}) scale(${s})"><path d="M-40 10 a16 16 0 0 1 8 -24 a22 22 0 0 1 38 -8 a18 18 0 0 1 30 14 a12 12 0 0 1 4 18Z" fill="#fff" opacity=".95"/></g>`;
+  const puff = (x, y, s) => `<g transform="translate(${x},${y}) scale(${s})"><path d="M-40 10 a16 16 0 0 1 8 -24 a22 22 0 0 1 38 -8 a18 18 0 0 1 30 14 a12 12 0 0 1 4 18Z" fill="#fff" stroke="#3366cc" stroke-width="3"/></g>`;
   const place = (x, y, s, inner, attrs = '') => `<g transform="translate(${x},${y}) scale(${s})" ${attrs}><g class="pk-bob" style="animation-delay:${rd()}"><g class="pk-wig">${inner}</g></g></g>`;
 
   function scene() {
     const tv = ['#fff', '#ffd60a', '#00c7be', '#34c759', '#ff4fa3', '#ff3b30', '#1e88e5'];
     return `<svg class="pk-scene" viewBox="0 20 800 260">
       <defs>
-        <linearGradient id="pkSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2ea8ff"/><stop offset="1" stop-color="#c9f0ff"/></linearGradient>
-        <linearGradient id="pkWater" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6fd0ff"/><stop offset="1" stop-color="#1e88e5"/></linearGradient>
+        <linearGradient id="pkSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3399ff"/><stop offset=".22" stop-color="#3399ff"/><stop offset=".22" stop-color="#55aaff"/><stop offset=".4" stop-color="#55aaff"/><stop offset=".4" stop-color="#77bbff"/><stop offset=".55" stop-color="#77bbff"/><stop offset=".55" stop-color="#99ccff"/><stop offset="1" stop-color="#99ccff"/></linearGradient>
+        <linearGradient id="pkWater" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#66ccff"/><stop offset=".5" stop-color="#66ccff"/><stop offset=".5" stop-color="#3399ff"/><stop offset="1" stop-color="#3399ff"/></linearGradient>
       </defs>
       <rect width="800" height="280" fill="url(#pkSky)"/>
       <g transform="translate(52,46) scale(.72)">${sun()}</g>
       <g class="pk-drift">${puff(230, 40, 0.9)}${puff(380, 70, 0.6)}${puff(640, 30, 0.75)}</g>
-      <path d="M0 172 Q110 118 230 160 Q350 120 470 165 Q590 112 700 158 Q760 140 800 148 L800 280 L0 280Z" fill="#a4e86f"/>
-      <path d="M0 200 Q200 178 400 196 Q600 212 800 188 L800 280 L0 280Z" fill="#62c843"/>
+      <path d="M0 172 Q110 118 230 160 Q350 120 470 165 Q590 112 700 158 Q760 140 800 148 L800 280 L0 280Z" fill="#99ee55" stroke="#000" stroke-width="2"/>
+      <path d="M0 200 Q200 178 400 196 Q600 212 800 188 L800 280 L0 280Z" fill="#33cc33" stroke="#000" stroke-width="2"/>
       <g fill="#fff" opacity=".9">${[[160, 250], [300, 268], [560, 262], [612, 240], [790, 250], [270, 236]].map(p => `<circle cx="${p[0]}" cy="${p[1]}" r="3"/>`).join('')}</g>
 
       <g class="pk-spot" data-go="/shows">
@@ -308,7 +330,7 @@
       <g class="pk-spot" data-go="/parents">
         <rect x="619" y="246" width="6" height="32" fill="#8d5a2b"/>
         <rect x="580" y="240" width="84" height="20" rx="4" fill="#f6d7a7" stroke="#8d5a2b" stroke-width="2.5"/>
-        <text x="622" y="254" text-anchor="middle" class="pk-signt2">Grown-Ups ➜</text>
+        <text x="622" y="254" text-anchor="middle" class="pk-signt2">Grown-Ups &#187;</text>
       </g>
 
       <g class="pk-flowers">${[[14, 262, '#ff4fa3'], [120, 270, '#ffd23f'], [150, 258, '#fff'], [44, 276, '#8e44ec'], [100, 252, '#ff7a1a']].map(f => `<path d="M${f[0]} ${f[1]} v14" stroke="#2e7d32" stroke-width="2.5"/><circle cx="${f[0]}" cy="${f[1]}" r="6" fill="${f[2]}" stroke="#fff" stroke-width="2"/><circle cx="${f[0]}" cy="${f[1]}" r="2.2" fill="#ffd23f"/>`).join('')}</g>
@@ -325,50 +347,75 @@
 
   const SHOWS = [
     {
-      id: 'pip', ch: 'pip', color: '#2fb84a', title: 'Pip\'s Puddle Party', when: 'Weekdays at 7:30 AM', time: '7:30',
+      id: 'pip', ch: 'pip', who: 'Pip', facts: ['Pip is a green tree frog who lives in Puddle Pond.', 'His favorite food is bugs. (Not the Letter Bugs! They are his friends.)', 'Pip can hop 20 times his own length!', 'His red scarf was knitted by his Grandma Croak.'], color: '#2fb84a', title: 'Pip\'s Puddle Party', when: 'Weekdays at 7:30 AM', time: '7:30',
       blurb: 'Pip the frog and friends splash into big feelings and little problems. Every episode ends with a song and a very large puddle.',
       learn: 'Social-emotional skills, problem solving, taking turns.',
       act: ['Lily Pad Hop Game', 'Draw 10 lily pads with sidewalk chalk and number them 1 to 10. Call out a number and hop to it! Ribbit after every hop (required).']
     },
     {
-      id: 'wanda', ch: 'wanda', color: '#8e44ec', title: 'Wanda\'s Art Barn', when: 'Weekdays at 10:00 AM', time: '10:00',
+      id: 'wanda', ch: 'wanda', who: 'Wanda', facts: ['Wanda is a wombat who runs the Art Barn.', 'Her favorite color is "all of them."', 'Wombats have square poop. Wanda thinks this is very artistic.', 'She keeps 112 paintbrushes in a coffee can.'], color: '#8e44ec', title: 'Wanda\'s Art Barn', when: 'Weekdays at 10:00 AM', time: '10:00',
       blurb: 'Wanda Wombat turns everyday stuff into art. Egg cartons! Paper plates! That one sock! Smocks recommended.',
       learn: 'Creativity, color mixing, fine motor skills.',
       act: ['Color Mixing Chart', 'Print the chart, then use two colors of paint (or crayons) to fill in the blank circles. What happens when you mix blue and yellow? Wanda knows!']
     },
     {
-      id: 'cloud', ch: 'cloud', color: '#1e88e5', title: 'Captain Cloud\'s Weather Club', when: 'Saturdays at 8:00 AM', time: 'Sat 8:00',
+      id: 'cloud', ch: 'cloud', who: 'the Captain', facts: ['Captain Cloud is a cumulus cloud and a weather pirate.', 'His ship is called the S.S. Drizzle.', 'When he is sad it rains. When he laughs, it snows!', 'His favorite treasure is a rainbow.'], color: '#1e88e5', title: 'Captain Cloud\'s Weather Club', when: 'Saturdays at 8:00 AM', time: 'Sat 8:00',
       blurb: 'Captain Cloud sails the big blue sky and explains rain, wind, snow and rainbows. Arr! (He is a pirate. Of weather.)',
       learn: 'Early science: weather, observation, cause and effect.',
       act: ['Make a Rain Gauge', 'Ask a grown-up to help you mark lines on a clear plastic cup. Put it outside and check it every day. Write down what you see in your Weather Log!']
     },
     {
-      id: 'bugs', ch: 'bugs', color: '#ff4b3a', title: 'The Letter Bugs', when: 'Weekdays at 8:30 AM', time: '8:30',
+      id: 'bugs', ch: 'bugs', who: 'the Bugs', facts: ['A, B and C are ladybug-ish beetles with letters on their backs.', 'There are 26 Letter Bugs in all. These three are the loudest.', 'They can spell CAB, BAA and ABC all by themselves.', 'Buzz is their favorite word. It has two Zs!'], color: '#ff4b3a', title: 'The Letter Bugs', when: 'Weekdays at 8:30 AM', time: '8:30',
       blurb: 'A, B and C are three very small bugs with very big letters on their backs. Together they buzz around and build words.',
       learn: 'Letter recognition, phonics, early reading.',
       act: ['Letter Bug Puppets', 'Color your own Letter Bug, cut it out, and tape it to a craft stick. What letter will YOUR bug have? Hint: try the first letter of your name!']
     },
     {
-      id: 'glo', ch: 'glo', color: '#ffb300', title: 'Glow & Tell', when: 'Weeknights at 6:30 PM', time: '6:30 PM',
+      id: 'glo', ch: 'glo', who: 'Glo', facts: ['Glo is a firefly who only comes out at night.', 'Her tail glows yellow when she is happy.', 'She can count all the way to 100. Slowly.', 'Her bedtime is 8:00. Is yours?'], color: '#ffb300', title: 'Glow & Tell', when: 'Weeknights at 6:30 PM', time: '6:30 PM',
       blurb: 'When the sun goes down, Glo the firefly lights up the night with counting games, quiet songs and bedtime stories.',
       learn: 'Counting, number sense, calming bedtime routines.',
       act: ['Firefly Jar Counting Cards', 'Print and cut out the cards. Each jar has a different number of fireflies. Count them and match each jar to the right number card!']
     }
   ];
+  const SHOW_GAME = { pip: ['/games/memory', 'Memory Match'], wanda: ['/games/paint', 'Paint Party'], cloud: ['/singalong', 'Sing-Along'], bugs: ['/games/letterbugs', 'Letter Bug Pop'], glo: ['/games/fireflies', 'Firefly Count'] };
   const showArt = (s) => s.ch === 'bugs' ? `<svg viewBox="-60 -60 120 120"><g transform="translate(-26,10) scale(.5)">${bug('A', '#ff4b3a')}</g><g transform="translate(26,10) scale(.5)">${bug('B', '#1e88e5')}</g><g transform="translate(0,-22) scale(.5)">${bug('C', '#ffb300')}</g></svg>` : art(FACE[s.ch]());
 
+  // first visit of the session: a Flash intro "ENTER" splash (skipped when testing with ?nointro)
+  function splash(page, ctx) {
+    let seen = false;
+    try { seen = location.search.includes('nointro') || sessionStorage.getItem('pk-entered'); } catch (e) { seen = true; }
+    if (seen) return false;
+    const enter = () => { try { sessionStorage.setItem('pk-entered', '1'); } catch (e) { } ctx.sfx.pop(); home(page, ctx); wireCommon(page, ctx); ctx.relayout && ctx.relayout(); };
+    ctx.setTitle('PuddleKids.org - Welcome!');
+    page.innerHTML = `<div class="pk-splash">
+      <div class="pk-sp-stage">
+        <div class="pk-sp-cast">${['wanda', 'pip', 'cloud', 'glo'].map((k, i) => `<span style="animation-delay:${0.4 + i * 0.4}s">${art(FACE[k]())}</span>`).join('')}</div>
+        <div class="pk-sp-word">${'PuddleKids'.split('').map((c, i) => `<i style="--d:${(i * 0.1).toFixed(1)}s">${c}</i>`).join('')}</div>
+        <button class="pk-btn green pk-sp-enter">CLICK HERE TO ENTER!</button>
+        <a class="pk-sp-skip">Skip Intro &gt;&gt;</a>
+      </div>
+      <p><span class="pk-88"><b>&#9670; FlashPlay</b><i>GET IT FREE</i></span> This site requires FlashPlay 6. <a class="pk-sp-lo">Get it here!</a> &nbsp;|&nbsp; <a class="pk-sp-lo">Low bandwidth version</a></p>
+      <p class="pk-sp-fine">Best viewed at 800x600 with sound ON. &copy; 2002 Puddleton Public Media.</p></div>`;
+    ctx.sfx.play('C5 E5 G5 C6:2', { tempo: 300, type: 'triangle', vol: 0.12 });
+    page.querySelectorAll('.pk-sp-enter, .pk-sp-skip, .pk-sp-lo').forEach(b => b.onclick = enter);
+    return true;
+  }
+
   function home(page, ctx) {
+    if (splash(page, ctx)) return;
     ctx.setTitle('PuddleKids.org - Splash in and play!');
     page.innerHTML = `${header('home')}
-      <div class="pk-scene-wrap">${scene()}<div class="pk-bubble hidden"></div><div class="pk-hint">👆 Tap a friend or a place!</div></div>
-      <div class="pk-strip">
-        <div class="pk-box pk-gbox"><h3>🎲 Play a Game!</h3><div class="pk-gbtns">
-          ${[['/games/memory', 'pip', 'Memory Match'], ['/games/paint', 'wanda', 'Paint Party'], ['/games/fireflies', 'glo', 'Firefly Count'], ['/games/letterbugs', 'bugR', 'Letter Bug Pop'], ['/singalong', 'cloud', 'Sing-Along']].map(g => `<a class="pk-gbtn" data-go="${g[0]}">${art(FACE[g[1]]())}<b>${g[2]}</b></a>`).join('')}
-        </div></div>
-        <div class="pk-box pk-today"><h3>📺 On PuddleKids TV</h3>
-          ${SHOWS.map(s => `<a class="pk-trow" data-go="/shows/${s.id}"><b style="background:${s.color}">${s.time}</b>${s.title}</a>`).join('')}
-          <small>Check your local listings!</small></div>
-      </div>
+      <div class="pk-scene-wrap">${scene()}<div class="pk-bubble hidden"></div><div class="pk-hint">&#187; Click on a friend or a place! &#171;</div></div>
+      <div class="pk-showstrip"><div class="pk-ss-lbl">PuddleKids<br>TV Shows<br><small>&#9660; pick one!</small></div>
+        ${SHOWS.map(s => `<a class="pk-sthumb" data-go="/shows/${s.id}" style="--sc:${s.color}"><span class="pk-sth-art">${showArt(s)}</span><b>${s.title}</b></a>`).join('')}</div>
+      <table class="pk-strip"><tr>
+        <td class="pk-box pk-gbox"><h3>Play a Game!</h3><div class="pk-gbtns">
+          ${[['/games/memory', 'pip', 'Memory Match', '#33bb33'], ['/games/paint', 'wanda', 'Paint Party', '#9933cc'], ['/games/fireflies', 'glo', 'Firefly Count', '#3366ff'], ['/games/letterbugs', 'bugR', 'Letter Bug Pop', '#ff3333', 1], ['/singalong', 'cloud', 'Sing-Along', '#ff9900']].map(g => `<a class="pk-gbtn" data-go="${g[0]}" style="--sc:${g[3]}">${g[4] ? NEW : ''}<span class="pk-circ">${art(FACE[g[1]]())}</span><b>${g[2]}</b></a>`).join('')}
+        </div></td>
+        <td class="pk-box pk-today"><h3>Today on PuddleKids</h3>
+          <table class="pk-ttab">${SHOWS.map(s => `<tr><td class="pk-ttime" style="background:${s.color}">${s.time}</td><td><a data-go="/shows/${s.id}">${s.title}</a></td></tr>`).join('')}</table>
+          <small>Check your local listings!</small></td>
+      </tr></table>
       ${footer(ctx)}`;
     const wrap = page.querySelector('.pk-scene-wrap'), bubble = page.querySelector('.pk-bubble');
     let hideT = null;
@@ -378,7 +425,7 @@
       VOICE[id](ctx.sfx);
       g.querySelectorAll('.pk-wig').forEach(w => retrigger(w, 'go'));
       const x = Math.max(120, Math.min(680, c.ax));
-      bubble.innerHTML = `<b>${c.name}</b><span>${pick(c.lines)}</span><button class="gel-btn green" data-go="${c.go}">▶ ${c.btn}</button>`;
+      bubble.innerHTML = `<b>${c.name}</b><span>${pick(c.lines)}</span><button class="pk-btn sm green" data-go="${c.go}">&#9654; ${c.btn}</button>`;
       bubble.className = 'pk-bubble' + (c.below ? ' below' : '');
       bubble.style.left = x + 'px'; bubble.style.top = (c.ay - 20) + 'px';
       bubble.style.setProperty('--ax', (c.ax - x) + 'px');
@@ -389,7 +436,11 @@
       if (!met.includes(id)) { met.push(id); ctx.store.set('met', met); }
       if (met.length >= 5) ctx.award('neighbor', '🐸', 'Good Neighbor (met the whole PuddleKids gang)');
     }));
-    page.querySelectorAll('.pk-spot').forEach(s => s.addEventListener('pointerdown', () => { ctx.sfx.boing(); retrigger(s, 'press'); }));
+    page.querySelectorAll('.pk-spot').forEach(s => {
+      s.addEventListener('pointerdown', () => { ctx.sfx.boing(); retrigger(s, 'press'); });
+      s.addEventListener('pointerenter', () => ctx.setStatus('http://www.puddlekids.org' + s.dataset.go));
+      s.addEventListener('pointerleave', () => ctx.setStatus('Done'));
+    });
     wrap.addEventListener('pointerdown', e => { if (!e.target.closest('.pk-bubble') && !e.target.closest('[data-ch]')) bubble.classList.add('hidden'); });
   }
 
@@ -400,11 +451,11 @@
     const grid = [['7:30 AM', 'Pip\'s Puddle Party', 'pip', [1, 1, 1, 1, 1, 0]], ['8:00 AM', 'Captain Cloud\'s Weather Club', 'cloud', [0, 0, 0, 0, 0, 1]], ['8:30 AM', 'The Letter Bugs', 'bugs', [1, 1, 1, 1, 1, 0]], ['10:00 AM', 'Wanda\'s Art Barn', 'wanda', [1, 1, 1, 1, 1, 0]], ['6:30 PM', 'Glow & Tell', 'glo', [1, 1, 1, 1, 1, 0]]];
     page.innerHTML = `${header('shows')}
       <div class="pk-wrap">
-        <h1 class="pk-h1">📺 PuddleKids TV <small>on your local public station!</small></h1>
+        <h1 class="pk-h1">${ico('tv', 'big')}PuddleKids TV <small>on your local public station!</small></h1>
         <div class="pk-showcards">${SHOWS.map((s, i) => `<a class="pk-scard" data-go="/shows/${s.id}" style="--sc:${s.color};animation-delay:${i * 0.08}s">
-          <div class="pk-scart">${showArt(s)}</div><b>${s.title}</b><small>${s.when}</small><span class="pk-watch">▶ Watch a clip!</span></a>`).join('')}</div>
-        <div class="pk-box pk-sched"><h3>🗓️ This Week's Schedule</h3>
-          <table><tr><th></th>${days.map(d => `<th>${d}</th>`).join('')}</tr>
+          <div class="pk-scart">${showArt(s)}</div><b>${s.title}</b><small>${s.when}</small><span class="pk-watch">&#9654; Watch a clip!</span></a>`).join('')}</div>
+        <div class="pk-box pk-sched"><h3>${ico('tv')} This Week's Schedule</h3>
+          <table cellspacing="0"><tr><th>&nbsp;</th>${days.map(d => `<th>${d}</th>`).join('')}</tr>
           ${grid.map(r => `<tr><td class="pk-stime">${r[0]}</td>${r[3].map(on => `<td>${on ? `<a data-go="/shows/${r[2]}">${r[1]}</a>` : ''}</td>`).join('')}</tr>`).join('')}</table>
           <p class="pk-fine">Times may vary. Check your local listings. Programs may be pre-empted by pledge drives. You can help!</p></div>
       </div>${footer(ctx)}`;
@@ -467,24 +518,50 @@
     if (!s) { showsPage(page, ctx); return; }
     ctx.setTitle('PuddleKids.org - ' + s.title);
     const clip = CLIPS[s.id];
-    page.innerHTML = `${header('shows')}
-      <div class="pk-wrap pk-show" style="--sc:${s.color}">
+    const G = SHOW_GAME[s.id];
+    // each show is its own little microsite: own banner, own look, own nav, a way back to the main site
+    page.innerHTML = `<div class="pk-ms pk-ms-${s.id}" style="--sc:${s.color}">
+      <div class="pk-ms-head">
+        <a class="pk-ms-home" data-go="/" title="Back to PuddleKids"><span class="pk-logo-ring">${pipHead()}</span><span>&laquo; Back to<br>PuddleKids</span></a>
+        <div class="pk-ms-word">${s.title}</div>
+        <div class="pk-ms-nav"><a class="on">Watch</a><a class="pk-ms-print">Print<br>&amp; Do</a><a data-go="${G[0]}">Play<br>${G[1]}</a><a class="pk-ms-meet">Meet<br>${s.who}</a></div>
+      </div>
+      <div class="pk-wrap pk-show">
         <div class="pk-show-l">
           <div class="pk-tv"><div class="pk-tv-ant"></div>
             <div class="pk-tv-screen"><svg class="pk-clip" viewBox="0 0 400 220">${clip.scene()}
               <g class="cl-end"><rect width="400" height="220" fill="${s.color}"/><text x="200" y="100" text-anchor="middle" class="cl-endt">The End!</text><text x="200" y="135" text-anchor="middle" class="cl-ends">${s.title} · PuddleKids</text></g></svg>
-              <div class="pk-cap hidden"></div><button class="pk-tv-play">▶ Watch a clip!</button></div>
-            <div class="pk-tv-knobs"><i></i><i></i><span>PKTV</span></div>
+              <div class="pk-cap hidden"></div><button class="pk-btn pink pk-tv-play">&#9654; Watch a clip!</button></div>
+            <div class="pk-tv-knobs"><i></i><i></i><em>[CC]</em><span>PKTV 8</span></div>
           </div>
         </div>
         <div class="pk-show-r">
-          <div class="pk-show-title">${showArt(s)}<div><h1>${s.title}</h1><div class="pk-when">📺 ${s.when} on your local station</div></div></div>
+          <div class="pk-show-title"><a class="pk-ms-meet2" title="Click to meet ${s.who}!">${showArt(s)}</a><div><div class="pk-when">${s.when} on your local station</div><small>&#9668; Click on ${s.who} to learn more!</small></div></div>
           <p>${s.blurb}</p>
           <p class="pk-learn"><b>What kids learn:</b> ${s.learn}</p>
-          <div class="pk-activity"><h4>✂️ Printable Activity: ${s.act[0]}</h4><p>${s.act[1]}</p><button class="gel-btn orange pk-printact">🖨️ Print it!</button></div>
-          <div class="pk-more">More shows: ${SHOWS.filter(x => x !== s).map(x => `<a data-go="/shows/${x.id}">${x.title}</a>`).join(' · ')}</div>
+          <div class="pk-activity"><button class="pk-btn sm pk-printact">${ico('printer')} Print it!</button><h4>${ico('scissors')} Printable Activity:<br>${s.act[0]}</h4><p>${s.act[1]} <i>(opens in a new window)</i></p></div>
+          <div class="pk-more">Visit another show: ${SHOWS.filter(x => x !== s).map(x => `<a data-go="/shows/${x.id}">${x.title}</a>`).join(' · ')}</div>
         </div>
-      </div>${footer(ctx)}`;
+      </div>
+      <div class="pk-ms-foot">[ <a data-go="/">PuddleKids Home</a> | <a class="pk-ms-print">Print &amp; Do</a> | <a data-go="${G[0]}">Play ${G[1]}</a> | <a data-go="/shows">All Shows</a> | <a data-go="/parents">Parents &amp; Teachers</a> | <a data-go="/sitemap">Site Map</a> ]<br>
+        &copy; 2002 Puddleton Public Media. ${s.title} is produced for PuddleKids by Puddleton Public Media.</div>
+      </div>`;
+    const meet = () => {
+      ctx.sfx.pop(); (VOICE[s.ch] || (z => z.pop()))(ctx.sfx);
+      const w = ctx.window({ title: 'Meet ' + s.who + ' - PuddleKids', width: 330, cls: 'pk-profwin' });
+      w.el.classList.add('site-puddlekids');
+      w.body.innerHTML = `<div class="pk-prof pk-ms-${s.id}" style="--sc:${s.color}"><div class="pk-prof-art">${showArt(s)}</div>
+        <h2>All About ${s.who}!</h2><ul>${s.facts.map(f => `<li>${f}</li>`).join('')}</ul>
+        <div class="pk-prof-btns"><button class="xp-btn pk-prof-x">Close Window</button></div></div>`;
+      w.body.querySelector('.pk-prof-x').onclick = () => { ctx.sfx.click(); w.close(); };
+    };
+    const ld = document.createElement('div');
+    ld.className = 'pk-loading';
+    ld.innerHTML = `<div><b>Loading ${s.title}...</b><div class="pk-ldbar"><i></i></div><small>Please wait. 56K modems may take a moment.</small></div>`;
+    page.querySelector('.pk-ms').appendChild(ld);
+    ctx.timeout(() => ld.remove(), 900);
+    page.querySelectorAll('.pk-ms-meet, .pk-ms-meet2').forEach(el => el.onclick = meet);
+    page.querySelectorAll('.pk-ms-print').forEach(el => el.onclick = () => page.querySelector('.pk-printact').click());
     const svg = page.querySelector('.pk-clip'), capEl = page.querySelector('.pk-cap'), btn = page.querySelector('.pk-tv-play');
     let tok = 0;
     const play = () => {
@@ -501,11 +578,11 @@
         if (hop) svg.querySelectorAll('.cl-hop').forEach(h => retrigger(h, 'hop'));
         if (cls === 'end') {
           capEl.classList.add('hidden');
-          btn.innerHTML = '↻ Watch again!'; btn.classList.remove('hidden'); btn.classList.add('again');
+          btn.innerHTML = '&#8635; Watch again!'; btn.classList.remove('hidden'); btn.classList.add('again');
           const seen = ctx.store.get('clips', []);
           if (!seen.includes(s.id)) { seen.push(s.id); ctx.store.set('clips', seen); }
           if (seen.length >= 3) ctx.award('clips', '📺', 'TV Time (watched 3 PuddleKids clips)');
-          else ctx.toast(`📺 You watched ${seen.length} of 5 clips! Watch 3 for a sticker.`);
+          else ctx.toast(`You watched ${seen.length} of 5 clips! Watch 3 for a sticker.`);
         }
       }, t + 300));
     };
@@ -522,18 +599,18 @@
     { go: '/games/memory', face: 'pip', title: 'Memory Match', who: 'with Pip', blurb: 'Flip the cards and find the matching friends!', skill: 'Memory', color: '#2fb84a' },
     { go: '/games/paint', face: 'wanda', title: 'Paint Party', who: 'with Wanda Wombat', blurb: 'Color pictures with paint and stamps. Then print!', skill: 'Art', color: '#8e44ec' },
     { go: '/games/fireflies', face: 'glo', title: 'Firefly Count', who: 'with Glo', blurb: 'How many fireflies are glowing tonight?', skill: 'Math', color: '#1e6fe0' },
-    { go: '/games/letterbugs', face: 'bugR', title: 'Letter Bug Pop', who: 'with the Letter Bugs', blurb: 'Pop the bugs to spell the word!', skill: 'Reading', color: '#ff4b3a' },
+    { go: '/games/letterbugs', face: 'bugR', title: 'Letter Bug Pop', who: 'with the Letter Bugs', blurb: 'Pop the bugs to spell the word!', skill: 'Reading', color: '#ff4b3a', isNew: 1 },
     { go: '/singalong', face: 'cloud', title: 'Sing-Along', who: 'with Captain Cloud', blurb: 'Play the xylophone and sing the theme song!', skill: 'Music', color: '#ff9500' }
   ];
   function gamesPage(page, ctx) {
     ctx.setTitle('PuddleKids.org - Games');
     page.innerHTML = `${header('games')}
       <div class="pk-wrap">
-        <h1 class="pk-h1">🎲 PuddleKids Games <small>Play and learn!</small></h1>
+        <h1 class="pk-h1">${ico('dice', 'big')}PuddleKids Games <small>Play and learn!</small></h1>
         <div class="pk-gcards">${GAMES.map((g, i) => `<a class="pk-gcard" data-go="${g.go}" style="--sc:${g.color};animation-delay:${i * 0.08}s">
-          <span class="pk-skill">${g.skill}</span><div class="pk-gcart">${art(FACE[g.face]())}</div>
+          <span class="pk-skill">${g.skill}</span>${g.isNew ? NEW : ''}<div class="pk-gcart">${art(FACE[g.face]())}</div>
           <b>${g.title}</b><small>${g.who}</small><p>${g.blurb}</p><span class="pk-play">PLAY!</span></a>`).join('')}</div>
-        <p class="pk-fine">Requires FlashPlay 6 or higher. Having trouble? Ask a grown-up to visit our <a data-go="/parents">Parents &amp; Teachers</a> page.</p>
+        <p class="pk-fine"><span class="pk-getflash">&#9670; Get FlashPlay</span> Requires FlashPlay 6 or higher. Having trouble? Ask a grown-up to visit our <a data-go="/parents">Parents &amp; Teachers</a> page.</p>
       </div>${footer(ctx)}`;
   }
 
@@ -541,8 +618,12 @@
     return (page, ctx) => {
       ctx.setTitle('PuddleKids.org - ' + title);
       page.innerHTML = `${header('games')}
-        <div class="pk-wrap pk-gamepage"><div class="pk-gp-title"><h1>${title}</h1><span>${sub}</span><a class="pk-gp-back" data-go="/games">◀ All Games</a></div>
-        <div class="pk-flashhost"></div></div>${footer(ctx)}`;
+        <div class="pk-wrap pk-gamepage"><div class="pk-gp-title"><h1>${title}</h1><span>${sub}</span><a class="pk-gp-back" data-go="/games">&laquo; All Games</a></div>
+        <table class="pk-gp-tab"><tr><td class="pk-flashhost"></td><td class="pk-gp-side">
+          <div class="pk-box"><h3>More Games</h3>${GAMES.filter(g => g.title !== title).map(g => `<a data-go="${g.go}">${g.title}</a>`).join('')}</div>
+          <div class="pk-box pk-gp-tip"><h3>Grown-Ups</h3>Games need <b>FlashPlay 6</b>. Sound on? Turn up those speakers!</div>
+          <span class="pk-88 b-flash"><b>&#9670; FlashPlay</b><i>GET IT FREE</i></span>
+        </td></tr></table></div>${footer(ctx)}`;
       ctx.flash(page.querySelector('.pk-flashhost'), { width: 640, height: 400, title, bg, color: '#fff' }).then(stage => {
         stage.classList.add('site-puddlekids', 'pk-stage');
         runner(stage, ctx);
@@ -561,6 +642,7 @@
         ${art(pip(), 'pk-menu-ch')}
         <h2>Pip's Memory Pond</h2><p>Flip two cards at a time. Find all the friends that match!</p>
         <div class="pk-levels">${Object.keys(LV).map(k => `<button class="pk-btn pk-lv-${k}" data-lv="${k}">${cap(k)}<small>${LV[k].pairs} pairs${best[k] ? ' · best ' + best[k] + ' moves' : ''}</small></button>`).join('')}</div>
+        <div class="pk-ovcopy">&copy; 2002 Puddleton Public Media &middot; FlashPlay 6</div>
       </div></div>`;
       stage.querySelectorAll('[data-lv]').forEach(b => b.onclick = () => { ctx.sfx.pop(); start(b.dataset.lv); });
     }
@@ -694,11 +776,11 @@
     stage.innerHTML = `<div class="pk-g pk-paint">
       <div class="pk-paper"><svg viewBox="0 0 400 380"></svg><div class="pk-pname"></div></div>
       <div class="pk-ptools">
-        <div class="pk-pt-title">🎨 Paint Party!</div>
+        <div class="pk-pt-title">Paint Party!</div>
         <div class="pk-pal">${PAL.map((c, i) => `<button class="pk-sw ${i ? '' : 'on'}" data-c="${c}" style="--c:${c}"></button>`).join('')}</div>
         <div class="pk-stamps">${STAMPS.map(s => `<button class="pk-stamp" data-s="${s}">${s}</button>`).join('')}</div>
         <div class="pk-prow"><button class="pk-btn sm pk-prev">◀</button><span class="pk-pgn"></span><button class="pk-btn sm pk-next">▶</button></div>
-        <div class="pk-prow"><button class="pk-btn sm alt pk-clear">🧽 Clear</button><button class="pk-btn sm pk-print">🖨️ Print</button></div>
+        <div class="pk-prow"><button class="pk-btn sm alt pk-clear">Clear</button><button class="pk-btn sm pk-print">${ico('printer')} Print</button></div>
       </div></div>`;
     const svg = stage.querySelector('.pk-paper svg'), paper = stage.querySelector('.pk-paper');
     function load() {
@@ -745,7 +827,7 @@
     stage.querySelector('.pk-clear').onclick = () => { delete fills[pg]; ctx.store.set('paintFills', fills); ctx.sfx.splat(); load(); };
     stage.querySelector('.pk-print').onclick = () => {
       ctx.sfx.click();
-      const ov = panel(stage, `<div class="pk-xpwin"><div class="pk-xptitle">Print <b>✕</b></div><div class="pk-xpbody"></div></div>`);
+      const ov = panel(stage, `<div class="pk-xpwin"><div class="pk-xptitle">Print <b>&#215;</b></div><div class="pk-xpbody"></div></div>`);
       ov.classList.add('pk-ov-print');
       ov.querySelector('.pk-xptitle b').onclick = () => ov.classList.add('hidden');
       printFlow(ov.querySelector('.pk-xpbody'), ctx, PAGES[pg].name + '.bmp', printed => {
@@ -770,7 +852,8 @@
     const sky = Array.from({ length: 70 }, () => ({ x: rnd(0, W), y: rnd(0, 230), r: rnd(0.5, 1.8), p: rnd(0, 6) }));
     let flies = [], round = 0, starsWon = 0, tries = 0, n = 0, tapN = 0, state = 'menu', T = 0;
     const talk = (txt) => { say.innerHTML = txt; say.classList.remove('hidden'); retrigger(say, 'pop'); };
-    function level() { return round <= 3 ? { lo: 1, hi: 5, sp: 10, blink: 0, opts: 3 } : round <= 6 ? { lo: 3, hi: 8, sp: 28, blink: 0, opts: 3 } : round <= 9 ? { lo: 5, hi: 10, sp: 42, blink: 1, opts: 4 } : { lo: 7, hi: 12, sp: 55, blink: 1, opts: 4 }; }
+    // gentle start (few, nearly still fireflies, 3 big choices), slow ramp later
+    function level() { return round <= 3 ? { lo: 1, hi: 4, sp: 6, blink: 0, opts: 3 } : round <= 6 ? { lo: 3, hi: 7, sp: 18, blink: 0, opts: 3 } : round <= 9 ? { lo: 5, hi: 9, sp: 30, blink: 1, opts: 4 } : { lo: 6, hi: 11, sp: 38, blink: 1, opts: 4 }; }
     function spawn(k, sp) {
       flies = [];
       let guard = 0;
@@ -787,7 +870,7 @@
       spawn(n, L.sp);
       hud.classList.remove('hidden');
       hud.querySelector('.rd').textContent = `Jar ${round} of ${ROUNDS}`;
-      hud.querySelector('.st').textContent = '⭐ ' + starsWon;
+      hud.querySelector('.st').textContent = '★ ' + starsWon;
       const opts = new Set([n]);
       while (opts.size < L.opts) { const v = n + ri(-3, 3); if (v >= 1 && v <= 14) opts.add(v); }
       ans.innerHTML = [...opts].sort((a, b) => a - b).map((v, i) => `<button class="pk-num" data-v="${v}" style="animation-delay:${i * 0.07}s">${v}</button>`).join('');
@@ -801,7 +884,7 @@
       if (v === n) {
         state = 'count';
         if (tries === 0) starsWon++;
-        hud.querySelector('.st').textContent = '⭐ ' + starsWon;
+        hud.querySelector('.st').textContent = '★ ' + starsWon;
         b.classList.add('right'); ans.querySelectorAll('.pk-num').forEach(x => x.disabled = true);
         ctx.sfx.coin();
         const scale = ['C5', 'D5', 'E5', 'F5', 'G5', 'A5', 'B5', 'C6', 'D6', 'E6', 'F6', 'G6', 'A6', 'B6'];
@@ -822,7 +905,7 @@
       if (starsWon > best) ctx.store.set('ffBest', starsWon);
       ctx.sfx.win(); ctx.confetti(50);
       panel(stage, `${art(glo(), 'pk-ov-ch')}<h2>${starsWon >= 7 ? 'Super counting!' : 'Nice counting!'}</h2>
-        <p>You got <b>${starsWon}</b> of ${ROUNDS} jars right on the first try! ⭐</p>${stars(starsWon >= 9 ? 3 : starsWon >= 6 ? 2 : 1)}
+        <p>You got <b>${starsWon}</b> of ${ROUNDS} jars right on the first try!</p>${stars(starsWon >= 9 ? 3 : starsWon >= 6 ? 2 : 1)}
         <div class="pk-ovbtns"><button class="pk-btn pk-again">Play Again</button></div>`);
       stage.querySelector('.pk-again').onclick = () => { stage.querySelector('.pk-ov').classList.add('hidden'); ctx.sfx.pop(); begin(); };
       if (starsWon >= 7) ctx.award('fireflies', '✨', 'Firefly Counter (7+ jars right)');
@@ -831,13 +914,15 @@
     function menu() {
       const best = ctx.store.get('ffBest', 0);
       panel(stage, `${art(glo(), 'pk-ov-ch')}<h2>Firefly Count</h2><p>Glo's friends are glowing in the night sky!<br>Count the fireflies, then tap the right number.</p>
-        ${best ? `<p class="pk-best">Best: ${best} ⭐</p>` : ''}<div class="pk-ovbtns"><button class="pk-btn pk-go">▶ Start Counting!</button></div>`);
+        ${best ? `<p class="pk-best">Your best: ${best} &#9733;</p>` : ''}<div class="pk-ovbtns"><button class="pk-btn pk-go">▶ Start Counting!</button></div>`);
       stage.querySelector('.pk-go').onclick = () => { stage.querySelector('.pk-ov').classList.add('hidden'); ctx.sfx.pop(); begin(); };
     }
     cv.addEventListener('pointerdown', e => {
       if (state !== 'play') return;
       const p = ctx.toLocal(cv, e);
-      const f = flies.find(f => !f.label && Math.hypot(f.x - p.x, f.y - p.y) < 34);
+      // forgiving finger-sized hitbox: nearest unlabeled firefly within 46px
+      let f = null, bd = 46;
+      flies.forEach(o => { const d = Math.hypot(o.x - p.x, o.y - p.y); if (!o.label && d < bd) { bd = d; f = o; } });
       if (f) { f.label = ++tapN; f.flash = 1; ctx.sfx.tone(['C5', 'D5', 'E5', 'F5', 'G5', 'A5', 'B5', 'C6', 'D6', 'E6', 'F6', 'G6', 'A6', 'B6'][Math.min(13, tapN - 1)], 0.15, { type: 'sine', vol: 0.18 }); }
     });
     ctx.raf((dt) => {
@@ -876,7 +961,7 @@
         g.fillStyle = `rgba(255,240,90,${0.4 + 0.6 * glow})`; g.beginPath(); g.ellipse(f.x, f.y + 6, 4.5, 5.5, 0, 0, 7); g.fill();
         g.restore();
         if (f.label) {
-          g.font = '700 20px Fredoka, sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle';
+          g.font = '22px "Luckiest Guy", Impact, sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle';
           g.lineWidth = 5; g.strokeStyle = '#1d2266'; g.strokeText(f.label, f.x, f.y - 30); g.fillStyle = '#fff'; g.fillText(f.label, f.x, f.y - 30);
         }
       });
@@ -896,12 +981,14 @@
     const slotX = i => W / 2 - (word.length * 54) / 2 + 27 + i * 54 + 30;
     function pickWords() { return [...shuffle(WORDS[3].slice()).slice(0, 2), ...shuffle(WORDS[4].slice()).slice(0, 2), ...shuffle(WORDS[5].slice()).slice(0, 2)]; }
     function begin() { list = pickWords(); wi = 0; misses = 0; pops = 0; bugs = []; setWord(); state = 'play'; }
+    // first two words are gentle: slow bugs, fewer on screen, the needed letter shows up often
+    const easy = () => wi < 2;
     function setWord() { [word, emoji] = list[wi]; got = 0; spawnT = 0.2; lastNeed = 0; celebrate = 0; }
     function spawn(forceNeed) {
-      const letter = forceNeed || Math.random() < 0.42 ? need() : pick('ABCDEFGHIKLMNOPRSTUW'.split('').filter(c => c !== need()));
+      const letter = forceNeed || Math.random() < (easy() ? 0.55 : 0.42) ? need() : pick('ABCDEFGHIKLMNOPRSTUW'.split('').filter(c => c !== need()));
       const x = rnd(50, W - 50);
       if (bugs.some(b => Math.abs(b.x - x) < 60 && b.y > H - 40)) return false;
-      bugs.push({ x, x0: x, y: H + 40, vy: -(48 + wi * 9) * rnd(0.85, 1.15), letter, col: pick(COLS), ph: rnd(0, 6), r: 30, shake: 0, flee: 0 });
+      bugs.push({ x, x0: x, y: H + 40, vy: -(easy() ? 36 : 40 + wi * 7) * rnd(0.9, 1.1), letter, col: pick(COLS), ph: rnd(0, 6), r: 32, shake: 0, flee: 0 });
       if (letter === need()) lastNeed = 0;
       return true;
     }
@@ -918,14 +1005,13 @@
       g.fillStyle = '#2b2b2b'; circle(0, -r - 2, 12); g.fill();
       g.fillStyle = '#fff'; circle(-5, -r - 4, 4); g.fill(); circle(5, -r - 4, 4); g.fill();
       g.fillStyle = '#111'; circle(-4, -r - 3.5, 2); g.fill(); circle(6, -r - 3.5, 2); g.fill();
-      g.font = '700 32px Fredoka, sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle';
+      g.font = '34px "Luckiest Guy", Impact, sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle';
       g.lineWidth = 5; g.strokeStyle = '#222'; g.strokeText(b.letter, 0, 3); g.fillStyle = '#fff'; g.fillText(b.letter, 0, 3);
       g.restore();
     }
     function rr(x, y, w, h, r) { g.beginPath(); g.moveTo(x + r, y); g.arcTo(x + w, y, x + w, y + h, r); g.arcTo(x + w, y + h, x, y + h, r); g.arcTo(x, y + h, x, y, r); g.arcTo(x, y, x + w, y, r); g.closePath(); }
     function drawBg() {
-      const grd = g.createLinearGradient(0, 0, 0, H); grd.addColorStop(0, '#6fd0ff'); grd.addColorStop(1, '#d6f6ff');
-      g.fillStyle = grd; g.fillRect(0, 0, W, H);
+      ['#66ccff', '#88d8ff', '#aae4ff', '#ccf0ff'].forEach((c, i) => { g.fillStyle = c; g.fillRect(0, i * 100, W, 100); });
       g.fillStyle = 'rgba(255,255,255,.9)';
       [[90, 120, 1], [520, 150, 0.8], [330, 110, 0.6]].forEach(c => { const x = (c[0] + T * 8 * c[2]) % (W + 120) - 60; circle(x, c[1], 20 * c[2]); g.fill(); circle(x + 22 * c[2], c[1] - 8 * c[2], 24 * c[2]); g.fill(); circle(x + 46 * c[2], c[1], 18 * c[2]); g.fill(); });
       g.fillStyle = '#7fd65a'; g.beginPath(); g.moveTo(0, 360); g.quadraticCurveTo(320, 330, 640, 360); g.lineTo(640, 400); g.lineTo(0, 400); g.fill();
@@ -935,26 +1021,34 @@
         g.fillStyle = '#ffd23f'; circle(x, 360 - (i % 2) * 8, 4); g.fill();
       });
     }
+    // HUD: a chunky 2003-Flash word board (hard outlines, hard drop shadow, bevelled slots)
+    const outlined = (t, x, y, fill, lw = 5) => { g.lineJoin = 'round'; g.lineWidth = lw; g.strokeStyle = '#000'; g.strokeText(t, x, y); g.fillStyle = fill; g.fillText(t, x, y); };
     function drawPanel() {
       const pw = 100 + word.length * 54;
       const px = W / 2 - pw / 2;
-      g.fillStyle = 'rgba(255,255,255,.95)'; g.strokeStyle = '#ff4b3a'; g.lineWidth = 4; rr(px, 10, pw, 70, 18); g.fill(); g.stroke();
-      const bob = celebrate ? Math.sin(T * 14) * 6 : 0;
-      g.font = '44px sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(emoji, px + 40, 46 + bob);
+      g.fillStyle = '#000'; g.fillRect(px + 5, 15, pw, 70);
+      g.fillStyle = '#ffff99'; g.fillRect(px, 10, pw, 70);
+      g.fillStyle = '#ff6600'; g.fillRect(px, 10, pw, 8);
+      g.strokeStyle = '#000'; g.lineWidth = 3; g.strokeRect(px, 10, pw, 70);
+      const bob = celebrate ? Math.round(Math.sin(T * 14) * 3) * 2 : 0;
+      g.font = '40px sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(emoji, px + 40, 48 + bob);
       for (let i = 0; i < word.length; i++) {
         const x = slotX(i);
-        g.fillStyle = i < got ? '#fff6c4' : (i === got && Math.sin(T * 6) > 0 ? '#e3f6ff' : '#f2f2f2');
-        g.strokeStyle = i === got ? '#1e88e5' : '#bbb'; g.lineWidth = 3; rr(x - 22, 20, 44, 50, 10); g.fill(); g.stroke();
-        g.font = '700 34px Fredoka, sans-serif';
-        if (i < got) { g.fillStyle = COLS[i % COLS.length]; g.fillText(word[i], x, 47 - (celebrate ? Math.abs(Math.sin(T * 10 + i)) * 8 : 0)); }
-        else { g.fillStyle = 'rgba(0,0,0,.18)'; g.fillText(word[i], x, 47); }
+        g.fillStyle = i < got ? '#ffffff' : (i === got && Math.sin(T * 6) > 0 ? '#ffff00' : '#dddddd');
+        g.fillRect(x - 22, 22, 44, 50);
+        g.fillStyle = '#ffffff'; g.fillRect(x - 22, 22, 44, 3); g.fillRect(x - 22, 22, 3, 50);
+        g.fillStyle = '#888888'; g.fillRect(x - 22, 69, 44, 3); g.fillRect(x + 19, 22, 3, 50);
+        g.strokeStyle = '#000'; g.lineWidth = i === got ? 3 : 2; g.strokeRect(x - 22, 22, 44, 50);
+        g.font = '36px "Luckiest Guy", Impact, sans-serif';
+        if (i < got) outlined(word[i], x, 50 - (celebrate ? Math.round(Math.abs(Math.sin(T * 10 + i)) * 4) * 2 : 0), COLS[i % COLS.length]);
+        else { g.fillStyle = '#bbbbbb'; g.fillText(word[i], x, 50); }
       }
-      g.font = '700 16px Fredoka, sans-serif'; g.textAlign = 'left'; g.fillStyle = '#0d3558';
-      g.fillText(`Word ${wi + 1} / ${list.length}`, 12, 24);
-      if (hint > 0 && state === 'play') {
-        g.globalAlpha = Math.min(1, hint * 2); g.font = '700 22px Fredoka, sans-serif'; g.textAlign = 'center';
-        g.lineWidth = 5; g.strokeStyle = '#fff'; g.strokeText(`Find the letter ${need()}!`, W / 2, 104); g.fillStyle = '#e8412f'; g.fillText(`Find the letter ${need()}!`, W / 2, 104);
-        g.globalAlpha = 1;
+      g.font = '20px "Luckiest Guy", Impact, sans-serif'; g.textAlign = 'left';
+      outlined(`WORD ${wi + 1}/${list.length}`, 12, 26, '#ffff00', 4);
+      g.font = '9px Verdana, sans-serif'; g.fillStyle = '#003366'; g.fillText('\u00a9 2002 PuddleKids', 12, 390);
+      if (hint > 0 && state === 'play' && Math.sin(T * 14) > -0.3) {
+        g.font = '26px "Luckiest Guy", Impact, sans-serif'; g.textAlign = 'center';
+        outlined(`Find the letter ${need()}!`, W / 2, 108, '#ff3333', 6);
       }
     }
     function wordDone() {
@@ -983,9 +1077,12 @@
     cv.addEventListener('pointerdown', e => {
       if (state !== 'play') return;
       const p = ctx.toLocal(cv, e);
-      for (let i = bugs.length - 1; i >= 0; i--) {
-        const b = bugs[i];
-        if (b.flee || Math.hypot(b.x - p.x, b.y - p.y) > b.r + 14) continue;
+      // forgiving: among bugs under the finger, a correct letter wins; otherwise the nearest one
+      const hits = bugs.map((b, i) => ({ b, i, d: Math.hypot(b.x - p.x, b.y - (p.y + 4)) })).filter(h => !h.b.flee && h.d <= h.b.r + 18);
+      if (!hits.length) return;
+      hits.sort((h1, h2) => ((h1.b.letter === need() ? 0 : 1) - (h2.b.letter === need() ? 0 : 1)) || h1.d - h2.d);
+      {
+        const { b, i } = hits[0];
         if (b.letter === need()) {
           bugs.splice(i, 1); pops++;
           ctx.sfx.pop(); ctx.sfx.tone(['C5', 'E5', 'G5', 'A5', 'C6'][got], 0.2, { type: 'triangle', vol: 0.15, delay: 0.05 });
@@ -1004,7 +1101,7 @@
       T += dt; lastNeed += dt;
       if (state === 'play') {
         spawnT -= dt;
-        if (spawnT <= 0 && bugs.filter(b => !b.flee).length < 6) { if (spawn(lastNeed > 2.4 && !bugs.some(b => !b.flee && b.letter === need() && b.y > 140))) spawnT = Math.max(0.6, 1.15 - wi * 0.08); }
+        if (spawnT <= 0 && bugs.filter(b => !b.flee).length < (easy() ? 4 : 6)) { if (spawn(lastNeed > (easy() ? 1.6 : 2.4) && !bugs.some(b => !b.flee && b.letter === need() && b.y > 140))) spawnT = easy() ? 1.4 : Math.max(0.7, 1.2 - wi * 0.08); }
         hint = Math.max(0, hint - dt);
       }
       bugs.forEach(b => { b.y += b.vy * dt; b.x = b.x0 + Math.sin(T * 1.6 + b.ph) * 26; b.shake = Math.max(0, b.shake - dt); });
@@ -1017,7 +1114,7 @@
       fliers.forEach(f => {
         f.t = Math.min(1, f.t + dt * 2.4); const e = 1 - Math.pow(1 - f.t, 3);
         const x = f.x + (f.tx - f.x) * e, y = f.y + (f.ty - f.y) * e - Math.sin(e * Math.PI) * 40;
-        g.font = `700 ${34 + (1 - e) * 16}px Fredoka, sans-serif`; g.textAlign = 'center'; g.textBaseline = 'middle';
+        g.font = `${36 + (1 - e) * 16}px "Luckiest Guy", Impact, sans-serif`; g.textAlign = 'center'; g.textBaseline = 'middle';
         g.lineWidth = 5; g.strokeStyle = '#222'; g.strokeText(f.letter, x, y); g.fillStyle = f.col; g.fillText(f.letter, x, y);
       });
       fliers = fliers.filter(f => f.t < 1);
@@ -1046,14 +1143,14 @@
       <div class="pk-wrap pk-sing">
         <div class="pk-sing-top">
           <div class="pk-sing-cap">${art(cloud())}</div>
-          <div class="pk-lyrics"><div class="pk-lyr-title">🎵 The PuddleKids Theme Song</div>
+          <div class="pk-lyrics"><div class="pk-lyr-title">&#9835; The PuddleKids Theme Song &#9835; <span>${NEW} Sing along with Captain Cloud!</span></div>
             <div class="pk-lyr-line"><span class="pk-lyr-hint">Tap the xylophone, or press <b>Sing!</b> to follow the bouncing ball!</span><div class="pk-ball hidden"></div></div></div>
-          <div class="pk-sing-btns"><button class="gel-btn green big pk-singgo">▶ Sing!</button><button class="gel-btn pink pk-singstop">■ Stop</button></div>
+          <div class="pk-sing-btns"><button class="pk-btn green pk-singgo">&#9654; Sing!</button><button class="pk-btn pink pk-singstop">&#9632; Stop</button></div>
         </div>
         <div class="pk-xylo"><div class="pk-rail r1"></div><div class="pk-rail r2"></div>
-          ${NOTES.map((n, i) => `<div class="pk-bar" data-i="${i}" style="--c:${COLORS[i]};height:${150 - i * 9}px"><i></i><b>${n[0]}</b><i></i></div>`).join('')}
+          ${NOTES.map((n, i) => `<div class="pk-bar" data-i="${i}" style="--c:${COLORS[i]};height:${140 - i * 8}px"><i></i><b>${n[0]}</b><i></i></div>`).join('')}
         </div>
-        <div class="pk-box pk-lyrbox"><h3>📜 All the words</h3>${SONG.map(l => `<div>${l.map((x, i) => x.s + (x.s.endsWith('-') || i === l.length - 1 ? '' : ' ')).join('').replace(/-/g, '')}</div>`).join('')}</div>
+        <div class="pk-box pk-lyrbox"><h3>&#9834; All the Words &#9834;</h3>${SONG.map(l => `<div>${l.map((x, i) => x.s + (x.s.endsWith('-') || i === l.length - 1 ? '' : ' ')).join('').replace(/-/g, '')}</div>`).join('')}</div>
       </div>${footer(ctx)}`;
     const xylo = page.querySelector('.pk-xylo'), bars = [...page.querySelectorAll('.pk-bar')];
     const line = page.querySelector('.pk-lyr-line'), ball = page.querySelector('.pk-ball'), capEl = page.querySelector('.pk-sing-cap');
@@ -1071,7 +1168,7 @@
     }
     let lastBar = -1, down = false;
     const barAt = e => { const el = document.elementFromPoint(e.clientX, e.clientY); const b = el && el.closest && el.closest('.pk-bar'); return b ? +b.dataset.i : -1; };
-    xylo.addEventListener('pointerdown', e => { down = true; const i = barAt(e); if (i >= 0) { hit(i); lastBar = i; played++; if (played === 20) ctx.toast('🎵 You\'re a xylophone superstar!'); } });
+    xylo.addEventListener('pointerdown', e => { down = true; const i = barAt(e); if (i >= 0) { hit(i); lastBar = i; played++; if (played === 20) ctx.toast('&#9835; You\'re a xylophone superstar!'); } });
     ctx.on(window, 'pointermove', e => { if (!down) return; const i = barAt(e); if (i >= 0 && i !== lastBar) { hit(i); lastBar = i; } });
     ctx.on(window, 'pointerup', () => { down = false; lastBar = -1; });
     let played = 0, tok = 0;
@@ -1109,7 +1206,7 @@
       });
       ctx.timeout(() => {
         if (my !== tok) return;
-        line.innerHTML = '<span class="pk-lyr-hint">🎉 Yay! Great singing, PuddleKids! 🎉</span>';
+        line.innerHTML = '<span class="pk-lyr-hint">&#9733; Yay! Great singing, PuddleKids! &#9733;</span>';
         ctx.sfx.win(); ctx.confetti(60);
         ctx.award('singalong', '🎵', 'Sing-Along Star (sang the theme song)');
       }, t + 200);
@@ -1118,13 +1215,37 @@
     page.querySelector('.pk-singstop').onclick = () => { tok++; line.innerHTML = '<span class="pk-lyr-hint">Song stopped. Press <b>Sing!</b> to start again.</span>'; };
   }
 
+  /* ================= SHOP ================= */
+  function shop(page, ctx) {
+    ctx.setTitle('PuddleKids.org - PuddleKids Shop');
+    const ITEMS = [
+      ['pip', 'Pip Plush Frog', '10" plush Pip with real felt scarf. Says nothing. Very huggable.', '$14.95'],
+      ['wanda', 'Wanda\'s Art Smock', 'Kid-size smock in Art Barn purple. Splat-resistant (mostly).', '$12.50'],
+      ['cloud', 'Weather Club Kit', 'Rain gauge, cloud chart and Captain Cloud sticker sheet.', '$9.95'],
+      ['bugR', 'Letter Bugs A-Z Video', '26 Letter Bug songs on one VHS tape. Approx. 45 min.', '$12.98'],
+      ['glo', 'Glow & Tell Night-Light', 'Glo night-light with a soft yellow glow. Batteries not included.', '$16.00']
+    ];
+    page.innerHTML = `${header('shop')}
+      <div class="pk-wrap">
+        <h1 class="pk-h1">PuddleKids Shop <small>Every purchase supports public television!</small></h1>
+        <table class="pk-shop" cellspacing="0">${ITEMS.map(it => `<tr><td class="pk-shop-art">${art(FACE[it[0]]())}</td>
+          <td><b>${it[1]}</b><br>${it[2]}</td><td class="pk-shop-pr">${it[3]}</td><td><button class="pk-btn sm pk-buy">Add to Cart</button></td></tr>`).join('')}</table>
+        <p class="pk-fine">Kids: please ask a grown-up before buying anything! Orders by phone: 1-800-555-PUDL (Mon-Fri, 9-5 Eastern). Allow 4-6 weeks for delivery.</p>
+      </div>${footer(ctx)}`;
+    page.querySelectorAll('.pk-buy').forEach(b => b.onclick = () => { ctx.sfx.click(); ctx.alert('Stop! Ask a grown-up first.<br><br>Grown-ups can order by phone at 1-800-555-PUDL. Our secure online store is coming soon!', 'PuddleKids Shop'); });
+  }
+
   /* ================= PARENTS & TEACHERS ================= */
   function parents(page, ctx) {
     ctx.setTitle('PuddleKids.org - Parents & Teachers');
-    page.innerHTML = `${header('parents')}
+    page.innerHTML = `<div class="pk-phead"><a data-go="/" class="pk-phome"><span class="pk-logo-ring">${pipHead()}</span></a>
+        <div><b>PuddleKids</b> <span>Parents &amp; Teachers</span></div>
+        <a data-go="/" class="pk-pback">&laquo; Back to PuddleKids Kids' Site</a></div>
+      <div class="pk-ptabs"><a class="on">Home</a><a data-go="/shows">Program Schedule</a><a data-go="/shop">Shop</a><a data-go="/sitemap">Site Map</a></div>
       <div class="pk-wrap pk-parents">
         <div class="pk-pmain">
           <h1>Parents &amp; Teachers</h1>
+          <div class="pk-crumb"><a data-go="/">PuddleKids Home</a> &gt; Parents &amp; Teachers &nbsp;&nbsp;<i>Last updated: March 14, 2002</i></div>
           <p class="pk-lead">Welcome to the PuddleKids Parents &amp; Teachers area. Here you will find information about the educational goals of PuddleKids programs and activities, as well as resources for extending learning beyond the screen.</p>
           <h2>Our Approach</h2>
           <p>PuddleKids content is developed in consultation with an advisory panel of early childhood educators, child development specialists, and one retired kindergarten teacher who reviews every episode for "general niceness." Each activity on this Web site is aligned with one or more age-appropriate learning goals for children ages 3 to 7.</p>
@@ -1150,17 +1271,44 @@
           <p>PuddleKids.org does not collect personal information from children. We do not ask for names, addresses, or e-mail addresses. Your child's stickers are stored only on this computer. Please do not tell Pip your phone number. He will not know what to do with it.</p>
         </div>
         <div class="pk-pside">
-          <div class="pk-pbox"><h3>📄 Teacher Downloads</h3>
+          <div class="pk-pbox"><h3>Teacher Downloads</h3>
             <a class="pk-dl">Lesson Plan: Puddles &amp; the Water Cycle <small>(PDF, 2.1 MB)</small></a>
             <a class="pk-dl">Letter Bug Flash Cards A-Z <small>(PDF, 4.8 MB)</small></a>
             <a class="pk-dl">Firefly Counting Worksheet <small>(PDF, 880 KB)</small></a>
             <small class="pk-acro">Requires Acrobat Reader 5.0. <u>Get it free.</u></small></div>
-          <div class="pk-pbox"><h3>📺 Broadcast Schedule</h3><p>PuddleKids programs air weekdays on member stations. Times may vary. Please check your local listings or call your station.</p><a data-go="/shows">See the schedule &raquo;</a></div>
-          <div class="pk-pbox"><h3>✉️ Contact Us</h3><p>Questions or comments? Write to:<br>PuddleKids Viewer Services<br>P.O. Box 8<br>Puddleton, USA</p><p><small>Please allow 6-8 weeks for a response.</small></p></div>
-          <div class="pk-pbox"><h3>💛 Support</h3><p>PuddleKids is made possible in part by viewers like you. Consider becoming a member of your local station. Members receive a tote bag.</p></div>
+          <div class="pk-pbox"><h3>Broadcast Schedule</h3><p>PuddleKids programs air weekdays on member stations. Times may vary. Please check your local listings or call your station.</p><a data-go="/shows">See the schedule &raquo;</a></div>
+          <div class="pk-pbox"><h3>Contact Us</h3><p>Questions or comments? Write to:<br>PuddleKids Viewer Services<br>P.O. Box 8<br>Puddleton, USA</p><p><small>Please allow 6-8 weeks for a response.</small></p></div>
+          <div class="pk-pbox pk-news"><h3>Grown-Up Newsletter</h3><p>Get <b>PuddleNotes</b>, our monthly e-mail for parents and teachers!</p>
+            <input class="pk-email" type="text" placeholder="your e-mail address"><button class="xp-btn pk-sub">Subscribe</button></div>
+          <div class="pk-pbox"><h3>Support PuddleKids</h3><p>PuddleKids is made possible in part by viewers like you. Consider becoming a member of your local station. Members receive a tote bag.</p></div>
         </div>
       </div>${footer(ctx)}`;
+    page.querySelector('.pk-sub').onclick = () => { ctx.sfx.click(); ctx.alert('Thank you! You will receive PuddleNotes in 6-8 weeks.<br><br>(This is pretend. PuddleKids does not really collect e-mail addresses.)', 'PuddleNotes'); };
     page.querySelectorAll('.pk-dl').forEach(a => a.onclick = () => ctx.alert('The file could not be downloaded.<br><br>Acrobat Reader 5.0 is required to view this document. Please contact your system administrator.', 'File Download'));
+  }
+
+  // period footer bits shared by every page
+  function wireCommon(page, ctx) {
+    page.querySelectorAll('.pk-webmaster').forEach(a => a.onclick = () => { ctx.sfx.click(); ctx.alert('Your e-mail program could not be started.<br><br>Please write to webmaster@puddlekids.org using your e-mail program, or send a letter to P.O. Box 8, Puddleton, USA.', 'Mail'); });
+  }
+
+  /* ================= SITE MAP ================= */
+  function sitemap(page, ctx) {
+    ctx.setTitle('PuddleKids.org - Site Map');
+    const li = (go, t, kids) => `<li><a data-go="${go}">${t}</a>${kids ? `<ul>${kids}</ul>` : ''}</li>`;
+    page.innerHTML = `${header('')}
+      <div class="pk-wrap"><div class="pk-smap">
+        <h1>PuddleKids.org Site Map</h1>
+        <p>Can't find what you're looking for? Here is every page on PuddleKids.org!</p>
+        <ul>${li('/', 'PuddleKids Home (the Neighborhood)')}
+          ${li('/shows', 'TV Shows', SHOWS.map(x => li('/shows/' + x.id, x.title + ' <small>- clips, printables, Meet ' + x.who + '</small>')).join(''))}
+          ${li('/games', 'Games', GAMES.map(g => li(g.go, g.title)).join(''))}
+          ${li('/singalong', 'Sing-Along with Captain Cloud')}
+          ${li('/shop', 'PuddleKids Shop')}
+          ${li('/parents', 'Parents &amp; Teachers', li('/parents', 'Learning Goals') + li('/parents', 'Teacher Downloads') + li('/parents', 'Privacy Policy'))}
+          <li><span class="pk-soon">Pip's Pen Pal Club</span> <b class="pk-new">COMING SOON!</b></li></ul>
+      </div></div>${footer(ctx)}`;
+    page.querySelector('.pk-soon').onclick = () => ctx.alert('Pip\'s Pen Pal Club is coming soon!<br><br>This section is under construction. Please check back later!', 'Coming Soon');
   }
 
   Web.registerSite({
@@ -1172,7 +1320,7 @@
     stickerCount: 8,
     blurb: 'Games, shows and sing-alongs with Pip the frog and friends!',
     keywords: 'pip,frog,puddle,kids,tv,shows,learning,educational,games,memory,coloring,paint,counting,fireflies,letters,spelling,abc,songs,music,xylophone,parents,teachers',
-    pages: {
+    pages: Object.fromEntries(Object.entries({
       '/': home,
       '/shows': showsPage,
       '/shows/*': showPage,
@@ -1182,7 +1330,9 @@
       '/games/fireflies': gamePage('Firefly Count', 'Count the fireflies with Glo!', '#1d2a6b', fireflyGame),
       '/games/letterbugs': gamePage('Letter Bug Pop', 'Pop letters to spell words!', '#ff4b3a', letterGame),
       '/singalong': singalong,
+      '/shop': shop,
+      '/sitemap': sitemap,
       '/parents': parents
-    }
+    }).map(([k, fn]) => [k, (page, ctx) => { fn(page, ctx); wireCommon(page, ctx); }]))
   });
 })();

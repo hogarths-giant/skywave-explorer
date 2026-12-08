@@ -372,7 +372,12 @@
     const embed = el('div', 'flash-embed');
     embed.style.width = W + 'px'; embed.style.height = H + 'px';
     embed.style.background = o.bg || '#000';
-    embed.innerHTML = `<div class="fl-pre" style="color:${o.color || '#fff'}">
+    const fg = o.color || '#fff';
+    // outline in whichever of black/white contrasts with the text color
+    const probe = document.createElement('i'); probe.style.color = fg; document.body.appendChild(probe);
+    const rgb = (getComputedStyle(probe).color.match(/\d+/g) || [255, 255, 255]).map(Number); probe.remove();
+    const ol = (rgb[0] * 299 + rgb[1] * 587 + rgb[2] * 114) / 1000 > 140 ? '#000' : '#fff';
+    embed.innerHTML = `<div class="fl-pre" style="color:${fg};--fl-ol:${ol}">
         <div class="fl-title">${o.title || 'Loading'}</div>
         <div class="fl-bar"><div></div></div>
         <div class="fl-pct">Loading... 0%</div>

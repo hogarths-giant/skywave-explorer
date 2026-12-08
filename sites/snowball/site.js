@@ -108,6 +108,29 @@
     secrets: ctx => ctx.store.get('secrets', [])
   };
   const coinSVG = '<svg class="sb-coinico" viewBox="0 0 20 20"><circle cx="10" cy="10" r="9" fill="#ffcc1a" stroke="#c48a00" stroke-width="1.5"/><circle cx="10" cy="10" r="6" fill="none" stroke="#ffe680" stroke-width="1.2"/><path d="M10 5.5 l1.2 2.6 2.8.3 -2.1 1.9 .6 2.8 -2.5-1.4 -2.5 1.4 .6-2.8 -2.1-1.9 2.8-.3Z" fill="#fff6b0"/></svg>';
+  /* clip-art icons (flat fills, thick black outlines) for nav, HUD and headings */
+  const ICONS = {
+    chat: '<path d="M2 3h20v13H11l-6 5v-5H2z" fill="#fff" stroke="#000" stroke-width="2" stroke-linejoin="round"/><path d="M6 7h12M6 11h8" stroke="#0033cc" stroke-width="2"/>',
+    smile: '<circle cx="12" cy="12" r="10" fill="#ffcc00" stroke="#000" stroke-width="2"/><rect x="7.5" y="7" width="3" height="4" fill="#000"/><rect x="13.5" y="7" width="3" height="4" fill="#000"/><path d="M6.5 14 Q12 20 17.5 14" stroke="#000" stroke-width="2" fill="none"/>',
+    note: '<path d="M9 18V5l12-3v13" stroke="#000" stroke-width="2.5" fill="none"/><ellipse cx="6" cy="18" rx="4" ry="3" fill="#ff00cc" stroke="#000" stroke-width="2"/><ellipse cx="18" cy="15" rx="4" ry="3" fill="#ff00cc" stroke="#000" stroke-width="2"/>',
+    ball: '<circle cx="12" cy="12" r="9.5" fill="#fff" stroke="#000" stroke-width="2"/><path d="M5 15 Q12 20 19 13 Q18 19 12 21 Q6 20 5 15Z" fill="#99ccff"/><rect x="7" y="6" width="4" height="3" fill="#ccecff"/>',
+    map: '<path d="M2 5l6-2 8 3 6-2v15l-6 2-8-3-6 2z" fill="#ffe08a" stroke="#000" stroke-width="2" stroke-linejoin="round"/><path d="M8 3v15M16 6v15" stroke="#c48a00" stroke-width="1.5"/><path d="M10 9l4 4M14 9l-4 4" stroke="#cc0000" stroke-width="2.5"/>',
+    bag: '<path d="M8 6V4h8v2" stroke="#000" stroke-width="2" fill="none"/><rect x="4" y="6" width="16" height="16" fill="#cc0000" stroke="#000" stroke-width="2"/><rect x="7" y="13" width="10" height="6" fill="#ff6666" stroke="#000" stroke-width="1.5"/><rect x="7" y="8" width="3" height="2" fill="#ff9999"/>',
+    igloo: '<path d="M1 21 Q1 5 12 5 Q23 5 23 21z" fill="#fff" stroke="#000" stroke-width="2"/><path d="M3 15h18M5 10h14M9 5v5M15 5v5M7 10v5M12 10v5M17 10v5" stroke="#66aaee" stroke-width="1.3"/><path d="M8 21v-5 Q12 12 16 16v5z" fill="#003399" stroke="#000" stroke-width="1.5"/>',
+    news: '<rect x="2" y="3" width="20" height="18" fill="#fff" stroke="#000" stroke-width="2"/><rect x="5" y="6" width="14" height="3" fill="#000"/><rect x="5" y="11" width="6" height="6" fill="#99ccff" stroke="#000"/><path d="M13 12h6M13 15h6M5 19h14" stroke="#666" stroke-width="1.5"/>',
+    hammer: '<path d="M13 9 L4 20" stroke="#8a4a1a" stroke-width="4" stroke-linecap="square"/><path d="M13 9 L4 20" stroke="#000" stroke-width="1" fill="none"/><path d="M9 3h10l3 4-3 2-2-2h-3l-2 3-4-3z" fill="#99a3b3" stroke="#000" stroke-width="2" stroke-linejoin="round"/>',
+    book: '<path d="M3 4h7q2 0 2 2v15q0-2-2-2H3z" fill="#0066ff" stroke="#000" stroke-width="2" stroke-linejoin="round"/><path d="M21 4h-7q-2 0-2 2v15q0-2 2-2h7z" fill="#3399ff" stroke="#000" stroke-width="2" stroke-linejoin="round"/><path d="M5 8h4M15 8h4" stroke="#fff" stroke-width="1.5"/>',
+    sled: '<path d="M2 18h17q3 0 3-3" stroke="#000" stroke-width="2.5" fill="none"/><rect x="3" y="9" width="16" height="6" fill="#cc0000" stroke="#000" stroke-width="2"/><path d="M6 15v3M16 15v3" stroke="#000" stroke-width="2"/><rect x="5" y="10" width="5" height="2" fill="#ff8080"/>',
+    fish: '<path d="M2 12 Q9 3 17 12 Q9 21 2 12Z" fill="#ff9900" stroke="#000" stroke-width="2"/><path d="M16 12 L22 6 V18Z" fill="#ff9900" stroke="#000" stroke-width="2" stroke-linejoin="round"/><circle cx="7" cy="11" r="1.6" fill="#000"/>',
+    mug: '<path d="M4 6h13v13H4z" fill="#fff" stroke="#000" stroke-width="2"/><path d="M17 9h3v6h-3" stroke="#000" stroke-width="2" fill="none"/><rect x="5" y="7" width="11" height="3" fill="#7a3d12"/><path d="M8 4 Q7 2 9 1M12 4 Q11 2 13 1" stroke="#999" stroke-width="1.5" fill="none"/><path d="M4 14h13" stroke="#cc0000" stroke-width="2"/>',
+    flake: '<g stroke="#000" stroke-width="4.5" stroke-linecap="square"><path d="M12 1v22M2.5 6.5l19 11M2.5 17.5l19-11"/></g><g stroke="#fff" stroke-width="2"><path d="M12 2v20M3.4 7l17.2 10M3.4 17l17.2-10"/></g><rect x="10" y="10" width="4" height="4" fill="#33ccff" stroke="#000"/>',
+    star: '<path d="M12 1l3.2 7 7.6.8-5.7 5.2 1.6 7.5L12 17.7 5.3 21.5l1.6-7.5L1.2 8.8l7.6-.8z" fill="#ffcc00" stroke="#000" stroke-width="2" stroke-linejoin="round"/>',
+    secret: '<circle cx="10" cy="10" r="7" fill="#ccffff" stroke="#000" stroke-width="2.5"/><path d="M15 15 L22 22" stroke="#000" stroke-width="4"/><text x="10" y="14" text-anchor="middle" font-family="Arial Black, Arial" font-weight="900" font-size="11" fill="#cc0000">?</text>',
+    trash: '<rect x="5" y="7" width="14" height="15" fill="#c0c8d4" stroke="#000" stroke-width="2"/><rect x="3" y="4" width="18" height="3" fill="#99a3b3" stroke="#000" stroke-width="2"/><rect x="9" y="1" width="6" height="3" fill="#99a3b3" stroke="#000" stroke-width="1.5"/><path d="M9 10v9M12 10v9M15 10v9" stroke="#556" stroke-width="1.5"/>',
+    heart: '<path d="M12 21 L3 12 Q0 8 3 5 Q7 2 12 7 Q17 2 21 5 Q24 8 21 12Z" fill="#ff0033" stroke="#000" stroke-width="2" stroke-linejoin="round"/><rect x="5" y="7" width="3" height="3" fill="#ff99aa"/>'
+  };
+  const ic = (n, s = 18) => `<svg class="sb-ic" viewBox="0 0 24 24" width="${s}" height="${s}" aria-hidden="true">${ICONS[n]}</svg>`;
+
   function signSVG(x, y, text, dir, o = {}) {
     // a wooden signpost with an arrow-shaped plank. dir: 1 right, -1 left, 0 plain
     const w = o.w || Math.max(70, text.length * 8.4 + 22), h = 22, x0 = x - w / 2, y0 = y - (o.tall || 46);
@@ -117,7 +140,7 @@
     return `<g class="sb-sign"><rect x="${x - 3}" y="${y0 + 4}" width="6" height="${(o.tall || 46) - 2}" fill="#7a4a2a"/><ellipse cx="${x}" cy="${y}" rx="10" ry="3" fill="rgba(20,50,90,.15)"/>
       <path d="${plank}" fill="#b5773f" stroke="#6b3a1c" stroke-width="2"/><path d="M${x0 + 12} ${y0 + 6} L${x0 + w - 14} ${y0 + 6}" stroke="#d09a5c" stroke-width="1.5"/>
       <path d="M${x0 + 2} ${y0 - 1} Q${x} ${y0 - 7} ${x0 + w - 2} ${y0 - 1}Z" fill="#fff"/>
-      <text x="${x + (dir * 4)}" y="${y0 + 16}" text-anchor="middle" font-family="Luckiest Guy, Fredoka, sans-serif" font-size="13" fill="#fff8e6" stroke="#5a2e10" stroke-width=".6">${text}</text></g>`;
+      <text x="${x + (dir * 4)}" y="${y0 + 16}" text-anchor="middle" font-family="Luckiest Guy, Arial Black, sans-serif" font-size="13" fill="#fff8e6" stroke="#5a2e10" stroke-width=".6">${text}</text></g>`;
   }
   function pine(x, y, s = 1) {
     return `<g transform="translate(${x} ${y}) scale(${s})"><rect x="-4" y="-14" width="8" height="14" fill="#6b4a2a"/><path d="M0 -92 L26 -40 L14 -40 L32 -12 L-32 -12 L-14 -40 L-26 -40Z" fill="#2f8f5a"/><path d="M0 -92 L14 -64 Q4 -60 -2 -66 Q-8 -58 -14 -64Z M-14 -40 Q-2 -34 8 -40 L14 -40 L22 -26 Q4 -20 -20 -28Z" fill="#fff"/></g>`;
@@ -133,7 +156,7 @@
 
   const ROOMS = {
     town: {
-      name: 'Town Square', outdoor: true, walk: { x0: 15, x1: 785, y0: 160, y1: 250 }, sc: [0.86, 1.06],
+      name: 'Town Square', outdoor: true, obs: [[470, 184, 34, 13], [305, 183, 26, 11], [268, 167, 12, 7], [540, 167, 12, 7], [52, 231, 14, 6], [748, 231, 14, 6], [150, 240, 14, 6]],  walk: { x0: 15, x1: 785, y0: 160, y1: 250 }, sc: [0.86, 1.06],
       bg: () => `<svg viewBox="0 0 800 296" preserveAspectRatio="none"><defs>${SKY('tS')}${SNOWG('tG')}</defs>
         <rect width="800" height="296" fill="url(#tS)"/>${mountains(118)}
         <path d="M0 140 Q400 118 800 140 L800 296 L0 296Z" fill="url(#tG)"/>
@@ -144,7 +167,7 @@
           <path d="M46 66 L155 18 L264 66Z" fill="#d94a3a" stroke="#8a1f14" stroke-width="2"/><path d="M46 66 L155 18 L264 66 L258 72 Q240 64 226 74 Q204 62 186 72 Q160 62 140 72 Q118 62 100 72 Q80 62 62 72Z" fill="#fff"/>
           ${windowW(78, 96, 40, 30)}${windowW(192, 96, 40, 30)}
           <rect x="133" y="98" width="44" height="54" rx="20" fill="#6b3a1c" stroke="#3a1e0c" stroke-width="2"/><circle cx="168" cy="128" r="2.5" fill="#ffd43b"/>
-          <rect x="95" y="38" width="120" height="22" rx="4" fill="#5a3418"/><text x="155" y="55" text-anchor="middle" font-family="Luckiest Guy, Fredoka" font-size="15" fill="#ffe6b0">COCOA CAFÉ</text>
+          <rect x="95" y="38" width="120" height="22" rx="4" fill="#5a3418"/><text x="155" y="55" text-anchor="middle" font-family="Luckiest Guy, Arial Black" font-size="15" fill="#ffe6b0">COCOA CAFÉ</text>
           <g transform="translate(155 86)"><path d="M-9 -6 L9 -6 L7 8 L-7 8Z" fill="#fff"/><path d="M9 -3 Q15 -2 13 4 Q11 7 8 5" fill="none" stroke="#fff" stroke-width="2"/><path class="sb-steam" d="M-3 -10 Q-6 -15 -2 -19 M3 -10 Q0 -15 4 -19" stroke="#fff" stroke-width="1.8" fill="none"/></g></g>
         <g><rect x="372" y="34" width="56" height="112" fill="#e3cfa6" stroke="#8a6a3a" stroke-width="2"/><path d="M364 38 L400 6 L436 38Z" fill="#2c6fb8" stroke="#1a4a80" stroke-width="2"/><path d="M364 38 L400 6 L436 38 L430 42 Q400 34 370 42Z" fill="#fff"/>
           <circle cx="400" cy="64" r="15" fill="#fff" stroke="#8a6a3a" stroke-width="3"/><path d="M400 64 L400 54 M400 64 L407 67" stroke="#333" stroke-width="2" stroke-linecap="round"/>
@@ -155,10 +178,10 @@
           <g transform="translate(570 100) scale(.5)">${ITEM.tophat.svg}</g><g transform="translate(588 104) scale(.42)">${ITEM.crown.svg}</g>
           <rect x="613" y="98" width="44" height="54" rx="4" fill="#ff6fb5" stroke="#a11c6e" stroke-width="2"/><rect x="619" y="104" width="32" height="22" fill="#ffd6ec"/><circle cx="648" cy="130" r="2.5" fill="#ffd43b"/>
           ${windowW(668, 96, 44, 32)}
-          <rect x="580" y="40" width="112" height="22" rx="4" fill="#4a2c8a"/><text x="636" y="57" text-anchor="middle" font-family="Luckiest Guy, Fredoka" font-size="15" fill="#fff">GIFT SHOP</text></g>
+          <rect x="580" y="40" width="112" height="22" rx="4" fill="#4a2c8a"/><text x="636" y="57" text-anchor="middle" font-family="Luckiest Guy, Arial Black" font-size="15" fill="#fff">GIFT SHOP</text></g>
         ${lamp(268, 168)}${lamp(540, 168)}
         <g transform="translate(470 186)"><g class="sb-snowman"><ellipse cx="0" cy="2" rx="22" ry="5" fill="rgba(20,50,90,.15)"/><circle cx="0" cy="-14" r="18" fill="#fff" stroke="#c6d8ea"/><circle cx="0" cy="-42" r="13" fill="#fff" stroke="#c6d8ea"/><circle cx="-4" cy="-45" r="1.8"/><circle cx="4" cy="-45" r="1.8"/><path d="M0 -41 L12 -39 L0 -37Z" fill="#ff8a1f"/><path d="M-12 -32 Q0 -26 12 -32" stroke="#2f7fe0" stroke-width="4" fill="none"/><path d="M-16 -22 L-32 -32 M16 -22 L30 -36" stroke="#6b3a1c" stroke-width="2.5"/><rect x="-10" y="-66" width="20" height="13" fill="#26262e"/><rect x="-14" y="-55" width="28" height="4" fill="#26262e"/><circle cx="0" cy="-18" r="1.8"/><circle cx="0" cy="-10" r="1.8"/></g></g>
-        <g transform="translate(305 186)"><ellipse cx="0" cy="2" rx="18" ry="4" fill="rgba(20,50,90,.15)"/><rect x="-14" y="-40" width="28" height="40" rx="3" fill="#d93a3a" stroke="#7a1414" stroke-width="2"/><rect x="-10" y="-34" width="20" height="14" fill="#fffbe8"/><path d="M-7 -30h14M-7 -26h10" stroke="#333" stroke-width="1.5"/><text x="0" y="-8" text-anchor="middle" font-size="6.5" font-family="Fredoka" font-weight="700" fill="#fff">TIMES</text><path d="M-16 -42 Q0 -48 16 -42Z" fill="#fff"/></g>
+        <g transform="translate(305 186)"><ellipse cx="0" cy="2" rx="18" ry="4" fill="rgba(20,50,90,.15)"/><rect x="-14" y="-40" width="28" height="40" rx="3" fill="#d93a3a" stroke="#7a1414" stroke-width="2"/><rect x="-10" y="-34" width="20" height="14" fill="#fffbe8"/><path d="M-7 -30h14M-7 -26h10" stroke="#333" stroke-width="1.5"/><text x="0" y="-8" text-anchor="middle" font-size="6.5" font-family="Verdana, Arial, sans-serif" font-weight="700" fill="#fff">TIMES</text><path d="M-16 -42 Q0 -48 16 -42Z" fill="#fff"/></g>
         ${signSVG(52, 236, 'Ice Pond', -1)}${signSVG(748, 236, 'Ski Hill', 1)}${signSVG(150, 246, 'My Igloo', 0)}
       </svg>`,
       hots: [
@@ -173,7 +196,7 @@
       spawn: { cafe: [155, 172], shop: [635, 172], pond: [70, 232], ski: [730, 232], igloo: [170, 240], def: [400, 215] }
     },
     cafe: {
-      name: 'Cocoa Café', walk: { x0: 30, x1: 780, y0: 172, y1: 250 }, sc: [0.9, 1.08],
+      name: 'Cocoa Café', obs: [[220, 224, 44, 15], [380, 202, 44, 15]],  walk: { x0: 30, x1: 780, y0: 172, y1: 250 }, sc: [0.9, 1.08],
       bg: () => `<svg viewBox="0 0 800 296" preserveAspectRatio="none"><defs>
           <pattern id="cF" width="40" height="40" patternUnits="userSpaceOnUse"><rect width="40" height="40" fill="#f3e4c8"/><rect width="20" height="20" fill="#e2c69c"/><rect x="20" y="20" width="20" height="20" fill="#e2c69c"/></pattern>
           <linearGradient id="cW" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c58a55"/><stop offset="1" stop-color="#a8693d"/></linearGradient></defs>
@@ -182,15 +205,15 @@
         <rect y="150" width="800" height="146" fill="url(#cF)"/><rect y="140" width="800" height="14" fill="#6b3a1c"/>
         <path d="M0 14 Q100 34 200 14 Q300 34 400 14 Q500 34 600 14 Q700 34 800 14" stroke="#2c3b6e" stroke-width="1.5" fill="none"/>
         ${[30, 80, 130, 180, 230, 280, 330, 380, 430, 480, 530, 580, 630, 680, 730, 780].map((x, i) => `<circle class="sb-bulb" style="animation-delay:${i * .17}s" cx="${x}" cy="${14 + 10 * Math.abs(Math.sin((x % 200) / 200 * Math.PI))}" r="4" fill="${['#ff5b6b', '#ffd43b', '#5fd0ff', '#7cff6b'][i % 4]}"/>`).join('')}
-        <g><rect x="18" y="56" width="62" height="98" rx="4" fill="#6b3a1c" stroke="#3a1e0c" stroke-width="3"/><rect x="26" y="64" width="46" height="34" fill="#bfe9ff"/><circle cx="66" cy="108" r="3" fill="#ffd43b"/><text x="49" y="86" text-anchor="middle" font-size="9" font-family="Fredoka" font-weight="700" fill="#2c3b6e">EXIT</text></g>
+        <g><rect x="18" y="56" width="62" height="98" rx="4" fill="#6b3a1c" stroke="#3a1e0c" stroke-width="3"/><rect x="26" y="64" width="46" height="34" fill="#bfe9ff"/><circle cx="66" cy="108" r="3" fill="#ffd43b"/><text x="49" y="86" text-anchor="middle" font-size="9" font-family="Verdana, Arial, sans-serif" font-weight="700" fill="#2c3b6e">EXIT</text></g>
         ${[[130, 40], [250, 40]].map(([x, y]) => `<rect x="${x}" y="${y}" width="84" height="62" rx="4" fill="#bfe9ff" stroke="#5a3418" stroke-width="4"/><path d="M${x} ${y + 44} Q${x + 42} ${y + 30} ${x + 84} ${y + 44} L${x + 84} ${y + 62} L${x} ${y + 62}Z" fill="#fff"/><path d="M${x + 42} ${y} V${y + 62}" stroke="#5a3418" stroke-width="3"/>`).join('')}
-        <g><rect x="380" y="34" width="128" height="80" rx="4" fill="#28362e" stroke="#8a522a" stroke-width="5"/><text x="444" y="52" text-anchor="middle" font-family="Luckiest Guy, Fredoka" font-size="14" fill="#fff">MENU</text>
-          <text x="392" y="70" font-family="Comic Neue, Fredoka" font-size="11" font-weight="700" fill="#ffe6b0">Hot Cocoa ...... 2</text><text x="392" y="85" font-family="Comic Neue, Fredoka" font-size="11" font-weight="700" fill="#bfe9ff">Marshmallows .. 1</text><text x="392" y="100" font-family="Comic Neue, Fredoka" font-size="11" font-weight="700" fill="#ffc6e0">Fish Cookie ... 1</text></g>
+        <g><rect x="380" y="34" width="128" height="80" rx="4" fill="#28362e" stroke="#8a522a" stroke-width="5"/><text x="444" y="52" text-anchor="middle" font-family="Luckiest Guy, Arial Black" font-size="14" fill="#fff">MENU</text>
+          <text x="392" y="70" font-family="Comic Neue, Comic Sans MS" font-size="11" font-weight="700" fill="#ffe6b0">Hot Cocoa ...... 2</text><text x="392" y="85" font-family="Comic Neue, Comic Sans MS" font-size="11" font-weight="700" fill="#bfe9ff">Marshmallows .. 1</text><text x="392" y="100" font-family="Comic Neue, Comic Sans MS" font-size="11" font-weight="700" fill="#ffc6e0">Fish Cookie ... 1</text></g>
         <g><rect x="520" y="104" width="270" height="12" fill="#e8d2b0" stroke="#8a522a" stroke-width="2"/><rect x="526" y="116" width="258" height="44" fill="#8a522a"/><path d="M526 138 H784" stroke="#6b3a1c" stroke-width="2"/>
           <g transform="translate(730 104)"><rect x="-22" y="-52" width="44" height="52" rx="10" fill="#d9844a" stroke="#8a4a1c" stroke-width="2"/><rect x="-16" y="-46" width="10" height="40" rx="4" fill="#ffd0a0" opacity=".5"/><rect x="-4" y="-8" width="8" height="6" fill="#555"/><path class="sb-steam" d="M-6 -56 Q-10 -62 -5 -68 M6 -56 Q2 -62 7 -68" stroke="#fff" stroke-width="2" fill="none"/></g>
           <g transform="translate(560 98)"><path d="M-8 -10 L8 -10 L6 4 L-6 4Z" fill="#fff" stroke="#c6d8ea"/><path d="M8 -7 Q13 -6 12 -1 Q10 2 7 0" fill="none" stroke="#fff" stroke-width="2"/></g>
           <g transform="translate(600 98)"><path d="M-8 -10 L8 -10 L6 4 L-6 4Z" fill="#ff6fb5"/><circle cx="-3" cy="-12" r="3" fill="#fff"/><circle cx="3" cy="-13" r="3" fill="#fff"/></g></g>
-        <g><rect x="604" y="58" width="96" height="36" rx="5" fill="#ffd43b" stroke="#b37f00" stroke-width="2" transform="rotate(-4 652 76)"/><text x="652" y="73" text-anchor="middle" font-family="Luckiest Guy, Fredoka" font-size="12" fill="#7a2e00" transform="rotate(-4 652 76)">HELP WANTED!</text><text x="652" y="88" text-anchor="middle" font-family="Fredoka" font-weight="700" font-size="10" fill="#7a2e00" transform="rotate(-4 652 76)">Play Cocoa Rush</text></g>
+        <g><rect x="604" y="58" width="96" height="36" rx="5" fill="#ffd43b" stroke="#b37f00" stroke-width="2" transform="rotate(-4 652 76)"/><text x="652" y="73" text-anchor="middle" font-family="Luckiest Guy, Arial Black" font-size="12" fill="#7a2e00" transform="rotate(-4 652 76)">HELP WANTED!</text><text x="652" y="88" text-anchor="middle" font-family="Verdana, Arial, sans-serif" font-weight="700" font-size="10" fill="#7a2e00" transform="rotate(-4 652 76)">Play Cocoa Rush</text></g>
         ${[[220, 222], [380, 200]].map(([x, y]) => `<g transform="translate(${x} ${y})"><ellipse cx="0" cy="6" rx="34" ry="7" fill="rgba(60,30,10,.18)"/><rect x="-3" y="-24" width="6" height="30" fill="#6b3a1c"/><ellipse cx="0" cy="-26" rx="34" ry="10" fill="#c58a55" stroke="#6b3a1c" stroke-width="2"/><path d="M-6 -36 L6 -36 L5 -28 L-5 -28Z" fill="#fff"/><path class="sb-steam" d="M-2 -38 Q-5 -42 -1 -46" stroke="#fff" stroke-width="1.5" fill="none"/></g>`).join('')}
       </svg>`,
       hots: [
@@ -200,7 +223,7 @@
       spawn: { def: [70, 190] }
     },
     ski: {
-      name: 'Ski Hill', outdoor: true, walk: { x0: 20, x1: 780, y0: 178, y1: 250 }, sc: [0.88, 1.05],
+      name: 'Ski Hill', outdoor: true, obs: [[372, 188, 66, 12], [30, 194, 26, 9], [560, 188, 22, 8], [110, 238, 14, 6]],  walk: { x0: 20, x1: 780, y0: 178, y1: 250 }, sc: [0.88, 1.05],
       bg: () => `<svg viewBox="0 0 800 296" preserveAspectRatio="none"><defs>${SKY('sS', '#4fa8f5', '#d9f1ff')}${SNOWG('sG')}</defs>
         <rect width="800" height="296" fill="url(#sS)"/>
         <path d="M-10 170 L300 40 Q340 18 380 30 L560 6 L800 120 L800 200 L-10 200Z" fill="#eaf4ff" stroke="#bcd6ee" stroke-width="2"/>
@@ -215,9 +238,9 @@
           ${windowW(626, 132, 34, 26)}${windowW(728, 132, 34, 26)}<rect x="676" y="134" width="34" height="46" rx="14" fill="#6b3a1c"/>
           <rect x="684" y="46" width="16" height="30" fill="#8a522a"/><path d="M678 48 L692 34 L706 48Z" fill="#d94a3a"/>
           <g class="sb-bell"><path d="M686 56 Q686 48 692 48 Q698 48 698 56 L700 64 L684 64Z" fill="#ffcc1a" stroke="#c48a00"/><circle cx="692" cy="66" r="2" fill="#c48a00"/></g>
-          <text x="692" y="104" text-anchor="middle" font-family="Luckiest Guy, Fredoka" font-size="12" fill="#2c3b6e">SKI LODGE</text></g>
+          <text x="692" y="104" text-anchor="middle" font-family="Luckiest Guy, Arial Black" font-size="12" fill="#2c3b6e">SKI LODGE</text></g>
         <g transform="translate(372 190)"><ellipse cx="0" cy="2" rx="60" ry="7" fill="rgba(20,50,90,.15)"/><rect x="-52" y="-62" width="7" height="64" fill="#e8384f"/><rect x="45" y="-62" width="7" height="64" fill="#e8384f"/>
-          <rect x="-58" y="-72" width="116" height="26" rx="4" fill="#ffd43b" stroke="#b37f00" stroke-width="2"/><text x="0" y="-53" text-anchor="middle" font-family="Luckiest Guy, Fredoka" font-size="16" fill="#c0262f">SLED DASH</text>
+          <rect x="-58" y="-72" width="116" height="26" rx="4" fill="#ffd43b" stroke="#b37f00" stroke-width="2"/><text x="0" y="-53" text-anchor="middle" font-family="Luckiest Guy, Arial Black" font-size="16" fill="#c0262f">SLED DASH</text>
           <path d="M-58 -46 l8 8 8-8 8 8 8-8 8 8 8-8 8 8 8-8 8 8 8-8 8 8 8-8 8 8 8-8" stroke="#2f7fe0" stroke-width="3" fill="none"/>
           <g transform="translate(-26 -6)"><path d="M-18 0 L18 0 Q24 0 24 -6" stroke="#8a522a" stroke-width="3" fill="none"/><rect x="-16" y="-10" width="32" height="8" rx="3" fill="#2f7fe0"/></g>
           <g transform="translate(22 -6)"><path d="M-18 0 L18 0 Q24 0 24 -6" stroke="#8a522a" stroke-width="3" fill="none"/><rect x="-16" y="-10" width="32" height="8" rx="3" fill="#57c43a"/></g></g>
@@ -232,7 +255,7 @@
       spawn: { def: [140, 232] }
     },
     pond: {
-      name: 'Ice Pond', outdoor: true, walk: { x0: 20, x1: 780, y0: 160, y1: 250 }, sc: [0.86, 1.05],
+      name: 'Ice Pond', outdoor: true, obs: [[700, 198, 34, 13], [660, 191, 14, 7], [731, 195, 9, 5], [745, 240, 14, 6], [150, 156, 22, 9], [760, 156, 22, 9]],  walk: { x0: 20, x1: 780, y0: 160, y1: 250 }, sc: [0.86, 1.05],
       ice: { cx: 340, cy: 212, rx: 245, ry: 50 },
       bg: () => `<svg viewBox="0 0 800 296" preserveAspectRatio="none"><defs>${SKY('pS', '#7cc4ff', '#f0faff')}${SNOWG('pG')}
           <radialGradient id="pI" cx=".4" cy=".35" r=".8"><stop offset="0" stop-color="#e6fbff"/><stop offset=".6" stop-color="#9fdcf7"/><stop offset="1" stop-color="#6cbfe8"/></radialGradient></defs>
@@ -244,7 +267,7 @@
         <path d="M120 196 l40 -6 M480 222 l50 -8" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".9"/>
         <g><rect x="600" y="104" width="120" height="66" fill="#8aa6c4" stroke="#4a6688" stroke-width="2"/><path d="M590 110 L660 76 L730 110Z" fill="#4a6688"/><path d="M590 110 L660 76 L730 110 L724 116 Q690 106 660 118 Q630 106 596 116Z" fill="#fff"/>
           <rect x="644" y="128" width="32" height="42" rx="3" fill="#2c3b6e"/>${windowW(608, 124, 26, 20)}${windowW(686, 124, 26, 20)}
-          <rect x="612" y="86" width="96" height="18" rx="4" fill="#2c3b6e"/><text x="660" y="99" text-anchor="middle" font-family="Luckiest Guy, Fredoka" font-size="11" fill="#fff">ICE FISHING</text></g>
+          <rect x="612" y="86" width="96" height="18" rx="4" fill="#2c3b6e"/><text x="660" y="99" text-anchor="middle" font-family="Luckiest Guy, Arial Black" font-size="11" fill="#fff">ICE FISHING</text></g>
         <g transform="translate(700 198)"><ellipse cx="0" cy="0" rx="26" ry="9" fill="#bcd6ee"/><ellipse cx="0" cy="0" rx="20" ry="6" fill="#1d4f7a"/><ellipse cx="-4" cy="-1" rx="8" ry="2" fill="#3f7fb0"/>
           <path d="M-36 -48 Q-6 -60 8 -50" stroke="#8a522a" stroke-width="3" fill="none"/><path d="M8 -50 L6 0" stroke="#fff" stroke-width="1"/>
           <g transform="translate(-40 -6)"><path d="M-10 -14 L10 -14 L8 6 L-8 6Z" fill="#9aa6b8" stroke="#556"/><path d="M-10 -14 Q0 -24 10 -14" fill="none" stroke="#556" stroke-width="1.5"/><path d="M-5 -16 Q0 -22 5 -16 L3 -14Z" fill="#ff8a1f"/></g>
@@ -258,14 +281,14 @@
       spawn: { def: [680, 238] }
     },
     shop: {
-      name: 'Gift Shop', walk: { x0: 30, x1: 780, y0: 176, y1: 250 }, sc: [0.9, 1.08],
+      name: 'Gift Shop', obs: [[300, 183, 38, 12], [470, 192, 34, 11]],  walk: { x0: 30, x1: 780, y0: 176, y1: 250 }, sc: [0.9, 1.08],
       bg: () => `<svg viewBox="0 0 800 296" preserveAspectRatio="none"><defs>
           <pattern id="gW" width="36" height="160" patternUnits="userSpaceOnUse"><rect width="36" height="160" fill="#ffd6ec"/><rect width="18" height="160" fill="#ffc2e2"/></pattern>
           <pattern id="gF" width="60" height="30" patternUnits="userSpaceOnUse"><rect width="60" height="30" fill="#c9a6f0"/><path d="M0 30 L60 0" stroke="#b58ce8" stroke-width="2"/></pattern></defs>
         <rect width="800" height="160" fill="url(#gW)"/><rect y="154" width="800" height="142" fill="url(#gF)"/><rect y="146" width="800" height="12" fill="#8a4fe0"/>
-        <g><rect x="18" y="56" width="62" height="98" rx="4" fill="#4a2c8a" stroke="#2a1660" stroke-width="3"/><rect x="26" y="64" width="46" height="34" fill="#bfe9ff"/><circle cx="66" cy="108" r="3" fill="#ffd43b"/><text x="49" y="86" text-anchor="middle" font-size="9" font-family="Fredoka" font-weight="700" fill="#2c3b6e">EXIT</text></g>
+        <g><rect x="18" y="56" width="62" height="98" rx="4" fill="#4a2c8a" stroke="#2a1660" stroke-width="3"/><rect x="26" y="64" width="46" height="34" fill="#bfe9ff"/><circle cx="66" cy="108" r="3" fill="#ffd43b"/><text x="49" y="86" text-anchor="middle" font-size="9" font-family="Verdana, Arial, sans-serif" font-weight="700" fill="#2c3b6e">EXIT</text></g>
         <path d="M150 10 L650 10 L630 40 L650 70 L150 70 L170 40Z" fill="#2fc9a8" stroke="#178a72" stroke-width="3"/>
-        <text x="400" y="38" text-anchor="middle" font-family="Luckiest Guy, Fredoka" font-size="22" fill="#fff" stroke="#178a72" stroke-width="1">NEW! WINTER COLLECTION</text><text x="400" y="60" text-anchor="middle" font-family="Fredoka" font-weight="700" font-size="12" fill="#0f5a4a">Check out the catalog for the latest looks!</text>
+        <text x="400" y="38" text-anchor="middle" font-family="Luckiest Guy, Arial Black" font-size="22" fill="#fff" stroke="#178a72" stroke-width="1">NEW! WINTER COLLECTION</text><text x="400" y="60" text-anchor="middle" font-family="Verdana, Arial, sans-serif" font-weight="700" font-size="12" fill="#0f5a4a">Check out the catalog for the latest looks!</text>
         ${[0, 1].map(r => `<rect x="110" y="${90 + r * 34}" width="210" height="8" fill="#8a522a"/>`).join('')}
         ${['beanie', 'party', 'chef', 'viking', 'pirate'].map((h, i) => `<g transform="translate(${118 + i * 40} ${66}) scale(.55)">${ITEM[h].svg}</g>`).join('')}
         ${['shades', 'hearts', 'stars', '3d', 'nerd'].map((h, i) => `<g transform="translate(${114 + i * 40} ${92}) scale(.6)">${ITEM[h].svg}</g>`).join('')}
@@ -291,9 +314,9 @@
         ${[30, 66, 100, 132].map((y, r) => `<path d="M${40 + r * 12} ${y + 36} Q400 ${y - 60 + r * 4} ${760 - r * 12} ${y + 36}" stroke="#c4def2" stroke-width="2" fill="none"/>`).join('')}
         ${Array.from({ length: 16 }, (_, i) => `<path d="M${50 + i * 46} ${130 - Math.sin(i / 15 * Math.PI) * 90} l0 34" stroke="#c4def2" stroke-width="2"/>`).join('')}
         <path d="M0 150 L800 150 L800 296 L0 296Z" fill="url(#iF)"/><path d="M0 150 H800" stroke="#a9cfec" stroke-width="3"/>
-        <g><path d="M16 162 L16 98 Q16 60 56 60 Q96 60 96 98 L96 162Z" fill="#2c4f7a" stroke="#a9cfec" stroke-width="4"/><path d="M28 162 L28 100 Q28 72 56 72 Q84 72 84 100 L84 162Z" fill="#1a3456"/><text x="56" y="120" text-anchor="middle" font-size="10" font-family="Fredoka" font-weight="700" fill="#bfe9ff">EXIT</text></g>
+        <g><path d="M16 162 L16 98 Q16 60 56 60 Q96 60 96 98 L96 162Z" fill="#2c4f7a" stroke="#a9cfec" stroke-width="4"/><path d="M28 162 L28 100 Q28 72 56 72 Q84 72 84 100 L84 162Z" fill="#1a3456"/><text x="56" y="120" text-anchor="middle" font-size="10" font-family="Verdana, Arial, sans-serif" font-weight="700" fill="#bfe9ff">EXIT</text></g>
         ${[[260, 40], [540, 40]].map(([x, y]) => `<g><path d="M${x} 0 V${y}" stroke="#8a9ab0" stroke-width="1.5"/><rect x="${x - 8}" y="${y}" width="16" height="20" rx="4" fill="#ffd98a" stroke="#8a6a3a" stroke-width="2"/><circle cx="${x}" cy="${y + 10}" r="18" fill="#fff3b0" opacity=".25"/></g>`).join('')}
-        <text x="400" y="58" text-anchor="middle" font-family="Luckiest Guy, Fredoka" font-size="20" fill="#7fa8cc" opacity=".7">HOME SWEET IGLOO</text>
+        <text x="400" y="58" text-anchor="middle" font-family="Luckiest Guy, Arial Black" font-size="20" fill="#7fa8cc" opacity=".7">HOME SWEET IGLOO</text>
       </svg>`,
       hots: [{ x: 12, y: 58, w: 88, h: 108, act: 'room:town', label: 'Town Square', to: [130, 175] }],
       spawn: { def: [150, 190] }
@@ -336,12 +359,13 @@
   function playPage(page, ctx) {
     const me = S.me(ctx);
     if (!me) {
-      page.innerHTML = `<div class="sb-need"><div class="sb-need-box">${waddlerSVG('#2f7fe0', { hat: 'beanie' })}<h2>Whoa there, little Waddler!</h2><p>You need to hatch a Waddler before you can waddle around the island.</p><button class="gel-btn big" data-go="/">Create a Waddler</button></div></div>`;
+      page.innerHTML = `<div class="sb-need">${siteHead('play')}<div class="sb-need-box">${waddlerSVG('#2f7fe0', { hat: 'beanie' })}<h2>Whoa there, little Waddler!</h2><p>You need to hatch a Waddler before you can waddle around the island.</p><button class="sb-btn big yellow" data-go="/">Make your Waddler</button></div>${siteFoot()}</div>`;
+      wireNav(page, ctx);
       return;
     }
     ctx.setTitle('Snowball Island - ' + (me.server || 'Blizzard') + ' server');
     const sfx = ctx.sfx;
-    page.innerHTML = `
+    page.innerHTML = `<div class="sb-playpg"><div class="sb-frame sb-wframe"><div class="sb-wscale">
       <div class="sb-world">
         <div class="sb-scene"><div class="sb-bgw"></div><div class="sb-hots"></div><div class="sb-ents"></div><div class="sb-fx"></div></div>
         <canvas class="sb-snow" width="${WW}" height="${WH}"></canvas>
@@ -350,18 +374,19 @@
           <div class="sb-topr"><span class="sb-server"><i></i>${esc(me.server || 'Blizzard')}</span><div class="sb-coins">${coinSVG}<b></b></div><button class="sb-logoff" data-go="/">Log Off</button></div>
         </div>
         <div class="sb-hud">
-          <button class="sb-hb" data-h="chat" title="Say">💬</button><button class="sb-hb" data-h="emote" title="Emote">😀</button>
-          <button class="sb-hb" data-h="dance" title="Dance">💃</button><button class="sb-hb" data-h="ball" title="Snowball">❄️</button>
+          <button class="sb-hb" data-h="chat" title="Say">${ic('chat', 24)}</button><button class="sb-hb" data-h="emote" title="Emote">${ic('smile', 24)}</button>
+          <button class="sb-hb" data-h="dance" title="Dance">${ic('note', 24)}</button><button class="sb-hb" data-h="ball" title="Snowball">${ic('ball', 24)}</button>
           <div class="sb-chatbox" data-h="chat">Pick a phrase to chat...</div>
-          <button class="sb-hb sb-igl" data-h="decor" title="Decorate">🛠️</button><button class="sb-hb sb-igl" data-h="furn" title="Furniture Catalog">📖</button>
-          <button class="sb-hb" data-h="map" title="Map">🗺️</button><button class="sb-hb" data-h="me" title="My Waddler">🎒</button>
-          <button class="sb-hb" data-h="home" title="My Igloo">🏠</button><button class="sb-hb" data-h="news" title="Snowball Times">📰</button>
+          <button class="sb-hb sb-igl" data-h="decor" title="Decorate">${ic('hammer', 24)}</button><button class="sb-hb sb-igl" data-h="furn" title="Furniture Catalog">${ic('book', 24)}</button>
+          <button class="sb-hb" data-h="map" title="Map">${ic('map', 24)}</button><button class="sb-hb" data-h="me" title="My Waddler">${ic('bag', 24)}</button>
+          <button class="sb-hb" data-h="home" title="My Igloo">${ic('igloo', 24)}</button><button class="sb-hb" data-h="news" title="Snowball Times">${ic('news', 24)}</button>
         </div>
-        <div class="sb-tray hidden"><div class="sb-trayl"><b>🛠️ Decorating!</b><small>Drag furniture to move it. Drag it onto this tray to put it away.</small></div><div class="sb-trayi"></div><button class="gel-btn green sb-done">✔ Done</button></div>
+        <div class="sb-tray hidden"><div class="sb-trayl"><b>${ic('hammer', 14)} Decorating!</b><small>Drag furniture to move it. Drag it onto this tray to put it away.</small></div><div class="sb-trayi"></div><button class="sb-btn green sb-done">Done ✔</button></div>
         <div class="sb-pop"></div>
         <div class="sb-reticle hidden"></div>
         <div class="sb-fade"></div>
-      </div>`;
+      </div></div></div>${siteHead('play', true)}${siteFoot()}</div>`;
+    wireNav(page, ctx);
     const world = page.querySelector('.sb-world'), ents = page.querySelector('.sb-ents'), fx = page.querySelector('.sb-fx');
     const bgw = page.querySelector('.sb-bgw'), hotsEl = page.querySelector('.sb-hots'), pop = page.querySelector('.sb-pop');
     const fade = page.querySelector('.sb-fade'), reticle = page.querySelector('.sb-reticle'), tray = page.querySelector('.sb-tray');
@@ -373,6 +398,52 @@
     let room = null, roomId = null, actors = [], npcs = [], balls = [], furnEls = [], busy = false, decorating = false, snowMode = false;
     const depth = (y) => { const w = room.walk; const t = clamp((y - w.y0) / (w.y1 - w.y0), 0, 1); return room.sc[0] + (room.sc[1] - room.sc[0]) * t; };
     const onIce = (x, y) => { const i = room.ice; if (!i) return false; return ((x - i.cx) / i.rx) ** 2 + ((y - i.cy) / i.ry) ** 2 < 1; };
+
+    /* ----- ground obstacles + simple path planning (actor feet are points on the floor) ----- */
+    let obstacles = [];
+    function roomObstacles() {
+      const list = (room.obs || []).map(([x, y, rx, ry]) => ({ x, y, rx, ry }));
+      if (roomId === 'igloo') for (const it of igloo()) {
+        if (it.x == null) continue; const f = FURNI[it.f]; if (!f || f.flat) continue;
+        const s = depth(it.y) * 0.95;
+        list.push({ x: it.x, y: it.y - 5, rx: f.w * s / 2 + 12, ry: 13 });
+      }
+      obstacles = list;
+    }
+    const inObs = (x, y) => obstacles.some(o => ((x - o.x) / o.rx) ** 2 + ((y - o.y) / o.ry) ** 2 < 1);
+    function segClear(x0, y0, x1, y1) {
+      const n = Math.max(1, Math.ceil(Math.hypot(x1 - x0, y1 - y0) / 5));
+      for (let i = 1; i <= n; i++) { const t = i / n; if (inObs(x0 + (x1 - x0) * t, y0 + (y1 - y0) * t)) return false; }
+      return true;
+    }
+    function freeSpot(x, y) { // nearest unblocked point inside the walk area
+      const w = room.walk; x = clamp(x, w.x0, w.x1); y = clamp(y, w.y0, w.y1);
+      if (!inObs(x, y)) return [x, y];
+      for (let r = 6; r < 240; r += 6) for (let k = 0; k < 16; k++) {
+        const a = k / 16 * Math.PI * 2, nx = clamp(x + Math.cos(a) * r, w.x0, w.x1), ny = clamp(y + Math.sin(a) * r * 0.5, w.y0, w.y1);
+        if (!inObs(nx, ny)) return [nx, ny];
+      }
+      return [x, y];
+    }
+    function planPath(x0, y0, x1, y1, deep) {
+      if (segClear(x0, y0, x1, y1)) return [[x1, y1]];
+      const w = room.walk, cands = [], dist = (a, b, c, d) => Math.hypot(c - a, d - b);
+      for (const o of obstacles) for (let k = 0; k < 12; k++) {
+        const a = k / 12 * Math.PI * 2, cx = clamp(o.x + Math.cos(a) * (o.rx + 9), w.x0, w.x1), cy = clamp(o.y + Math.sin(a) * (o.ry + 7), w.y0, w.y1);
+        if (!inObs(cx, cy)) cands.push([cx, cy]);
+      }
+      let best = null, bd = 1e9;
+      for (const c of cands) if (segClear(x0, y0, c[0], c[1]) && segClear(c[0], c[1], x1, y1)) {
+        const d = dist(x0, y0, c[0], c[1]) + dist(c[0], c[1], x1, y1); if (d < bd) { bd = d; best = [c, [x1, y1]]; }
+      }
+      if (best || !deep) return best;
+      const reach = cands.filter(c => segClear(x0, y0, c[0], c[1])), back = cands.filter(c => segClear(c[0], c[1], x1, y1));
+      for (const a of reach) for (const b of back) if (segClear(a[0], a[1], b[0], b[1])) {
+        const d = dist(x0, y0, a[0], a[1]) + dist(a[0], a[1], b[0], b[1]) + dist(b[0], b[1], x1, y1); if (d < bd) { bd = d; best = [a, b, [x1, y1]]; }
+      }
+      return best;
+    }
+    function unstick(a) { if (inObs(a.x, a.y)) { [a.x, a.y] = freeSpot(a.x, a.y); a.tx = null; a.path = null; place(a); } }
 
     /* ----- actors ----- */
     function makeActor(o) {
@@ -398,8 +469,19 @@
     }
     function removeActor(a) { a.el.remove(); if (a.bubble) a.bubble.remove(); actors = actors.filter(b => b !== a); npcs = npcs.filter(b => b !== a); }
     function walkTo(a, x, y, cb) {
-      a.tx = clamp(x, room.walk.x0, room.walk.x1); a.ty = clamp(y, room.walk.y0, room.walk.y1); a.onArrive = cb || null;
+      unstick(a);
+      const [gx, gy] = freeSpot(x, y);
+      let path = planPath(a.x, a.y, gx, gy, a.isPlayer);
+      if (!path) {
+        if (!a.isPlayer) return false;
+        // no way around: walk as far as the straight line allows
+        let lx = a.x, ly = a.y; const n = Math.ceil(Math.hypot(gx - a.x, gy - a.y) / 5);
+        for (let i = 1; i <= n; i++) { const t = i / n, px = a.x + (gx - a.x) * t, py = a.y + (gy - a.y) * t; if (inObs(px, py)) break; lx = px; ly = py; }
+        path = [[lx, ly]];
+      }
+      a.path = path; a.tx = path[0][0]; a.ty = path[0][1]; a.onArrive = cb || null;
       a.el.classList.remove('dance', 'spin'); a.dancing = false;
+      return true;
     }
     function say(a, text, emote) {
       if (a.bubble) a.bubble.remove();
@@ -429,19 +511,20 @@
       balls.forEach(b => b.el.remove()); balls = [];
       furnEls.forEach(f => f.el.remove()); furnEls = [];
       fx.querySelectorAll('.sb-splat,.sb-float').forEach(e => e.remove());
+      if (id === 'igloo') buildFurniture(); else roomObstacles();
       if (!player.el) makeActor(player);
       const sp = room.spawn[from] || room.spawn.def;
-      player.x = sp[0]; player.y = sp[1]; player.tx = null; player.onArrive = null; player.moving = false;
+      [player.x, player.y] = freeSpot(sp[0], sp[1]); player.tx = null; player.path = null; player.onArrive = null; player.moving = false;
       player.el.classList.remove('walking', 'dance', 'spin'); player.dancing = false;
       if (player.bubble) { player.bubble.remove(); player.bubble = null; }
       place(player);
       // NPCs
       const n = id === 'igloo' ? 2 : 3 + Math.floor(Math.random() * 3);
       NPCS.slice().sort(() => Math.random() - .5).slice(0, n).forEach(d => {
-        const a = makeActor({ name: d.name, color: d.color, worn: d.worn, x: rnd(room.walk.x0 + 40, room.walk.x1 - 40), y: rnd(room.walk.y0, room.walk.y1), facing: Math.random() < .5 ? 1 : -1, speed: rnd(70, 105) });
+        const [nx, ny] = freeSpot(rnd(room.walk.x0 + 40, room.walk.x1 - 40), rnd(room.walk.y0, room.walk.y1));
+        const a = makeActor({ name: d.name, color: d.color, worn: d.worn, x: nx, y: ny, facing: Math.random() < .5 ? 1 : -1, speed: rnd(70, 105) });
         npcs.push(a);
       });
-      if (id === 'igloo') buildFurniture();
       world.classList.toggle('in-igloo', id === 'igloo');
       world.classList.toggle('outdoor', !!room.outdoor);
       if (id === 'igloo') ctx.timeout(() => npcs[0] && say(npcs[0], pick(LINES.igloo)), 900);
@@ -471,6 +554,8 @@
         const o = { el, it, f, idx };
         furnEls.push(o); placeFurn(o);
       });
+      roomObstacles();
+      actors.forEach(unstick);
       const placed = igloo().filter(i => i.x != null).length;
       if (placed >= 4) ctx.award('decor', '🛋️', 'Igloo Decorator');
     }
@@ -505,7 +590,7 @@
       const list = igloo();
       const inv = list.map((it, i) => ({ it, i })).filter(o => o.it.x == null);
       tray.querySelector('.sb-trayi').innerHTML = inv.length ? inv.map(o => `<button class="sb-tinv" data-i="${o.i}" title="${FURNI[o.it.f].name}">${furnSVG(FURNI[o.it.f])}</button>`).join('')
-        : `<span class="sb-tempty">No furniture in storage. Buy more from the 📖 catalog!</span>`;
+        : `<span class="sb-tempty">No furniture in storage. Buy more from the ${ic('book', 14)} catalog!</span>`;
     }
     function setDecor(on) {
       decorating = on;
@@ -593,7 +678,7 @@
       if (sec.includes(id)) return;
       sec.push(id); ctx.store.set('secrets', sec);
       S.addCoins(ctx, reward); paintCoins(true); sfx.coin(); ctx.confetti(40);
-      ctx.toast(`<b>🔍 SECRET FOUND!</b><br>${msg} +${reward} coins (${sec.length}/3)`);
+      ctx.toast(`<b>★ SECRET FOUND! ★</b><br>${msg} +${reward} coins (${sec.length}/3)`);
       ctx.award('secret', '🔍', 'Secret Snoop');
     }
     function floatText(x, y, txt) {
@@ -672,6 +757,7 @@
     /* ----- HUD ----- */
     function closePop() { pop.innerHTML = ''; pop.className = 'sb-pop'; }
     function setSnowMode(on) { snowMode = on; world.classList.toggle('aiming', on); page.querySelector('[data-h="ball"]').classList.toggle('on', on); if (on) say(player, 'Tap where to throw!'); }
+    page.querySelector('.sb-hud').addEventListener('pointerdown', e => { const b = e.target.closest('[title]'); if (b) ctx.setStatus(b.title); });
     page.querySelector('.sb-hud').addEventListener('click', e => {
       const b = e.target.closest('[data-h]'); if (!b || busy) return;
       const h = b.dataset.h;
@@ -719,13 +805,13 @@
     }
     function befriend(n) {
       const f = ctx.store.get('friends', []);
-      if (!f.includes(n.name)) { f.push(n.name); ctx.store.set('friends', f); ctx.toast(`🐧 <b>${esc(n.name)}</b> is now your buddy! (${f.length} buddies)`); sfx.imIn(); }
+      if (!f.includes(n.name)) { f.push(n.name); ctx.store.set('friends', f); ctx.toast(`♥ <b>${esc(n.name)}</b> is now your buddy! (${f.length} buddies)`); sfx.imIn(); }
     }
 
     /* ----- pop-up panels ----- */
     function panel(cls, title, html) {
       pop.dataset.open = cls; pop.className = 'sb-pop sb-panel ' + cls;
-      pop.innerHTML = `<div class="sb-ptitle"><span>${title}</span><button class="sb-px">✕</button></div><div class="sb-pbody">${html}</div>`;
+      pop.innerHTML = `<div class="sb-ptitle"><span>${ic('flake', 16)} ${title}</span><button class="sb-px">X</button></div><div class="sb-pbody">${html}</div>`;
       pop.querySelector('.sb-px').onclick = () => { sfx.click(); closePop(); };
       pop.onclick = null;
       return pop.querySelector('.sb-pbody');
@@ -733,8 +819,8 @@
     function openCard(a) {
       const friends = ctx.store.get('friends', []);
       const body = panel('card', esc(a.name), `<div class="sb-card"><div class="sb-cardw">${waddlerSVG(a.color, a.worn)}</div><div class="sb-cardr">
-        <p class="sb-cardst">${friends.includes(a.name) ? '⭐ Your buddy!' : 'Waddler since 2005'}</p>
-        <button class="gel-btn sb-cb" data-c="wave">👋 Wave</button><button class="gel-btn green sb-cb" data-c="friend">🤝 Be Buddies</button><button class="gel-btn orange sb-cb" data-c="ball">❄️ Snowball!</button></div></div>`);
+        <p class="sb-cardst">${friends.includes(a.name) ? '★ Your buddy!' : 'Waddler since 2005'}</p>
+        <button class="sb-btn sb-cb" data-c="wave">» Wave</button><button class="sb-btn green sb-cb" data-c="friend">♥ Be Buddies</button><button class="sb-btn orange sb-cb" data-c="ball">${ic('ball', 14)} Snowball!</button></div></div>`);
       body.onclick = e => {
         const c = e.target.closest('[data-c]'); if (!c) return; closePop();
         if (c.dataset.c === 'wave') { say(player, '👋', true); ctx.timeout(() => say(a, pick(['hi!! 👋', 'heyyy', 'wave wave'])), 700); }
@@ -743,8 +829,8 @@
       };
     }
     function openMap() {
-      const spots = { town: [330, 120, '🏘️'], cafe: [205, 92, '☕'], shop: [440, 70, '🎁'], ski: [560, 50, '🛷'], pond: [150, 160, '🎣'], igloo: [470, 170, '🏠'] };
-      const body = panel('map', '🗺️ Island Map', `<div class="sb-mapw"><svg viewBox="0 0 680 230" class="sb-mapsvg">
+      const spots = { town: [330, 120, 'flake'], cafe: [205, 92, 'mug'], shop: [440, 70, 'star'], ski: [560, 50, 'sled'], pond: [150, 160, 'fish'], igloo: [470, 170, 'igloo'] };
+      const body = panel('map', 'Island Map', `<div class="sb-mapw"><svg viewBox="0 0 680 230" class="sb-mapsvg">
         <rect width="680" height="230" fill="#4fa8e8"/><path d="M0 40 Q30 30 60 46 M520 200 Q560 190 600 206 M600 30 Q630 22 660 34" stroke="#9fd4ff" stroke-width="2" fill="none"/>
         <path d="M80 140 Q60 70 150 50 Q220 10 330 30 Q420 0 520 20 Q640 30 620 110 Q640 190 540 200 Q430 225 320 205 Q200 225 120 200 Q60 190 80 140Z" fill="#f4faff" stroke="#bcd6ee" stroke-width="4"/>
         <path d="M500 40 L560 0 L620 50Z" fill="#dbeaf7"/><path d="M545 10 L560 0 L575 12 L560 8Z" fill="#fff"/>
@@ -752,17 +838,17 @@
         <path d="M150 160 Q240 130 330 120 Q400 110 440 70 M330 120 Q300 100 205 92 M330 120 Q440 130 470 170 M440 70 Q500 60 560 50" stroke="#cfe0f0" stroke-width="7" fill="none" stroke-linecap="round" stroke-dasharray="1 12"/>
         ${pine(260, 70, .3)}${pine(280, 75, .25)}${pine(580, 140, .3)}${pine(110, 110, .3)}${pine(380, 190, .28)}
         <text x="600" y="220" font-family="Luckiest Guy" font-size="16" fill="#fff">N ↑</text></svg>
-        ${ROOM_ORDER.map(r => `<button class="sb-mapspot${r === roomId ? ' here' : ''}" data-r="${r}" style="left:${spots[r][0] / 680 * 100}%;top:${spots[r][1] / 230 * 100}%"><i>${spots[r][2]}</i><span>${ROOMS[r].name}</span></button>`).join('')}</div>`);
+        ${ROOM_ORDER.map(r => `<button class="sb-mapspot${r === roomId ? ' here' : ''}" data-r="${r}" style="left:${spots[r][0] / 680 * 100}%;top:${spots[r][1] / 230 * 100}%"><i>${ic(spots[r][2], 22)}</i><span>${ROOMS[r].name}</span></button>`).join('')}</div>`);
       body.onclick = e => { const b = e.target.closest('[data-r]'); if (!b) return; if (b.dataset.r === roomId) { closePop(); return; } goRoom(b.dataset.r); };
     }
     function openMe() {
-      const body = panel('me', '🎒 My Waddler', '');
+      const body = panel('me', 'My Waddler', '');
       const paint = () => {
         const own = S.owned(ctx), wr = S.worn(ctx);
         body.innerHTML = `<div class="sb-mew"><div class="sb-mebig">${waddlerSVG(player.color, wr)}</div><b>${esc(me.name)}</b><small>${coinSVG} ${S.coins(ctx)} coins · ${ctx.store.get('friends', []).length} buddies</small>
           <div class="sb-swatch">${COLORS.map(c => `<button data-col="${c[1]}" style="background:${c[1]}" class="${c[1] === player.color ? 'on' : ''}" title="${c[0]}"></button>`).join('')}</div></div>
           <div class="sb-meinv">${own.length ? SLOTS.map(([s, n]) => { const its = own.filter(i => ITEM[i] && ITEM[i].slot === s); return its.length ? `<h4>${n}</h4><div class="sb-invrow">${its.map(i => `<button class="sb-inv${wr[s] === i ? ' on' : ''}" data-it="${i}" title="${ITEM[i].name}"><svg viewBox="${{ hat: '2 -12 60 40', face: '8 16 48 26', neck: '4 34 56 38' }[ITEM[i].slot]}">${ITEM[i].svg}</svg></button>`).join('')}</div>` : ''; }).join('')
-            : '<p class="sb-empty">Your closet is empty!<br>Visit the <b>Gift Shop</b> to buy hats, scarves and glasses with coins.</p><button class="gel-btn pink" data-goshop="1">Go to the Gift Shop</button>'}</div>`;
+            : '<p class="sb-empty">Your closet is empty!<br>Visit the <b>Gift Shop</b> to buy hats, scarves and glasses with coins.</p><button class="sb-btn pink" data-goshop="1">Go to the Gift Shop</button>'}</div>`;
       };
       paint();
       body.onclick = e => {
@@ -781,12 +867,12 @@
     }
     function openCatalog() {
       let tab = 'hat';
-      const body = panel('cat', '🎁 The Snowball Style Catalog — Winter 2006', '');
+      const body = panel('cat', 'The Snowball Style Catalog - Winter 2005', '');
       const paint = () => {
         const own = S.owned(ctx), wr = S.worn(ctx), c = S.coins(ctx);
         body.innerHTML = `<div class="sb-ctabs">${SLOTS.map(([s, n]) => `<button data-tab="${s}" class="${s === tab ? 'on' : ''}">${n}</button>`).join('')}<span class="sb-cmoney">${coinSVG} ${c}</span></div>
           <div class="sb-cgrid">${ITEMS.filter(i => i.slot === tab).map(i => { const o = own.includes(i.id); return `<div class="sb-citem${o ? ' owned' : ''}"><div class="sb-cprev">${waddlerSVG(player.color, { [i.slot]: i.id }, { noShadow: true })}</div><b>${i.name}</b>
-            ${o ? `<button class="gel-btn ${wr[i.slot] === i.id ? 'orange' : 'green'}" data-wear="${i.id}">${wr[i.slot] === i.id ? 'Take Off' : 'Wear'}</button>` : `<button class="gel-btn${c < i.price ? ' poor' : ''}" data-buy="${i.id}">${coinSVG}${i.price}</button>`}</div>`; }).join('')}</div>`;
+            ${o ? `<button class="sb-btn ${wr[i.slot] === i.id ? 'orange' : 'green'}" data-wear="${i.id}">${wr[i.slot] === i.id ? 'Take Off' : 'Wear'}</button>` : `<button class="sb-btn${c < i.price ? ' poor' : ''}" data-buy="${i.id}">${coinSVG}${i.price}</button>`}</div>`; }).join('')}</div>`;
       };
       paint();
       body.onclick = e => {
@@ -806,12 +892,12 @@
       };
     }
     function openFurnCat() {
-      const body = panel('cat furn', '📖 Igloo Furniture Catalog', '');
+      const body = panel('cat furn', 'Igloo Furniture Catalog', '');
       const paint = () => {
         const c = S.coins(ctx), list = igloo();
-        body.innerHTML = `<div class="sb-ctabs"><span class="sb-ctip">Buy furniture, then tap 🛠️ to decorate!</span><span class="sb-cmoney">${coinSVG} ${c}</span></div>
+        body.innerHTML = `<div class="sb-ctabs"><span class="sb-ctip">Buy furniture, then tap ${ic('hammer', 14)} to decorate!</span><span class="sb-cmoney">${coinSVG} ${c}</span></div>
           <div class="sb-cgrid">${FURN.map(f => { const n = list.filter(i => i.f === f.id).length; return `<div class="sb-citem"><div class="sb-cprev f">${furnSVG(f)}</div><b>${f.name}${n ? ` <em>x${n}</em>` : ''}</b>
-            <button class="gel-btn${c < f.price ? ' poor' : ''}" data-buy="${f.id}">${coinSVG}${f.price}</button></div>`; }).join('')}</div>`;
+            <button class="sb-btn${c < f.price ? ' poor' : ''}" data-buy="${f.id}">${coinSVG}${f.price}</button></div>`; }).join('')}</div>`;
       };
       paint();
       body.onclick = e => {
@@ -822,7 +908,7 @@
         const list = igloo(); list.push({ f: f.id, x: rnd(180, 700) | 0, y: rnd(162, 240) | 0 }); saveIgloo(list);
         sfx.coin(); ctx.timeout(() => sfx.sparkle(), 150);
         buildFurniture(); paint();
-        ctx.toast(`📦 <b>${f.name}</b> delivered to your igloo! Tap 🛠️ to move it.`);
+        ctx.toast(`<b>${f.name}</b> delivered to your igloo! Tap the hammer to move it.`);
       };
     }
 
@@ -845,8 +931,10 @@
         const dx = a.tx - a.x, dy = a.ty - a.y, d = Math.hypot(dx, dy);
         const ice = room.ice && onIce(a.x, a.y);
         const sp = a.speed * (0.75 + 0.35 * depth(a.y)) * (ice ? 1.25 : 1);
-        if (d < 2) {
-          a.x = a.tx; a.y = a.ty; a.tx = null;
+        if (d < 2 && a.path && a.path.length > 1) {
+          a.x = a.tx; a.y = a.ty; a.path.shift(); a.tx = a.path[0][0]; a.ty = a.path[0][1];
+        } else if (d < 2) {
+          a.x = a.tx; a.y = a.ty; a.tx = null; a.path = null;
           a.el.classList.remove('walking', 'skate');
           const cb = a.onArrive; a.onArrive = null; if (cb) cb();
         } else {
@@ -865,7 +953,7 @@
       n.timer = rnd(2, 5.5);
       const r = Math.random();
       if (n.dancing && r < .6) { setDance(n, false); return; }
-      if (r < .5) walkTo(n, rnd(room.walk.x0 + 20, room.walk.x1 - 20), rnd(room.walk.y0, room.walk.y1));
+      if (r < .5) { for (let k = 0; k < 8; k++) { const x = rnd(room.walk.x0 + 20, room.walk.x1 - 20), y = rnd(room.walk.y0, room.walk.y1); if (!inObs(x, y) && walkTo(n, x, y)) break; } }
       else if (r < .72) say(n, Math.random() < .5 && LINES[roomId] ? pick(LINES[roomId]) : pick(LINES.any));
       else if (r < .82) say(n, pick(EMOTES), true);
       else if (r < .9) setDance(n, true);
@@ -900,33 +988,162 @@
   const SERVERS = [['Blizzard', 4], ['Frosty', 5], ['Igloo', 3], ['Snowcone', 2], ['Flurry', 5, 'full'], ['Permafrost', 1], ['Slushie', 3], ['Icicle', 4]];
   const RAND_A = ['Chilly', 'Frosty', 'Waddle', 'Snowy', 'Flappy', 'Puffy', 'Icy', 'Slushy', 'Brr', 'Sparkle'], RAND_B = ['Bean', 'Toes', 'Pop', 'Muffin', 'Flipper', 'Noodle', 'Biscuit', 'Pickle', 'Waffles', 'Nugget'];
 
+  /* shared site chrome: logo + rounded nav buttons, tiny footer (the 2005 virtual-world website look) */
+  const NAV = [['play', 'Play', '/play'], ['member', 'Membership', '/membership'], ['parents', 'Parents', '/parents'], ['community', 'Community', '/blog'], ['shop', 'Shop', '/play?room=shop']];
+  function siteHead(active, small) {
+    return `<div class="sb-top${small ? ' small' : ''}"><div class="sb-logo" data-go="/"><span class="sb-l1">Snowball</span><span class="sb-l2">Island</span></div>
+      <div class="sb-nav">${NAV.map(([k, n, to]) => `<button class="sb-navb${k === active ? ' on' : ''}" ${to ? `data-go="${to}"` : `data-nav="${k}"`}>${n}</button>`).join('')}</div></div>`;
+  }
+  function siteFoot() {
+    return `<div class="sb-foot">[ <a data-go="/">Home</a> | <a data-go="/play">Play</a> | <a data-go="/blog">What's New</a> | <a data-go="/news">Snowball Times</a> | <a data-go="/parents">Parents</a> | <a data-go="/sitemap">Site Map</a> ]<br><a data-nav="terms">Terms of Use</a> | <a data-nav="privacy">Privacy</a> | <a data-nav="contact">Contact Us</a> | <a data-nav="friend">Send this page to a friend</a><br>&copy; 2005 Snowball Island. All Rights Reserved.</div>`;
+  }
+  const NAVMSG = {
+    terms: ['Terms of Use', '<p><b>Snowball Island Terms of Use</b></p><p>1. Be nice.<br>2. Waddle responsibly.<br>3. No throwing snowballs at the moderators.<br>4. Grown-ups must read the <a data-go="/parents">Parents</a> section.</p><p><small>Last updated: November 2005</small></p>'],
+    privacy: ['Privacy Policy', '<p>We never ask for your real name, address or phone number. Your Waddler is saved on <b>this computer only</b>.</p><p>Questions? See the <a data-go="/parents">Parents</a> page.</p>'],
+    contact: ['Contact Us', '<p>Got a question, a bug, or a great idea for a hat?</p><p>E-mail the webmaster:<br><u>webmaster@snowballisland.com</u></p><p><small>(Or write a letter, put it in a bottle and throw it into the Ice Pond. We will get it eventually!)</small></p>'],
+    friend: ['Send to a Friend', '<p>Tell a friend about Snowball Island!</p><p>Friend\'s first name:<br><input class="sbw-in" maxlength="12"></p><p><button class="sbw-send">Send!</button></p>']
+  };
+  function wireNav(page, ctx) {
+    ctx.on(page, 'click', e => {
+      const b = e.target.closest('[data-nav]'); if (!b || !page.contains(b)) return;
+      ctx.sfx.click();
+      const m = NAVMSG[b.dataset.nav]; if (!m) return;
+      // legal pages and forms open in little pop-up windows, like window.open() did
+      const w = ctx.window({ title: m[0] + ' - Snowball Island', html: m[1], width: 280, cls: 'sbw-snowball' });
+      w.body.addEventListener('click', ev => {
+        const g = ev.target.closest('[data-go]'); if (g) { w.close(); ctx.go(g.dataset.go); return; }
+        if (ev.target.closest('.sbw-send')) { const i = w.body.querySelector('.sbw-in'); const n = (i.value || 'your friend').replace(/[<>]/g, ''); w.body.innerHTML = `<p>An e-card was sent to <b>${esc(n)}</b>! (Not really - this is a pretend website.)</p>`; ctx.sfx.ding(); }
+      });
+    });
+  }
+
+  /* ================= WHAT'S NEW (blog + archive) ================= */
+  const POSTS = [
+    ['Thursday, December 8, 2005', 'Royal Crowns are back!', 'The Gift Shop restocked the Royal Crown, and the Ski Lodge bell has been acting <i>very</i> strange lately... Read the <a data-go="/news">Snowball Times</a> for clues!'],
+    ['Monday, December 5, 2005', 'New game: Cocoa Rush', 'The <a data-go="/games/cocoa">Cocoa Caf&eacute;</a> is hiring! Serve cocoa to hungry Waddlers and earn coins for your igloo.'],
+    ['Friday, November 25, 2005', 'Igloo furniture is here', 'Open the furniture catalog in your igloo to buy couches, lava lamps and even a jukebox. Tip: the jukebox starts a dance party!'],
+    ['Tuesday, November 15, 2005', 'Sled Dash race-a-thon', 'Race 3 Waddlers down <a data-go="/games/sled">Ski Hill</a>. The fastest sledders get the most coins. See you on the slopes!'],
+    ['Wednesday, November 2, 2005', 'Welcome to Snowball Island!', 'The island is OPEN! Make your Waddler, pick a server and say hi. Remember the Waddler Code: be nice and have fun!']
+  ];
+  function blogPage(page, ctx) {
+    ctx.setTitle("Snowball Island - What's New");
+    const arch = ctx.params.archive === '1';
+    const list = arch ? POSTS : POSTS.slice(0, 2);
+    page.innerHTML = `<div class="sb-doc">${siteHead('community')}
+      <div class="sb-docmain">
+        <div class="sb-bx sb-docbody"><div class="sb-bt">What's New on Snowball Island ${arch ? '- Archive' : ''}</div>
+          <div class="sb-scroll">${list.map(([d, t, b]) => `<div class="sb-post"><small>${d}</small><b>${t}</b><p>${b}</p><small class="sb-by">- The Snowball Island Team</small></div>`).join('')}
+          ${arch ? '<p class="sb-c"><a data-go="/blog">&laquo; Back to the newest posts</a></p>' : '<p class="sb-c"><a data-go="/blog?archive=1">Read older posts in the Archive &raquo;</a></p>'}</div></div>
+        <div class="sb-docside">
+          <div class="sb-bx"><div class="sb-bt">Community</div><div class="sb-glist">
+            <a data-go="/news">${ic('news', 22)}<span><u>Snowball Times</u><small>Issue #142 out now!</small></span></a>
+            <a data-go="/blog?archive=1">${ic('book', 22)}<span><u>Blog Archive</u><small>All the old news</small></span></a>
+            <a data-go="/sitemap">${ic('map', 22)}<span><u>Site Map</u><small>Find everything</small></span></a></div></div>
+          <div class="sb-bx sb-cs"><div class="sb-bt">Fan Art Gallery</div><p class="sb-c">${ic('hammer', 28)}<br><b>Coming soon!</b><br><small>This section is under construction.</small></p></div>
+        </div>
+      </div>${siteFoot()}</div>`;
+    wireNav(page, ctx);
+  }
+
+  /* ================= PARENTS (its own plain little microsite) ================= */
+  function parentsPage(page, ctx) {
+    ctx.setTitle('Snowball Island - Parents');
+    const SECS = [['safety', 'Safety First'], ['chat', 'Chatting'], ['coins', 'Coins &amp; Shopping'], ['time', 'Play Time'], ['faq', 'FAQ']];
+    page.innerHTML = `<div class="sb-par">
+      <div class="sb-parhead"><span class="sb-logo mini" data-go="/"><span class="sb-l1">Snowball</span><span class="sb-l2">Island</span></span><b>Parents' Guide</b></div>
+      <div class="sb-parwrap">
+        <div class="sb-parnav"><a data-go="/">&laquo; Back to Main Page</a><hr>${SECS.map(([k, n]) => `<a data-sec="${k}">${n}</a>`).join('')}<hr><a data-nav="privacy">Privacy Policy</a><a data-nav="terms">Terms of Use</a><a data-nav="contact">E-mail Us</a></div>
+        <div class="sb-parbody">
+          <h1>Welcome, Parents!</h1>
+          <p>Snowball Island is an online world where kids make a cartoon Waddler, play games, decorate an igloo and make friends. We built it to be <b>safe, simple and fun</b>.</p>
+          <h2 id="sbp-safety">Safety First</h2><p>Kids never share real names. Waddler names are made up, and nothing personal is ever collected. Everything is saved on your own computer.</p>
+          <h2 id="sbp-chat">Chatting</h2><p>All chat on Snowball Island uses <b>pre-picked phrases</b> and smiley emotes. Kids cannot type messages to strangers.</p>
+          <h2 id="sbp-coins">Coins &amp; Shopping</h2><p>Coins are earned by playing mini games and can only be spent on pretend hats and furniture. There is nothing to buy with real money.</p>
+          <h2 id="sbp-time">Play Time</h2><p>Most games take 1-2 minutes. We recommend taking breaks to go play in some real snow!</p>
+          <h2 id="sbp-faq">Frequently Asked Questions</h2>
+          <p><b>Q: Is it free?</b><br>A: Yes!</p><p><b>Q: My child forgot their password!</b><br>A: There are no passwords. Phew.</p><p><b>Q: What are the system requirements?</b><br>A: A computer with FlashPlay 6 or higher and a 56k modem or faster. Best viewed at 800x600.</p>
+          <p class="sb-c"><a data-go="/">&laquo; Back to Main Page</a></p>
+        </div>
+      </div>
+      <div class="sb-parfoot">&copy; 2005 Snowball Island. All Rights Reserved. | <a data-nav="privacy">Privacy</a> | <a data-nav="terms">Terms</a></div>
+    </div>`;
+    wireNav(page, ctx);
+    const body = page.querySelector('.sb-parbody');
+    page.querySelector('.sb-parnav').addEventListener('click', e => { const a = e.target.closest('[data-sec]'); if (!a) return; ctx.sfx.click(); const h = body.querySelector('#sbp-' + a.dataset.sec); body.scrollTop = h.offsetTop - body.offsetTop - 4; });
+  }
+
+  /* ================= MEMBERSHIP (sign-up gate) ================= */
+  function memberPage(page, ctx) {
+    ctx.setTitle('Snowball Island - Membership');
+    page.innerHTML = `<div class="sb-doc">${siteHead('member')}
+      <div class="sb-docmain">
+        <div class="sb-frame sb-memframe">
+          <div class="sb-memart">${waddlerSVG('#ffcc1a', { hat: 'crown', neck: 'medal', face: 'stars' })}<span class="sb-vip">VIP</span></div>
+          <div class="sb-memtxt"><h2>Become an Island VIP!</h2>
+            <ul><li>Secret VIP-only hats</li><li>A shiny gold name tag</li><li>Extra igloo furniture</li><li>Invites to VIP parties</li></ul>
+            <button class="sb-btn big yellow sb-signup">Sign Up Now! It's FREE!</button><p class="sb-c"><small>Kids: ask your parents first! <a data-go="/parents">Parents, click here.</a></small></p></div>
+        </div>
+        <div class="sb-docside"><div class="sb-bx"><div class="sb-bt">Members Only</div><p class="sb-c"><b>The VIP Lounge</b><br>${ic('secret', 30)}<br><small>Sorry! You must be a VIP member to enter this area.</small></p></div></div>
+      </div>${siteFoot()}</div>`;
+    wireNav(page, ctx);
+    page.querySelector('.sb-signup').onclick = async () => {
+      ctx.sfx.click();
+      const n = await ctx.prompt("What's your Waddler's name?", (S.me(ctx) || {}).name || '');
+      if (n == null) return;
+      await ctx.alert('Thanks, ' + String(n).replace(/[<>]/g, '').slice(0, 12) + '!<br><br>VIP sign-ups are closed right now. Please check back soon! (Everything on the island is free anyway.)');
+    };
+  }
+
+  /* ================= SITE MAP ================= */
+  function sitemapPage(page, ctx) {
+    ctx.setTitle('Snowball Island - Site Map');
+    page.innerHTML = `<div class="sb-doc">${siteHead('')}
+      <div class="sb-bx sb-docbody sb-smap"><div class="sb-bt">Site Map</div>
+        <ul><li><a data-go="/">Home Page</a><ul><li><a data-go="/">Make your Waddler</a></li><li><a data-go="/play">PLAY NOW (pick a server)</a></li></ul></li>
+          <li><a data-go="/play">The Island</a><ul>${ROOM_ORDER.map(r => `<li><a data-go="/play?room=${r}">${ROOMS[r].name}</a></li>`).join('')}</ul></li>
+          <li>Games<ul>${Object.keys(GAMES).map(k => `<li><a data-go="/games/${k}">${GAMES[k].title}</a></li>`).join('')}</ul></li>
+          <li><a data-go="/blog">Community</a><ul><li><a data-go="/blog">What's New</a></li><li><a data-go="/blog?archive=1">Blog Archive</a></li><li><a data-go="/news">The Snowball Times</a></li><li>Fan Art Gallery <i>(coming soon!)</i></li></ul></li>
+          <li><a data-go="/membership">Membership</a></li><li><a data-go="/parents">Parents</a></li></ul></div>
+      ${siteFoot()}</div>`;
+    wireNav(page, ctx);
+  }
+
   function homePage(page, ctx) {
     let me = S.me(ctx);
     let mode = me ? 'welcome' : 'create';
     let draft = me ? { name: me.name, color: me.color } : { name: '', color: COLORS[0][1] };
     page.innerHTML = `
       <div class="sb-home">
-        <div class="sb-hsnow"></div>
-        <div class="sb-hhead">
-          <div class="sb-logo" data-go="/"><span class="sb-l1">Snowball</span><span class="sb-l2">Island</span><i class="sb-icicles"></i></div>
-          <div class="sb-hnav"><a data-go="/news">📰 Snowball Times</a><a data-go="/games/sled">🛷 Sled Dash</a><a data-go="/games/fish">🎣 Ice Fishing</a><a data-go="/games/cocoa">☕ Cocoa Rush</a></div>
-        </div>
+        ${siteHead('')}
         <div class="sb-hmain">
-          <div class="sb-hleft">
-            <svg class="sb-hhill" viewBox="0 0 330 230" preserveAspectRatio="none"><path d="M0 120 Q120 80 330 130 L330 230 L0 230Z" fill="#fff"/><path d="M0 150 Q160 120 330 160 L330 230 L0 230Z" fill="#e6f2fc"/>${pine(40, 130, .7)}${pine(300, 140, .55)}<g transform="translate(250 120) scale(.75)"><path d="M-40 0 Q-40 -44 0 -44 Q40 -44 40 0Z" fill="#fff" stroke="#bcd6ee" stroke-width="3"/><path d="M-30 -22 Q0 -30 30 -22M-38 -8 Q0 -14 38 -8M-14 -44 L-16 -30M10 -44 L12 -30" stroke="#cfe3f3" stroke-width="2" fill="none"/><path d="M-12 0 L-12 -14 Q0 -26 12 -14 L12 0Z" fill="#2c4f7a"/></g></svg>
-            <div class="sb-hwad">${waddlerSVG(draft.color, S.worn(ctx))}</div>
-            <div class="sb-hname"></div>
+          <div class="sb-frame sb-hframe">
+            <div class="sb-hleft">
+              <svg class="sb-hhill" viewBox="0 0 200 224" preserveAspectRatio="xMidYMax slice"><defs><linearGradient id="hS" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4aa6ec"/><stop offset="1" stop-color="#cdeeff"/></linearGradient></defs><rect width="200" height="224" fill="url(#hS)"/>
+                <path d="M0 120 L40 70 L70 96 L110 52 L150 90 L200 64 L200 224 L0 224Z" fill="#e8f6ff" stroke="#7fb8e0" stroke-width="2"/><path d="M110 52 L124 70 L112 66 L102 72 L98 64Z M40 70 L50 82 L40 80 L32 86Z" fill="#fff"/>
+                <path d="M0 150 Q100 128 200 152 L200 224 L0 224Z" fill="#fff"/><path d="M0 196 Q60 186 120 196 Q170 204 200 198 L200 224 L0 224Z" fill="#2f86d6"/><path d="M14 204 Q40 200 64 205 M120 210 Q150 206 180 211" stroke="#8fd0ff" stroke-width="2" fill="none"/>
+                ${pine(18, 152, .45)}${pine(186, 156, .4)}</svg>
+              <div class="sb-hwad">${waddlerSVG(draft.color, S.worn(ctx))}</div>
+              <div class="sb-hname"></div>
+            </div>
+            <div class="sb-hcta"><button class="sb-btn big yellow sb-playnow">PLAY NOW!</button><button class="sb-btn small sb-make">${ic('star', 14)} Make your Waddler</button></div>
+            <div class="sb-hpanel"></div>
           </div>
-          <div class="sb-hpanel"></div>
+          <div class="sb-hright">
+            <div class="sb-bx sb-blog"><div class="sb-bt">What's New <a class="sb-more" data-go="/blog">more &raquo;</a></div>
+              <div class="sb-post"><small>Thursday, December 8, 2005</small><b>Royal Crowns are back!</b><p>The Gift Shop restocked the Royal Crown, and the Ski Lodge bell has been acting <i>very</i> strange... Read the <a data-go="/news">Snowball Times</a> for clues!</p><small class="sb-by">- The Snowball Island Team</small></div>
+              <div class="sb-post"><small>Monday, December 5, 2005</small><b>New game: Cocoa Rush</b><p>The <a data-go="/games/cocoa">Cocoa Caf&eacute;</a> is hiring! Serve cocoa, earn coins.</p></div>
+            </div>
+          </div>
         </div>
         <div class="sb-hrow">
-          <div class="sb-promo" data-go="/games/sled"><span>🛷</span><b>Sled Dash</b><small>Race down Ski Hill!</small></div>
-          <div class="sb-promo" data-go="/games/fish"><span>🎣</span><b>Ice Fishing</b><small>Watch out for crabs!</small></div>
-          <div class="sb-promo" data-go="/games/cocoa"><span>☕</span><b>Cocoa Rush</b><small>Serve up the cocoa!</small></div>
-          <div class="sb-promo news" data-go="/news"><span>📰</span><b>Snowball Times</b><small>Issue #142 — read the SECRETS!</small></div>
+          <div class="sb-bx sb-gamesbx"><div class="sb-bt">Games</div><div class="sb-glist">
+            <a data-go="/games/sled">${ic('sled', 22)}<span><u>Sled Dash</u><small>Race down Ski Hill!</small></span></a>
+            <a data-go="/games/fish">${ic('fish', 22)}<span><u>Ice Fishing</u><small>Watch out for crabs!</small></span></a>
+            <a data-go="/games/cocoa">${ic('mug', 22)}<span><u>Cocoa Rush</u><small>Serve up the cocoa!</small></span></a></div></div>
+          <div class="sb-bx sb-rules"><div class="sb-bt">The Waddler Code</div><ol><li>Be nice to other Waddlers</li><li>Never share your password</li><li>Throw snowballs, not insults</li><li>Have FUN!</li></ol></div>
+          <div class="sb-bx sb-tips"><div class="sb-bt">Island Tips</div><p><b>Tap</b> the snow to waddle. <b>Hold &amp; drag</b> to aim a snowball, let go to throw!</p><p>${ctx.counter(220406)} Waddlers have visited!</p></div>
         </div>
-        <div class="sb-rules"><b>❄ The Waddler Code ❄</b> Be nice to other Waddlers &bull; Never share your password &bull; Throw snowballs, not insults &bull; Have FUN!</div>
-        <div class="sb-hfoot">${ctx.counter(220406)} Waddlers have visited! &nbsp;|&nbsp; Parents &nbsp;|&nbsp; Privacy &nbsp;|&nbsp; <span class="blink">Become an Island VIP!</span> (ask your parents) &nbsp;|&nbsp; &copy; 2006 Snowball Island Ltd.</div>
+        ${siteFoot()}
       </div>`;
     const panelEl = page.querySelector('.sb-hpanel'), wad = page.querySelector('.sb-hwad'), nameEl = page.querySelector('.sb-hname');
     const paintWad = () => { wad.innerHTML = waddlerSVG(draft.color, S.worn(ctx)); nameEl.textContent = draft.name || '???'; };
@@ -936,11 +1153,11 @@
       if (mode === 'create') {
         panelEl.innerHTML = `<h2>${me ? 'Edit Your Waddler' : 'Create a Waddler!'}</h2>
           <label class="sb-lbl">1. Name your Waddler:</label>
-          <div class="sb-namerow"><input class="sb-name" maxlength="12" placeholder="Type a name..." value="${esc(draft.name)}"><button class="sb-dice" title="Random name">🎲</button></div>
+          <div class="sb-namerow"><input class="sb-name" maxlength="12" placeholder="Type a name..." value="${esc(draft.name)}"><button class="sb-dice" title="Random name">?</button></div>
           <label class="sb-lbl">2. Pick a color:</label>
           <div class="sb-swatch big">${COLORS.map(c => `<button data-col="${c[1]}" style="background:${c[1]}" class="${c[1] === draft.color ? 'on' : ''}" title="${c[0]}"></button>`).join('')}</div>
           <div class="sb-colname">${COLORS.find(c => c[1] === draft.color)[0]}</div>
-          <button class="gel-btn green big sb-hatch">🐣 ${me ? 'Save My Waddler' : 'Hatch My Waddler!'}</button>`;
+          <button class="sb-btn green big sb-hatch">${me ? 'Save My Waddler' : 'Hatch My Waddler!'} &raquo;</button>`;
         const inp = panelEl.querySelector('.sb-name');
         inp.oninput = () => { draft.name = inp.value.replace(/[<>]/g, '').slice(0, 12); nameEl.textContent = draft.name || '???'; ctx.sfx.type(); };
         inp.onkeydown = e => { if (e.key === 'Enter') inp.blur(); };
@@ -959,8 +1176,8 @@
       } else if (mode === 'welcome') {
         panelEl.innerHTML = `<h2>Welcome back, <span>${esc(me.name)}</span>!</h2>
           <p class="sb-wb">You have ${coinSVG} <b>${S.coins(ctx)}</b> coins. Your buddies are waiting!</p>
-          <button class="gel-btn big orange sb-waddle">❄ Waddle On! ❄</button>
-          <div class="sb-wlinks"><a class="sb-edit">✏️ Edit my Waddler</a><a class="sb-new">🥚 Hatch a new one</a></div>`;
+          <button class="sb-btn sb-waddle">Pick a Server &raquo;</button>
+          <div class="sb-wlinks"><a class="sb-edit">&raquo; Edit my Waddler</a><a class="sb-new">&raquo; Hatch a new one</a></div>`;
         panelEl.querySelector('.sb-waddle').onclick = () => { ctx.sfx.pop(); mode = 'servers'; render(); };
         panelEl.querySelector('.sb-edit').onclick = () => { ctx.sfx.click(); mode = 'create'; render(); };
         panelEl.querySelector('.sb-new').onclick = async () => {
@@ -970,7 +1187,7 @@
       } else if (mode === 'servers') {
         const fr = ctx.store.get('friends', []);
         panelEl.innerHTML = `<h2>Pick a Server</h2><div class="sb-servers">${SERVERS.map(([n, pop, full], i) => `<button class="sb-srv${full ? ' full' : ''}" data-s="${n}"><span class="sb-sn">${n}</span>
-            ${fr.length && i % 3 === 0 ? '<em title="buddies online">🐧</em>' : ''}<span class="sb-pop5">${[1, 2, 3, 4, 5].map(k => `<i class="${k <= pop ? 'on' : ''}"></i>`).join('')}</span>${full ? '<b>FULL</b>' : ''}</button>`).join('')}</div>`;
+            ${fr.length && i % 3 === 0 ? '<em title="buddies online">&hearts;</em>' : ''}<span class="sb-pop5">${[1, 2, 3, 4, 5].map(k => `<i class="${k <= pop ? 'on' : ''}"></i>`).join('')}</span>${full ? '<b>FULL</b>' : ''}</button>`).join('')}</div>`;
         panelEl.querySelector('.sb-servers').onclick = e => {
           const b = e.target.closest('.sb-srv'); if (!b) return;
           if (b.classList.contains('full')) { ctx.sfx.error(); ctx.toast('Sorry! <b>Flurry</b> is full. Try another server!'); return; }
@@ -989,8 +1206,12 @@
       }
     }
     render();
-    const flakes = page.querySelector('.sb-hsnow');
-    flakes.innerHTML = Array.from({ length: 40 }, () => `<i style="left:${Math.random() * 100}%;animation-delay:${-Math.random() * 8}s;animation-duration:${5 + Math.random() * 6}s;width:${2 + Math.random() * 4}px;height:${2 + Math.random() * 4}px"></i>`).join('');
+    wireNav(page, ctx);
+    page.querySelector('.sb-playnow').onclick = () => {
+      if (!me) { ctx.sfx.error(); mode = 'create'; render(); ctx.toast('Make your Waddler first, then press <b>PLAY NOW!</b>'); const i = panelEl.querySelector('.sb-name'); if (i) i.focus(); return; }
+      ctx.sfx.pop(); mode = 'servers'; render();
+    };
+    page.querySelector('.sb-make').onclick = () => { ctx.sfx.click(); mode = 'create'; render(); };
   }
 
   /* ================= SNOWBALL TIMES ================= */
@@ -1004,9 +1225,10 @@
     ];
     page.innerHTML = `
       <div class="sb-news">
+        ${siteHead('community')}
         <div class="sb-paper">
-          <div class="sb-mast"><small>Issue #142 &bull; Thursday &bull; FREE</small><h1>The Snowball Times</h1><small>"All the news that's fit to freeze" &bull; Weather: Snowy (duh)</small></div>
-          <div class="sb-nbar"><button class="gel-btn sb-back" data-go="/play">← Back to the Island</button><marquee scrollamount="3">BREAKING: Cocoa Café runs out of marshmallows for 4 minutes, island panics &bull; Sled Dash record broken AGAIN &bull; Gift Shop restocks Royal Crowns &bull;</marquee></div>
+          <div class="sb-nbar"><button class="sb-btn sb-back" data-go="/play">&laquo; Back to the Island</button><button class="sb-btn sb-back" data-go="/">Home</button><marquee scrollamount="3">BREAKING: Cocoa Café runs out of marshmallows for 4 minutes, island panics &bull; Sled Dash record broken AGAIN &bull; Gift Shop restocks Royal Crowns &bull;</marquee></div>
+          <div class="sb-mast"><small>Issue #142 &bull; Thursday &bull; FREE</small><h1>${ic('flake', 30)} The Snowball Times ${ic('flake', 30)}</h1><small>"All the news that's fit to freeze" &bull; Weather: Snowy (duh)</small></div>
           <div class="sb-ncols">
             <div class="sb-ncol main">
               <h2>MYSTERY SNOWMAN SPOTTED WINKING</h2>
@@ -1018,42 +1240,58 @@
               <p>The Café needs speedy servers! Head to the counter and look for the <b>HELP WANTED</b> sign. Tips paid in coins. Aprons not included.</p>
             </div>
             <div class="sb-ncol">
-              <div class="sb-secrets"><h2>🤫 SECRETS</h2><p class="sb-sm">Tap a scrambled secret to decode it!</p>
+              <div class="sb-secrets"><h2>${ic('secret', 20)} SECRETS <b class="sb-newb">TOP SECRET!</b></h2><p class="sb-sm">Tap a scrambled secret to decode it!</p>
                 ${SECRETS.map(([id, t]) => `<div class="sb-sec${found.includes(id) ? ' found' : ''}"><div class="sb-scr">${'▓▒░'.repeat(14)}</div><div class="sb-real">${t}${found.includes(id) ? ' <b class="sb-ok">✔ FOUND!</b>' : ''}</div></div>`).join('')}
                 <p class="sb-sm">Secrets found: <b>${found.length}/3</b></p></div>
-              <div class="sb-box"><h3>💌 Dear Flippy</h3><p><i>Dear Flippy, my snowballs keep missing. Help!</i> — Cold in Cocoa Café</p><p>Dear Cold, try <b>holding your finger down</b> and dragging to aim. Let go to throw! Also, stop throwing them indoors. — Flippy</p></div>
+              <div class="sb-box"><h3>&#9993; Dear Flippy</h3><p><i>Dear Flippy, my snowballs keep missing. Help!</i> — Cold in Cocoa Café</p><p>Dear Cold, try <b>holding your finger down</b> and dragging to aim. Let go to throw! Also, stop throwing them indoors. — Flippy</p></div>
             </div>
             <div class="sb-ncol">
-              <div class="sb-box"><h3>📅 Upcoming Events</h3><ul><li><b>Sat:</b> Sled race-a-thon at Ski Hill</li><li><b>Sun:</b> Dance party in YOUR igloo (buy a jukebox!)</li><li><b>Mon:</b> National Fish Cookie Day</li></ul></div>
-              <div class="sb-box"><h3>👗 Fashion Watch</h3><p>This season's hottest look: <b>Viking Helmet + Heart Glasses</b>. Bold. Daring. Slightly pointy.</p></div>
-              <div class="sb-box joke"><h3>😂 Joke Corner</h3><p>What do Waddlers wear on their heads?</p><button class="gel-btn sb-jk">Tell me!</button><p class="sb-punch hidden"><b>Ice caps!</b></p></div>
-              <div class="sb-box"><h3>🏆 Top Scores</h3><p>Sled Dash: <b>${ctx.store.get('hi_sled', 0)}</b><br>Ice Fishing: <b>${ctx.store.get('hi_fish', 0)}</b><br>Cocoa Rush: <b>${ctx.store.get('hi_cocoa', 0)}</b></p></div>
+              <div class="sb-box"><h3>${ic('star', 13)} Upcoming Events</h3><ul><li><b>Sat:</b> Sled race-a-thon at Ski Hill</li><li><b>Sun:</b> Dance party in YOUR igloo (buy a jukebox!)</li><li><b>Mon:</b> National Fish Cookie Day</li></ul></div>
+              <div class="sb-box"><h3>&hearts; Fashion Watch</h3><p>This season's hottest look: <b>Viking Helmet + Heart Glasses</b>. Bold. Daring. Slightly pointy.</p></div>
+              <div class="sb-box joke"><h3>&#9786; Joke Corner</h3><p>What do Waddlers wear on their heads?</p><button class="sb-btn sb-jk">Tell me!</button><p class="sb-punch hidden"><b>Ice caps!</b></p></div>
+              <div class="sb-box"><h3>&#9813; Top Scores</h3><p>Sled Dash: <b>${ctx.store.get('hi_sled', 0)}</b><br>Ice Fishing: <b>${ctx.store.get('hi_fish', 0)}</b><br>Cocoa Rush: <b>${ctx.store.get('hi_cocoa', 0)}</b></p></div>
             </div>
           </div>
-          <div class="sb-nfoot">The Snowball Times is written by Waddlers, for Waddlers. Submit your art! (Not really, this is a website.)</div>
+          <div class="sb-nfoot">The Snowball Times is written by Waddlers, for Waddlers. <a>Submit your art!</a> (Not really, this is a website.)<br>&copy; 2005 Snowball Island | <a data-go="/">Home</a> | <a data-go="/play">Play</a> | <a>Parents</a> | <a>Privacy</a></div>
         </div>
+        ${siteFoot()}
       </div>`;
+    wireNav(page, ctx);
     page.querySelectorAll('.sb-sec').forEach(s => s.onclick = () => { if (s.classList.contains('open')) return; s.classList.add('open'); ctx.sfx.sparkle(); });
     page.querySelector('.sb-jk').onclick = e => { e.target.remove(); page.querySelector('.sb-punch').classList.remove('hidden'); ctx.sfx.boing(); };
   }
 
   /* ================= GAME PAGES ================= */
   const GAMES = {
-    sled: { title: 'Sled Dash', room: 'ski', bg: '#bfe3ff', color: '#1a4a80', icon: '🛷', how: 'Tap left/right (or swipe) to steer. Dodge rocks & trees, grab fish, hit ⚡ ice for speed!' },
-    fish: { title: 'Ice Fishing', room: 'pond', bg: '#1d4f7a', color: '#fff', icon: '🎣', how: 'Tap to drop your line, tap again to reel in. Catch fish, avoid boots and crabs!' },
-    cocoa: { title: 'Cocoa Rush', room: 'cafe', bg: '#6b3a1c', color: '#ffe6b0', icon: '☕', how: 'Make each order: tap ☕ then toppings, then tap the customer. Be quick!' }
+    sled: { title: 'Sled Dash', room: 'ski', bg: '#bfe3ff', color: '#1a4a80', icon: 'sled', how: 'Tap the <b>left</b> or <b>right</b> side to switch lanes. Dodge rocks, trees &amp; snowmen, grab fish, and ride the blue ice for speed!' },
+    fish: { title: 'Ice Fishing', room: 'pond', bg: '#1d4f7a', color: '#fff', icon: 'fish', how: '<b>Tap</b> to drop your line, <b>tap again</b> to reel in. Catch fish, skip the boots, and watch out for crabs!' },
+    cocoa: { title: 'Cocoa Rush', room: 'cafe', bg: '#6b3a1c', color: '#ffe6b0', icon: 'mug', how: 'Tap <b>Cocoa</b>, then the <b>toppings</b> in the order bubble, then <b>tap the customer</b>. Be quick!' }
   };
   function gamePage(page, ctx) {
     const id = ctx.path.split('/')[2];
     const g = GAMES[id];
-    if (!g) { page.innerHTML = '<div class="sb-need"><div class="sb-need-box"><h2>Game not found!</h2><button class="gel-btn" data-go="/">Home</button></div></div>'; return; }
+    if (!g) { page.innerHTML = '<div class="sb-need"><div class="sb-need-box"><h2>Game not found!</h2><button class="sb-btn" data-go="/">Home</button></div></div>'; return; }
     const back = ROOMS[ctx.params.from] ? ctx.params.from : g.room;
     ctx.setTitle(g.title + ' - Snowball Island');
-    page.innerHTML = `<div class="sb-gpage"><div class="sb-ghead"><button class="gel-btn sb-gback" data-go="/play?room=${back}">← Back to ${ROOMS[back].name}</button>
-      <h1>${g.icon} ${g.title}</h1><div class="sb-ghi">Best: <b>${ctx.store.get('hi_' + id, 0)}</b> &nbsp; ${coinSVG} <b class="sb-gcoins">${S.coins(ctx)}</b></div></div>
-      <p class="sb-ghow">${g.how}</p><div class="sb-gbox"></div></div>`;
+    const others = Object.keys(GAMES).filter(k => k !== id);
+    page.innerHTML = `<div class="sb-gpage">
+      <div class="sb-gside">
+        <div class="sb-logo mini" data-go="/"><span class="sb-l1">Snowball</span><span class="sb-l2">Island</span></div>
+        <button class="sb-btn sb-gback" data-go="/play?room=${back}">&laquo; Back to ${ROOMS[back].name}</button>
+        <h1 class="sb-gtitle">${ic(g.icon, 30)}<span>${g.title}</span></h1>
+        <div class="sb-bx sb-ghow"><div class="sb-bt">How to Play</div><p>${g.how}</p></div>
+        <div class="sb-bx sb-ghi"><div class="sb-bt red">My Stats</div><p>High Score: <b class="sb-gbest">${ctx.store.get('hi_' + id, 0)}</b><br>Coins: ${coinSVG} <b class="sb-gcoins">${S.coins(ctx)}</b></p></div>
+      </div>
+      <div class="sb-gmain"><div class="sb-frame sb-gframe"><div class="sb-gbox"></div></div></div>
+      <div class="sb-gright">
+        <div class="sb-bx"><div class="sb-bt">${ic('star', 13)} More Games</div><div class="sb-glist">${others.map(k => `<a data-go="/games/${k}?from=${back}">${ic(GAMES[k].icon, 22)}<span><u>${GAMES[k].title}</u></span></a>`).join('')}</div></div>
+        <div class="sb-bx sb-gtip"><div class="sb-bt yel">Did you know?</div><p>Every coin you earn can be spent at the <b>Gift Shop</b> or on <b>igloo furniture</b>!</p></div>
+        <div class="sb-gfoot"><a data-nav="parents">Parents</a> | <a data-nav="privacy">Privacy</a><br>&copy; 2005 Snowball Island</div>
+      </div>
+    </div>`;
+    wireNav(page, ctx);
     const me = S.me(ctx) || { name: 'Guest', color: '#2f7fe0' };
-    ctx.flash(page.querySelector('.sb-gbox'), { width: 640, height: 400, title: g.icon + ' ' + g.title, bg: g.bg, color: g.color }).then(stage => {
+    ctx.flash(page.querySelector('.sb-gbox'), { width: 640, height: 400, title: '~ ' + g.title + ' ~', bg: g.bg, color: g.color }).then(stage => {
       const api = {
         me, worn: S.worn(ctx), back,
         finish(score, coins) {
@@ -1061,7 +1299,7 @@
           const nb = score > best; if (nb) ctx.store.set(hk, score);
           const c = S.addCoins(ctx, coins);
           const gc = page.querySelector('.sb-gcoins'); if (gc) gc.textContent = c;
-          const hi = page.querySelector('.sb-ghi b'); if (hi) hi.textContent = Math.max(best, score);
+          const hi = page.querySelector('.sb-gbest'); if (hi) hi.textContent = Math.max(best, score);
           return { best: Math.max(best, score), newBest: nb, total: c };
         },
         overScreen(stage, o) {
@@ -1069,7 +1307,7 @@
           el.className = 'sb-over';
           el.innerHTML = `<div class="sb-overbox"><h2>${o.title}</h2>${o.lines.map(l => `<p>${l}</p>`).join('')}
             <div class="sb-overcoins">+${o.coins} ${coinSVG}</div>${o.newBest ? '<div class="sb-nb">★ NEW BEST! ★</div>' : ''}
-            <div class="sb-overbtns"><button class="gel-btn green big sb-again">↻ Play Again</button><button class="gel-btn sb-isl">❄ Back to Island</button></div></div>`;
+            <div class="sb-overbtns"><button class="sb-btn green big sb-again">Play Again!</button><button class="sb-btn big sb-isl">&laquo; Back to Island</button></div><small class="sb-tcopy">&copy; 2005 Snowball Island</small></div>`;
           stage.appendChild(el);
           el.querySelector('.sb-again').onclick = () => { ctx.sfx.click(); el.remove(); o.again(); };
           el.querySelector('.sb-isl').onclick = () => ctx.go('/play?room=' + back);
@@ -1082,7 +1320,7 @@
   function titleScreen(stage, ctx, o) {
     const el = document.createElement('div');
     el.className = 'sb-title ' + (o.cls || '');
-    el.innerHTML = `<h2>${o.title}</h2><div class="sb-tw">${o.art || ''}</div><p>${o.how}</p><button class="gel-btn orange big sb-go">▶ START!</button>`;
+    el.innerHTML = `<h2>${o.title}</h2><div class="sb-tw">${o.art || ''}</div><p>${o.how}</p><button class="sb-btn orange big sb-go">&#9658; START!</button><small class="sb-tcopy">&copy; 2005 Snowball Island &bull; Made with FlashPlay 6</small>`;
     stage.appendChild(el);
     el.querySelector('.sb-go').onclick = (e) => { e.stopPropagation(); ctx.sfx.pop(); el.remove(); o.start(); };
   }
@@ -1099,8 +1337,16 @@
     g.fillStyle = '#000'; g.font = `${size}px ${EMO_FONT}`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(ch, 0, 0); g.restore();
   }
   function outlineText(g, t, x, y, size, fill, stroke, align) {
-    g.font = `${size}px "Luckiest Guy", "Fredoka", sans-serif`; g.textAlign = align || 'center'; g.textBaseline = 'middle';
-    g.lineWidth = Math.max(3, size / 6); g.strokeStyle = stroke || '#1a2540'; g.lineJoin = 'round'; g.strokeText(t, x, y); g.fillStyle = fill || '#fff'; g.fillText(t, x, y);
+    g.font = `${size}px "Luckiest Guy", "Arial Black", sans-serif`; g.textAlign = align || 'center'; g.textBaseline = 'middle';
+    g.lineWidth = Math.max(3, size / 6); g.strokeStyle = stroke || '#000'; g.lineJoin = 'miter'; g.miterLimit = 2; g.strokeText(t, x, y); g.fillStyle = fill || '#fff'; g.fillText(t, x, y);
+  }
+  // a chunky Flash HUD plate: rounded, dark outline, white rim, glossy top half
+  function hudBox(g, x, y, w, h, fill) {
+    const r = Math.min(10, h / 2);
+    roundRect(g, x, y, w, h, r); g.fillStyle = fill; g.fill();
+    roundRect(g, x + 3, y + 3, w - 6, h / 2 - 3, r / 2); g.fillStyle = 'rgba(255,255,255,.22)'; g.fill();
+    roundRect(g, x, y, w, h, r); g.lineWidth = 3; g.strokeStyle = '#06244f'; g.stroke();
+    roundRect(g, x + 2.5, y + 2.5, w - 5, h - 5, r - 2); g.lineWidth = 1.5; g.strokeStyle = '#fff'; g.stroke();
   }
   const ORD = ['1st', '2nd', '3rd', '4th'];
 
@@ -1124,11 +1370,11 @@
     function spawn() {
       const prog = st.d / L;
       const lanes = [0, 1, 2, 3, 4].sort(() => Math.random() - .5);
-      const nObs = Math.random() < 0.25 + prog * 0.5 ? 2 : 1;
+      const nObs = prog > 0.4 && Math.random() < 0.15 + prog * 0.45 ? 2 : 1; // single obstacles only in the gentle opening
       for (let i = 0; i < nObs; i++) st.objs.push({ t: pick(['rock', 'tree', 'tree', 'rock', 'snowman']), lane: lanes[i], y: 440 });
       if (Math.random() < .65) st.objs.push({ t: 'fish', lane: lanes[nObs], y: 440 + rnd(-20, 40) });
       if (Math.random() < .12) st.objs.push({ t: 'boost', lane: lanes[nObs + 1], y: 440 });
-      st.next = st.d + rnd(170, 250) - prog * 50;
+      st.next = st.d + (prog < 0.4 ? rnd(270, 340) : rnd(185, 255) - prog * 40);
     }
     function burst(x, y, n, col) { for (let i = 0; i < n; i++) st.parts.push({ x, y, vx: rnd(-140, 140), vy: rnd(-160, 40), life: rnd(.4, .8), c: col || '#fff', r: rnd(2, 5) }); }
     function place() { return 1 + st.rivals.filter(r => r.d > st.d).length; }
@@ -1139,7 +1385,7 @@
       const score = st.fish * 10 + (4 - pl) * 100 + Math.max(0, 300 - Math.round(st.t) * 5);
       if (pl === 1) { sfx.win(); ctx.award('sled', '🛷', 'Sled Dash Champ'); } else sfx.ding();
       const r = api.finish(score, coins);
-      api.overScreen(stage, { title: pl === 1 ? '🏆 You Won!' : `You finished ${ORD[pl - 1]}!`, lines: [`Time: <b>${st.t.toFixed(1)}s</b> &nbsp; Fish: <b>${st.fish}</b> 🐟 &nbsp; Crashes: <b>${st.crashes}</b>`, `Score: <b>${score}</b> (best ${r.best})`], coins, newBest: r.newBest, again: () => { reset(); running = true; } });
+      api.overScreen(stage, { title: pl === 1 ? '★ YOU WON! ★' : `You finished ${ORD[pl - 1]}!`, lines: [`Time: <b>${st.t.toFixed(1)}s</b> &nbsp; Fish: <b>${st.fish}</b> 🐟 &nbsp; Crashes: <b>${st.crashes}</b>`, `Score: <b>${score}</b> (best ${r.best})`], coins, newBest: r.newBest, again: () => { reset(); running = true; } });
     }
     ctx.raf((dt) => {
       if (running && !st.done) {
@@ -1147,7 +1393,7 @@
         if (st.count > 0) { const c0 = Math.ceil(st.count); st.count -= dt; const c1 = Math.ceil(st.count); if (c1 !== c0) c1 > 0 ? sfx.tone(600, 0.15, { type: 'square', vol: .08 }) : sfx.tone(1200, 0.3, { type: 'square', vol: .08 }); }
         else {
           const prog = st.d / L;
-          let target = 270 + prog * 200;
+          let target = 250 + prog * 220;
           if (st.boost > 0) { st.boost -= dt; target *= 1.55; }
           if (st.stun > 0) { st.stun -= dt; target = 90; }
           st.v += (target - st.v) * Math.min(1, dt * (st.stun > 0 ? 8 : 1.6));
@@ -1162,10 +1408,11 @@
             const o = st.objs[i]; o.y -= st.v * dt;
             if (o.y < -60) { st.objs.splice(i, 1); continue; }
             if (o.hit) continue;
-            if (Math.abs(LANES[o.lane] - st.px) < 40 && Math.abs(o.y - (PY + 8)) < 26) {
+            const good = o.t === 'fish' || o.t === 'boost';
+            if (Math.abs(LANES[o.lane] - st.px) < (good ? 50 : 32) && Math.abs(o.y - (PY + 8)) < (good ? 34 : 20)) {
               if (o.t === 'fish') { o.hit = true; st.objs.splice(i, 1); st.fish++; sfx.coin(); burst(st.px, PY, 8, '#ffd43b'); st.texts.push({ x: st.px, y: PY - 30, t: '+1 🐟', life: 1 }); }
               else if (o.t === 'boost') { o.hit = true; st.boost = 1.4; sfx.whoosh(); sfx.tone(400, 0.3, { type: 'sawtooth', slide: 1200, vol: 0.06 }); st.texts.push({ x: st.px, y: PY - 30, t: 'ZOOM!', life: 1 }); }
-              else if (st.stun <= 0) { o.hit = true; st.stun = 0.9; st.crashes++; st.v *= 0.3; sfx.hit(); burst(st.px, PY + 10, 16, '#fff'); st.texts.push({ x: st.px, y: PY - 30, t: pick(['OUCH!', 'BONK!', 'OOF!']), life: 1 }); }
+              else if (st.stun <= 0) { o.hit = true; st.stun = st.d / L < 0.4 ? 0.6 : 0.85; st.crashes++; st.v *= 0.3; sfx.hit(); burst(st.px, PY + 10, 16, '#fff'); st.texts.push({ x: st.px, y: PY - 30, t: pick(['OUCH!', 'BONK!', 'OOF!']), life: 1 }); }
             }
           }
           if (st.d >= L) finish();
@@ -1215,17 +1462,21 @@
       for (const t of st.texts) { g.globalAlpha = Math.min(1, t.life * 2); outlineText(g, t.t, t.x, t.y, 22, '#fff'); }
       g.globalAlpha = 1;
       // HUD
-      g.fillStyle = 'rgba(26,74,128,.85)'; roundRect(g, 8, 8, 150, 34, 10); g.fill();
-      emo(g, '🐟', 28, 25, 20); outlineText(g, 'x ' + st.fish, 46, 26, 20, '#fff', '#0d2c55', 'left');
-      outlineText(g, (st.t).toFixed(1) + 's', 140, 26, 16, '#bfe9ff', '#0d2c55', 'right');
+      hudBox(g, 8, 8, 150, 34, '#003399');
+      emo(g, '🐟', 28, 25, 20); outlineText(g, 'x ' + st.fish, 46, 26, 20, '#fff', '#000', 'left');
+      outlineText(g, (st.t).toFixed(1) + 's', 140, 26, 16, '#99ffff', '#000', 'right');
       const pl = place();
-      g.fillStyle = 'rgba(26,74,128,.85)'; roundRect(g, 482, 8, 110, 34, 10); g.fill();
-      outlineText(g, ORD[pl - 1] + ' place', 537, 26, 18, pl === 1 ? '#ffd43b' : '#fff', '#0d2c55');
+      hudBox(g, 482, 8, 110, 34, '#003399');
+      outlineText(g, ORD[pl - 1] + ' place', 537, 26, 18, pl === 1 ? '#ffcc00' : '#fff', '#000');
       // progress
-      g.fillStyle = 'rgba(255,255,255,.8)'; roundRect(g, 606, 50, 22, 330, 11); g.fill(); g.strokeStyle = '#1a4a80'; g.lineWidth = 2; g.stroke();
+      hudBox(g, 606, 50, 22, 330, '#ffffff');
       g.fillStyle = '#222'; g.fillRect(608, 372, 18, 4);
       st.rivals.forEach(r => { const yy = 60 + clamp(r.d / L, 0, 1) * 310; g.fillStyle = r.n.color; g.beginPath(); g.arc(617, yy, 6, 0, 7); g.fill(); });
       const yy = 60 + clamp(st.d / L, 0, 1) * 310; g.fillStyle = api.me.color; g.beginPath(); g.arc(617, yy, 9, 0, 7); g.fill(); g.strokeStyle = '#fff'; g.lineWidth = 3; g.stroke();
+      if (running && !st.done) for (const [px, dir] of [[50, -1], [590, 1]]) {
+        hudBox(g, px - 38, 300, 76, 76, '#ffcc00');
+        g.fillStyle = '#cc0000'; g.strokeStyle = '#000'; g.lineWidth = 3; g.beginPath(); g.moveTo(px + dir * 22, 338); g.lineTo(px - dir * 16, 316); g.lineTo(px - dir * 16, 360); g.closePath(); g.fill(); g.stroke();
+      }
       if (running && st.count > 0) { const n = Math.ceil(st.count); outlineText(g, n > 0 && st.count > 0.2 ? String(Math.min(3, n)) : 'GO!', 320, 230, 70, '#ffd43b', '#c0262f'); }
       if (!running && !st.done) { /* title is DOM */ }
     }
@@ -1237,9 +1488,9 @@
       g.strokeStyle = '#8a522a'; g.lineWidth = 3; g.beginPath(); g.moveTo(-30, 30); g.lineTo(28, 30); g.quadraticCurveTo(38, 30, 36, 18); g.stroke();
       if (im.complete && im.naturalWidth) g.drawImage(im, -26, -50, 52, 73);
       g.restore();
-      if (name) { g.font = '700 11px Fredoka, sans-serif'; g.textAlign = 'center'; g.fillStyle = '#1a4a80'; g.fillText(name, x, y + 44); }
+      if (name) { g.font = 'bold 10px Verdana, Arial, sans-serif'; g.textAlign = 'center'; const w = g.measureText(name).width + 8; g.fillStyle = '#fff'; g.fillRect(x - w / 2, y + 36, w, 14); g.strokeStyle = '#000'; g.lineWidth = 1; g.strokeRect(x - w / 2 + .5, y + 36.5, w - 1, 13); g.fillStyle = '#000'; g.fillText(name, x, y + 44); }
     }
-    titleScreen(stage, ctx, { title: '🛷 Sled Dash', art: waddlerSVG(api.me.color, api.worn), how: 'Race 3 Waddlers down Ski Hill!<br><b>Tap left / right</b> to switch lanes. Dodge 🪨 🌲 ⛄, grab 🐟, ride ⚡ ice!', start: () => { reset(); running = true; } });
+    titleScreen(stage, ctx, { title: 'Sled Dash', art: waddlerSVG(api.me.color, api.worn), how: 'Race 3 Waddlers down Ski Hill!<br><b>Tap left / right</b> to switch lanes. Dodge 🪨 🌲 ⛄, grab 🐟, ride ⚡ ice!', start: () => { reset(); running = true; } });
     draw();
   }
   function roundRect(g, x, y, w, h, r) { g.beginPath(); g.moveTo(x + r, y); g.arcTo(x + w, y, x + w, y + h, r); g.arcTo(x + w, y + h, x, y + h, r); g.arcTo(x, y + h, x, y, r); g.arcTo(x, y, x + w, y, r); g.closePath(); }
@@ -1258,7 +1509,7 @@
       boot: { ch: '👢', size: 30, coins: 0, sp: [30, 50], w: 30, label: 'Just a boot...' },
       crab: { ch: '🦀', size: 34, coins: 0, sp: [40, 75], w: 36, crab: true }
     };
-    function reset() { st = { t: TIME, coins: 0, fish: 0, worms: 3, hookY: TOP, mode: 'idle', caught: null, ents: [], spawn: 0.2, parts: [], texts: [], bubbles: [], jump: 0, snip: 0, over: false }; for (let i = 0; i < 5; i++) addFish(true); addCrab(); addCrab(); }
+    function reset() { st = { t: TIME, coins: 0, fish: 0, worms: 3, hookY: TOP, mode: 'idle', caught: null, ents: [], spawn: 0.2, parts: [], texts: [], bubbles: [], jump: 0, snip: 0, over: false }; for (let i = 0; i < 6; i++) addFish(true); addCrab(); st.crabs = 1; }
     function addFish(anywhere) {
       const r = Math.random();
       const type = r < .06 ? 'gold' : r < .2 ? 'boot' : r < .45 ? 'big' : 'small';
@@ -1280,11 +1531,12 @@
       if (st.fish >= 10) ctx.award('fish', '🎣', 'Master Angler');
       score > 0 ? sfx.win() : sfx.lose();
       const r = api.finish(score, st.coins);
-      api.overScreen(stage, { title: st.worms <= 0 ? 'Out of worms!' : "Time's up!", lines: [`You caught <b>${st.fish}</b> fish! ${st.fish >= 10 ? '🎣 Master Angler!' : ''}`, `Score: <b>${score}</b> (best ${r.best})`], coins: st.coins, newBest: r.newBest, again: () => { reset(); running = true; } });
+      api.overScreen(stage, { title: st.worms <= 0 ? 'Out of worms!' : "Time's up!", lines: [`You caught <b>${st.fish}</b> fish! ${st.fish >= 10 ? '<b>★ Master Angler! ★</b>' : ''}`, `Score: <b>${score}</b> (best ${r.best})`], coins: st.coins, newBest: r.newBest, again: () => { reset(); running = true; } });
     }
     ctx.raf((dt, now) => {
       if (running && !st.over) {
         st.t -= dt; if (st.t <= 0) { st.t = 0; end(); }
+        if (st.crabs < 2 && st.t < TIME - 25) { addCrab(); st.crabs = 2; } // second crab only after a gentle start
         st.spawn -= dt; if (st.spawn <= 0) { st.spawn = rnd(0.7, 1.4); if (st.ents.filter(e => e.type !== 'crab').length < 9) addFish(); }
         if (st.snip > 0) { st.snip -= dt; if (st.snip <= 0) { st.mode = 'idle'; st.hookY = TOP; } }
         else if (st.mode === 'drop') { st.hookY += 210 * dt; if (st.hookY >= 388) { st.hookY = 388; st.mode = 'reel'; } }
@@ -1306,7 +1558,8 @@
           e.x += e.vx * dt; e.wob += dt * 5;
           if (e.type === 'crab') { if (e.x < 20 || e.x > 620) e.vx *= -1; }
           else if (e.x < -50 || e.x > 690) { st.ents.splice(i, 1); continue; }
-          if (st.mode === 'drop' && !st.caught && st.snip <= 0 && Math.abs(e.x - HX) < e.T.w / 2 + 4 && Math.abs(e.y - (st.hookY + 6)) < 16) {
+          const reach = e.T.crab ? [e.T.w / 2, 12] : [e.T.w / 2 + 12, 22]; // generous for fish, stingy for crabs
+          if (st.mode === 'drop' && !st.caught && st.snip <= 0 && Math.abs(e.x - HX) < reach[0] && Math.abs(e.y - (st.hookY + 6)) < reach[1]) {
             if (e.T.crab) {
               st.worms--; st.snip = 0.7; st.mode = 'snip'; sfx.hit(); sfx.tone(1500, 0.08, { type: 'square', vol: .1, delay: .05 });
               st.texts.push({ x: HX, y: st.hookY - 20, t: 'SNIP! -1 worm', life: 1.2, c: '#ff6b6b' }); burst(HX, st.hookY, 10, '#ff6b6b');
@@ -1365,16 +1618,16 @@
       for (const t of st.texts) { g.globalAlpha = Math.min(1, t.life * 2); outlineText(g, t.t, t.x, t.y, 20, t.c); }
       g.globalAlpha = 1;
       // HUD
-      g.fillStyle = 'rgba(12,44,85,.8)'; roundRect(g, 8, 8, 196, 34, 10); g.fill();
-      emo(g, '🪙', 26, 25, 18); outlineText(g, String(st.coins), 42, 26, 18, '#ffd43b', '#0c2c55', 'left'); emo(g, '🐟', 110, 25, 18); outlineText(g, String(st.fish), 126, 26, 18, '#fff', '#0c2c55', 'left');
-      g.fillStyle = 'rgba(12,44,85,.8)'; roundRect(g, 448, 8, 184, 34, 10); g.fill();
-      emo(g, '⏱️', 466, 25, 16); outlineText(g, String(Math.ceil(st.t)), 480, 26, 18, st.t < 10 ? '#ff8f8f' : '#fff', '#0c2c55', 'left');
+      hudBox(g, 8, 8, 196, 34, '#000066');
+      emo(g, '🪙', 26, 25, 18); outlineText(g, String(st.coins), 42, 26, 18, '#ffcc00', '#000', 'left'); emo(g, '🐟', 110, 25, 18); outlineText(g, String(st.fish), 126, 26, 18, '#fff', '#000', 'left');
+      hudBox(g, 448, 8, 184, 34, '#000066');
+      emo(g, '⏱️', 466, 25, 16); outlineText(g, String(Math.ceil(st.t)), 480, 26, 18, st.t < 10 ? '#ff6666' : '#fff', '#000', 'left');
       for (let i = 0; i < 3; i++) { g.globalAlpha = i < st.worms ? 1 : .25; emo(g, '🪱', 556 + i * 24, 25, 20); }
       g.globalAlpha = 1;
-      if (running && st.mode === 'idle' && !st.caught && st.t > TIME - 6) outlineText(g, 'TAP to drop your line!', 320, 160, 22, '#fff', '#0c2c55');
+      if (running && st.mode === 'idle' && !st.caught && st.t > TIME - 6) outlineText(g, 'TAP to drop your line!', 320, 160, 22, '#ffcc00', '#000');
     }
     reset();
-    titleScreen(stage, ctx, { title: '🎣 Ice Fishing', cls: 'dark', art: waddlerSVG(api.me.color, api.worn), how: '<b>Tap</b> to drop your line. <b>Tap again</b> to reel in early.<br>🐟 = 1 coin, 🐠 = 2, golden fish = 6! Skip the 👢, and keep away from 🦀 crabs — they snip your line!', start: () => { reset(); running = true; } });
+    titleScreen(stage, ctx, { title: 'Ice Fishing', cls: 'dark', art: waddlerSVG(api.me.color, api.worn), how: '<b>Tap</b> to drop your line. <b>Tap again</b> to reel in early.<br>🐟 = 1 coin, 🐠 = 2, golden fish = 6! Skip the 👢, and keep away from 🦀 crabs — they snip your line!', start: () => { reset(); running = true; } });
     draw(0);
   }
 
@@ -1395,14 +1648,14 @@
     stage.classList.add('sbg-snowball');
     const sfx = ctx.sfx;
     const root = document.createElement('div'); root.className = 'sb-cr';
-    root.innerHTML = `<div class="sb-crwall"><div class="sb-crwin"></div><div class="sb-crwin r"></div><div class="sb-crsign">☕ COCOA CAFÉ ☕</div></div>
-      <div class="sb-crhud"><span class="sb-crt">⏱ 75</span><span class="sb-crc">${coinSVG} 0</span><span class="sb-crs">Served: 0</span><span class="sb-crh">❤️❤️❤️</span></div>
+    root.innerHTML = `<div class="sb-crwall"><div class="sb-crwin"></div><div class="sb-crwin r"></div><div class="sb-crsign">COCOA CAFÉ</div></div>
+      <div class="sb-crhud"><span class="sb-crt">TIME 75</span><span class="sb-crc">${coinSVG} 0</span><span class="sb-crs">Served: 0</span><span class="sb-crh"></span></div>
       <div class="sb-seats">${[0, 1, 2, 3].map(i => `<div class="sb-seat" data-s="${i}"></div>`).join('')}</div>
       <div class="sb-counter"></div>
       <div class="sb-station">
         <div class="sb-crtray"><div class="sb-traymug"></div><small>Your Tray</small></div>
         <div class="sb-ingr"><button class="sb-ing" data-k="cocoa">${mugSVG({})}<small>Cocoa</small></button>${TOPS.map(([k, n]) => `<button class="sb-ing" data-k="${k}">${mugSVG({ cocoa: false, [k]: true }).replace('viewBox="0 0 64 62"', 'viewBox="' + (k === 'cookie' ? '38 36 28 28' : k === 'marsh' ? '12 9 38 18' : k === 'sprink' ? '12 14 38 12' : '8 2 44 24') + '"')}<small>${n}</small></button>`).join('')}</div>
-        <button class="sb-trash">🗑️<small>Trash</small></button>
+        <button class="sb-trash">${ic('trash', 34)}<small>Trash</small></button>
       </div>`;
     stage.appendChild(root);
     const seatsEl = [...root.querySelectorAll('.sb-seat')], trayEl = root.querySelector('.sb-traymug');
@@ -1414,14 +1667,14 @@
       seatsEl.forEach(s => s.innerHTML = ''); paintTray(); paintHud();
     }
     function paintTray() { trayEl.innerHTML = st.tray ? mugSVG(st.tray) : '<span class="sb-crempty">empty</span>'; trayEl.classList.remove('pop'); void trayEl.offsetWidth; trayEl.classList.add('pop'); }
-    function paintHud() { hudT.textContent = '⏱ ' + Math.ceil(st.t); hudC.innerHTML = coinSVG + ' ' + st.coins; hudS.textContent = 'Served: ' + st.served; hudH.textContent = '❤️'.repeat(st.hearts) + '🖤'.repeat(3 - st.hearts); }
+    function paintHud() { hudT.textContent = 'TIME ' + Math.ceil(st.t); hudC.innerHTML = coinSVG + ' ' + st.coins; hudS.textContent = 'Served: ' + st.served; hudH.innerHTML = '<b>' + '&hearts;'.repeat(st.hearts) + '</b><i>' + '&hearts;'.repeat(3 - st.hearts) + '</i>'; }
     function newCustomer(i) {
       const n = pick(NPCS);
       const prog = 1 - st.t / DUR;
       const k = Math.min(3, Math.floor(Math.random() * (1.6 + prog * 2.6)));
       const order = { cocoa: true };
       TOPS.map(t => t[0]).sort(() => Math.random() - .5).slice(0, k).forEach(t => order[t] = true);
-      const pat = 17 - prog * 6;
+      const pat = 24 - prog * 13; // very patient early customers
       const c = { n, order, pat, max: pat, leaving: false };
       st.seats[i] = c;
       seatsEl[i].innerHTML = `<div class="sb-cust in"><div class="sb-order">${mugSVG(order)}<div class="sb-patw"><div></div></div></div><div class="sb-cw">${waddlerSVG(n.color, n.worn)}</div><div class="sb-cname">${esc(n.name)}</div></div>`;
@@ -1472,7 +1725,7 @@
       if (st.served >= 12) ctx.award('cocoa', '☕', 'Cocoa Champion');
       st.hearts > 0 ? sfx.win() : sfx.lose();
       const r = api.finish(st.coins, st.coins);
-      api.overScreen(stage, { title: st.hearts > 0 ? 'Shift Over!' : 'The customers revolted!', lines: [`You served <b>${st.served}</b> cup${st.served === 1 ? "" : "s"} of cocoa! ${st.served >= 12 ? '☕ Cocoa Champion!' : ''}`, `Tips: <b>${st.coins}</b> (best ${r.best})`], coins: st.coins, newBest: r.newBest, again: () => { reset(); running = true; } });
+      api.overScreen(stage, { title: st.hearts > 0 ? 'Shift Over!' : 'The customers revolted!', lines: [`You served <b>${st.served}</b> cup${st.served === 1 ? "" : "s"} of cocoa! ${st.served >= 12 ? '<b>★ Cocoa Champion! ★</b>' : ''}`, `Tips: <b>${st.coins}</b> (best ${r.best})`], coins: st.coins, newBest: r.newBest, again: () => { reset(); running = true; } });
     }
     let hudAcc = 0;
     ctx.raf(dt => {
@@ -1481,7 +1734,8 @@
       if (st.t <= 0) { st.t = 0; paintHud(); end(); return; }
       st.spawn -= dt;
       const free = st.seats.map((c, i) => c ? -1 : i).filter(i => i >= 0);
-      if (st.spawn <= 0 && free.length) { newCustomer(pick(free)); st.spawn = rnd(2.2, 4) - (1 - st.t / DUR) * 1.2; }
+      const prog = 1 - st.t / DUR, busySeats = 4 - free.length;
+      if (st.spawn <= 0 && free.length && (prog > 0.3 || busySeats < 2)) { newCustomer(pick(free)); st.spawn = rnd(3.2, 4.6) - prog * 2.2; }
       st.seats.forEach((c, i) => {
         if (!c || c.leaving) return;
         c.pat -= dt;
@@ -1493,7 +1747,7 @@
       if (hudAcc > 0.25) { hudAcc = 0; paintHud(); }
     });
     reset();
-    titleScreen(stage, ctx, { title: '☕ Cocoa Rush', cls: 'cocoa', art: mugSVG({ cocoa: true, whip: true, marsh: true, sprink: true, cookie: true }), how: 'Waddlers want cocoa, FAST!<br>Tap <b>Cocoa</b>, add the <b>toppings</b> they want, then <b>tap the customer</b>. Don\'t let 3 walk out!', start: () => { reset(); running = true; } });
+    titleScreen(stage, ctx, { title: 'Cocoa Rush', cls: 'cocoa', art: mugSVG({ cocoa: true, whip: true, marsh: true, sprink: true, cookie: true }), how: 'Waddlers want cocoa, FAST!<br>Tap <b>Cocoa</b>, add the <b>toppings</b> they want, then <b>tap the customer</b>. Don\'t let 3 walk out!', start: () => { reset(); running = true; } });
   }
 
   /* ================= REGISTER ================= */
@@ -1507,6 +1761,6 @@
     keywords: 'snow,penguin,waddler,virtual world,sled,sledding,fishing,cocoa,igloo,hats,chat,friends,games,winter,snowball',
     width: 800,
     stickerCount: 8,
-    pages: { '/': homePage, '/play': playPage, '/news': newsPage, '/games/*': gamePage }
+    pages: { '/': homePage, '/play': playPage, '/news': newsPage, '/games/*': gamePage, '/blog': blogPage, '/parents': parentsPage, '/membership': memberPage, '/sitemap': sitemapPage }
   });
 })();
