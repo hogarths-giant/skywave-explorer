@@ -1,0 +1,299 @@
+/* ToonZilla.com — all rules scoped under .site-toonzilla */
+.site-toonzilla.page { font-family: 'Fredoka', 'Trebuchet MS', sans-serif; color: #fff;
+  background: repeating-conic-gradient(#161616 0 25%, #222 0 50%) 0 0 / 48px 48px; }
+.site-toonzilla button { font-family: inherit; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.site-toonzilla a { cursor: pointer; }
+.site-toonzilla svg { display: block; }
+
+/* ---------- header ---------- */
+.site-toonzilla .tz-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 5px 10px; height: 58px; box-sizing: border-box;
+  background: repeating-conic-gradient(#000 0 25%, #fff 0 50%) 0 0 / 28px 28px; border-bottom: 4px solid #5fd13b; box-shadow: 0 4px 0 #ff3cac; position: relative; z-index: 2; }
+.site-toonzilla .tz-logo { display: flex; align-items: center; background: #111; border: 3px solid #5fd13b; border-radius: 14px; padding: 0 12px 0 2px; height: 46px; transform: rotate(-2deg); cursor: pointer; box-shadow: 3px 3px 0 #ff3cac; }
+.site-toonzilla .tz-lz { width: 52px; height: 52px; margin-top: -10px; animation: tz-bob 1.6s ease-in-out infinite; }
+.site-toonzilla .tz-lz svg { width: 100%; height: 100%; }
+.site-toonzilla .tz-word { font: 30px 'Luckiest Guy', Impact, sans-serif; color: #fff; letter-spacing: 1px; line-height: 1; padding-top: 5px; text-shadow: 2px 2px 0 #ff3cac; }
+.site-toonzilla .tz-word b { color: #5fd13b; font-weight: normal; }
+.site-toonzilla .tz-word i { font-style: normal; font-size: 13px; color: #ffe600; text-shadow: none; }
+.site-toonzilla .tz-nav { display: flex; gap: 4px; }
+.site-toonzilla .tz-nav a { display: flex; flex-direction: column; align-items: center; justify-content: center; min-width: 66px; height: 42px; padding: 0 6px; box-sizing: border-box;
+  background: #111; color: #fff; border: 2px solid #fff; border-radius: 10px; font: 13px 'Luckiest Guy', Impact, sans-serif; letter-spacing: .5px; line-height: 1.1; box-shadow: 2px 2px 0 #5fd13b; }
+.site-toonzilla .tz-nav a span { font-size: 15px; }
+.site-toonzilla .tz-nav a.on { background: #5fd13b; color: #111; border-color: #111; box-shadow: 2px 2px 0 #ff3cac; }
+.site-toonzilla .tz-nav a:active { transform: translateY(2px); }
+@keyframes tz-bob { 50% { transform: translateY(-3px) rotate(3deg); } }
+
+.site-toonzilla .tz-body { padding: 8px 10px 10px; }
+
+/* ---------- buttons ---------- */
+.site-toonzilla .tz-btn { font: 16px 'Luckiest Guy', Impact, sans-serif; letter-spacing: .5px; padding: 8px 16px 6px; background: #ffe600; color: #111; border: 3px solid #111; border-radius: 12px; box-shadow: 0 4px 0 #111; }
+.site-toonzilla .tz-btn:active { transform: translateY(3px); box-shadow: 0 1px 0 #111; }
+.site-toonzilla .tz-btn.alt { background: #ff3cac; color: #fff; }
+.site-toonzilla .tz-btn.sm { font-size: 13px; padding: 7px 10px 5px; }
+.site-toonzilla .tz-btn.off { background: #888; color: #ddd; display: inline-block; box-shadow: none; }
+
+/* ---------- schedule strip ---------- */
+.site-toonzilla .tz-sched { display: flex; gap: 4px; height: 44px; margin-bottom: 8px; }
+.site-toonzilla .tz-schl { flex: 0 0 82px; background: #ff3cac; color: #fff; border: 3px solid #111; border-radius: 10px; white-space: nowrap; font: 14px 'Luckiest Guy'; line-height: 1.1; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; cursor: pointer; box-shadow: 2px 2px 0 #ffe600; }
+.site-toonzilla .tz-schl b { color: #ffe600; font-weight: normal; }
+.site-toonzilla .tz-slot2 { flex: 1; min-width: 0; background: var(--c1); border: 3px solid var(--c2); border-radius: 10px; padding: 2px 6px; display: flex; flex-direction: column; justify-content: center; cursor: pointer; overflow: hidden; }
+.site-toonzilla .tz-slot2 small { font: 15px 'VT323', monospace; color: var(--c2); line-height: 1; }
+.site-toonzilla .tz-slot2 span { font-weight: 700; font-size: 12px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.site-toonzilla .tz-slot2.now { background: var(--c2); border-color: #fff; color: #111; box-shadow: 0 0 12px var(--c2), 0 0 0 2px #111 inset; transform: scale(1.05); z-index: 1; }
+.site-toonzilla .tz-slot2.now small { color: #111; }
+.site-toonzilla .tz-slot2.now small b { color: #e8262b; font: 15px 'VT323'; }
+
+/* ---------- home ---------- */
+.site-toonzilla .tz-row1 { display: flex; gap: 8px; height: 206px; }
+.site-toonzilla .tz-car { flex: 0 0 500px; position: relative; overflow: hidden; border: 4px solid #111; border-radius: 16px; box-shadow: 0 0 0 3px #fff, 5px 5px 0 3px #ff3cac; touch-action: pan-y; }
+.site-toonzilla .tz-track { display: flex; height: 100%; transition: transform .5s cubic-bezier(.5, 1.6, .4, 1); }
+.site-toonzilla .tz-slide { flex: 0 0 100%; display: flex; align-items: center; box-sizing: border-box; padding: 0 44px 0 34px;
+  background: repeating-conic-gradient(from 0deg at 24% 60%, rgba(255,255,255,.1) 0 10deg, transparent 10deg 20deg), var(--c1); }
+.site-toonzilla .tz-sart { flex: 0 0 160px; height: 160px; animation: tz-bob 2s ease-in-out infinite; filter: drop-shadow(4px 4px 0 rgba(0,0,0,.4)); }
+.site-toonzilla .tz-sart svg, .site-toonzilla .tz-tart svg { width: 100%; height: 100%; }
+.site-toonzilla .tz-stxt { padding-left: 8px; }
+.site-toonzilla .tz-stxt em { display: inline-block; font: 13px 'Luckiest Guy'; font-style: normal; background: var(--c2); color: #111; padding: 3px 8px 1px; border: 2px solid #111; transform: rotate(-4deg); }
+.site-toonzilla .tz-stxt h2 { margin: 4px 0 2px; font: 30px 'Luckiest Guy'; line-height: 1; color: var(--c2); text-shadow: 3px 3px 0 #000, -1px -1px 0 #000; font-weight: normal; }
+.site-toonzilla .tz-stxt p { margin: 0 0 8px; font-size: 13px; line-height: 1.3; text-shadow: 1px 1px 0 #000; }
+.site-toonzilla .tz-arr { position: absolute; top: 50%; margin-top: -20px; width: 36px; height: 40px; border-radius: 10px; border: 2px solid #fff; background: rgba(0,0,0,.55); color: #fff; font-size: 16px; }
+.site-toonzilla .tz-arr.l { left: 2px; } .site-toonzilla .tz-arr.r { right: 2px; }
+.site-toonzilla .tz-dots { position: absolute; bottom: 6px; right: 14px; display: flex; gap: 5px; }
+.site-toonzilla .tz-dots i { width: 12px; height: 12px; border-radius: 50%; background: rgba(255,255,255,.4); border: 2px solid #111; cursor: pointer; }
+.site-toonzilla .tz-dots i.on { background: #ffe600; }
+
+.site-toonzilla .tz-side { flex: 1; display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.site-toonzilla .tz-zbox { display: flex; align-items: center; gap: 4px; height: 66px; }
+.site-toonzilla .tz-bub { flex: 1; position: relative; background: #fff; color: #111; border: 3px solid #111; border-radius: 14px; padding: 5px 9px; font: 700 12px 'Comic Neue', 'Fredoka', sans-serif; line-height: 1.2; }
+.site-toonzilla .tz-bub::after { content: ''; position: absolute; right: -12px; top: 50%; margin-top: -8px; border: 8px solid transparent; border-left: 12px solid #111; }
+.site-toonzilla .tz-mascot { flex: 0 0 72px; height: 72px; cursor: pointer; touch-action: manipulation; }
+.site-toonzilla .tz-mascot svg { width: 100%; height: 100%; }
+.site-toonzilla .tz-mascot.wig { animation: tz-wig .5s; }
+@keyframes tz-wig { 20% { transform: rotate(-14deg) scale(1.15); } 45% { transform: rotate(12deg) scale(.95); } 70% { transform: rotate(-6deg) scale(1.05); } }
+.site-toonzilla .tz-poll { flex: 1; background: #111; border: 3px solid #ff3cac; border-radius: 14px; padding: 4px 8px 6px; box-shadow: 3px 3px 0 #5fd13b; text-align: center; }
+.site-toonzilla .tz-poll h3 { margin: 0 0 3px; font: 17px 'Luckiest Guy'; font-weight: normal; color: #ffe600; letter-spacing: 1px; }
+.site-toonzilla .tz-poll small { font-size: 11px; color: #aaa; }
+.site-toonzilla .tz-vs { display: flex; align-items: center; gap: 4px; }
+.site-toonzilla .tz-vs em { font: 20px 'Luckiest Guy'; color: #ff3cac; font-style: normal; transform: rotate(-8deg); }
+.site-toonzilla .tz-vbtn { flex: 1; background: #fff; border: 3px solid #111; border-radius: 12px; padding: 3px; color: #111; box-shadow: 0 3px 0 #ffe600; }
+.site-toonzilla .tz-vbtn:active { transform: translateY(2px); }
+.site-toonzilla .tz-vbtn span svg { width: 58px; height: 58px; margin: 0 auto; }
+.site-toonzilla .tz-vbtn b { display: block; font-size: 11px; line-height: 1.1; }
+.site-toonzilla .tz-res { display: flex; flex-direction: column; gap: 4px; }
+.site-toonzilla .tz-rrow { display: flex; align-items: center; gap: 6px; text-align: left; }
+.site-toonzilla .tz-rart svg { width: 40px; height: 40px; background: #fff; border-radius: 8px; border: 2px solid #555; }
+.site-toonzilla .tz-rbar { flex: 1; } .site-toonzilla .tz-rbar b { font-size: 11px; }
+.site-toonzilla .tz-rbar div { height: 12px; background: #333; border-radius: 6px; overflow: hidden; border: 1px solid #666; }
+.site-toonzilla .tz-rbar i { display: block; height: 100%; background: linear-gradient(90deg, #5fd13b, #ffe600); animation: tz-grow .8s ease-out; }
+.site-toonzilla .tz-rrow.me .tz-rbar i { background: linear-gradient(90deg, #ff3cac, #ffe600); }
+.site-toonzilla .tz-rrow em { font: 15px 'Luckiest Guy'; font-style: normal; color: #ffe600; width: 40px; text-align: right; }
+@keyframes tz-grow { from { width: 0; } }
+.site-toonzilla .tz-next { display: inline-block; margin-top: 4px; font-size: 12px; color: #5fd13b; text-decoration: underline; padding: 4px; }
+
+.site-toonzilla .tz-h { margin: 12px 0 6px; text-align: center; font: 22px 'Luckiest Guy'; font-weight: normal; color: #ffe600; letter-spacing: 2px; text-shadow: 3px 3px 0 #ff3cac; }
+.site-toonzilla .tz-tiles { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; }
+.site-toonzilla .tz-tile { background: repeating-linear-gradient(45deg, rgba(255,255,255,.07) 0 10px, transparent 10px 20px), var(--c1); border: 3px solid #111; outline: 3px solid var(--c2); outline-offset: -7px; border-radius: 14px; padding: 8px 6px 8px; text-align: center; cursor: pointer; transition: transform .15s; }
+.site-toonzilla .tz-tile:active { transform: scale(1.05) rotate(-2deg); }
+.site-toonzilla .tz-tart { width: 92px; height: 92px; margin: 0 auto; }
+.site-toonzilla .tz-tile b { display: block; font: 15px 'Luckiest Guy'; font-weight: normal; color: var(--c2); text-shadow: 2px 2px 0 #000; line-height: 1.05; margin-top: 2px; }
+.site-toonzilla .tz-tile small { font: 15px 'VT323'; color: #fff; }
+.site-toonzilla .tz-row3 { display: flex; gap: 8px; margin-top: 10px; }
+.site-toonzilla .tz-news { flex: 1; background: #fff; color: #111; border: 3px solid #111; border-radius: 12px; padding: 6px 10px; box-shadow: 3px 3px 0 #ffe600; }
+.site-toonzilla .tz-news h3 { margin: 0; font: 16px 'Luckiest Guy'; font-weight: normal; color: #e8262b; }
+.site-toonzilla .tz-news ul { margin: 4px 0 0; padding-left: 16px; font: 13px 'Comic Neue', 'Fredoka'; font-weight: 700; }
+.site-toonzilla .tz-news b { color: #2a6bff; }
+.site-toonzilla .tz-promo { flex: 0 0 140px; background: #5fd13b; color: #111; border: 3px solid #111; border-radius: 12px; display: flex; flex-direction: column; align-items: center; justify-content: center; cursor: pointer; box-shadow: 3px 3px 0 #ff3cac; transform: rotate(1.5deg); }
+.site-toonzilla .tz-promo.p2 { background: #ffe600; transform: rotate(-1.5deg); }
+.site-toonzilla .tz-promo span { font-size: 30px; }
+.site-toonzilla .tz-promo b { font: 17px 'Luckiest Guy'; font-weight: normal; }
+.site-toonzilla .tz-promo small { font-size: 11px; }
+
+/* ---------- footer ---------- */
+.site-toonzilla .tz-foot { background: #000; border-top: 4px solid #5fd13b; padding: 4px 10px 8px; text-align: center; font-size: 11px; color: #ccc; }
+.site-toonzilla .tz-foot marquee { font: 15px 'Luckiest Guy'; color: #5fd13b; letter-spacing: 1px; margin-bottom: 3px; }
+.site-toonzilla .tz-foot a { color: #ffe600; text-decoration: underline; }
+.site-toonzilla .tz-best { margin-top: 4px; font: 10px Verdana, sans-serif; color: #888; }
+.site-toonzilla .tz-best span { border: 1px solid #888; padding: 0 4px; }
+
+/* ---------- headings ---------- */
+.site-toonzilla .tz-ph { margin: 2px 0 8px; font: 28px 'Luckiest Guy'; font-weight: normal; color: #5fd13b; text-shadow: 3px 3px 0 #000, 0 0 12px rgba(95,209,59,.5); letter-spacing: 1px; }
+.site-toonzilla .tz-ph small { font: 13px 'Fredoka'; color: #fff; text-shadow: none; margin-left: 8px; letter-spacing: 0; }
+.site-toonzilla .tz-h2 { margin: 10px 0 6px; font: 19px 'Luckiest Guy'; font-weight: normal; color: #ffe600; }
+.site-toonzilla .tz-h2 small { font: 12px 'Fredoka'; color: #ccc; }
+.site-toonzilla .tz-note { font-size: 11px; color: #aaa; text-align: center; margin: 10px 0 0; }
+
+/* ---------- schedule page ---------- */
+.site-toonzilla .tz-guide { display: grid; grid-template-columns: repeat(6, 1fr); gap: 4px; }
+.site-toonzilla .tz-gcell { background: var(--c1); border: 2px solid var(--c2); border-radius: 8px; padding: 3px 6px; min-height: 40px; cursor: pointer; position: relative; }
+.site-toonzilla .tz-gcell small { display: block; font: 15px 'VT323'; color: var(--c2); line-height: 1; }
+.site-toonzilla .tz-gcell b { font-size: 11px; }
+.site-toonzilla .tz-gcell.now { background: var(--c2); color: #111; border-color: #fff; box-shadow: 0 0 10px var(--c2); }
+.site-toonzilla .tz-gcell.now small { color: #111; }
+.site-toonzilla .tz-gcell em { position: absolute; right: 4px; top: 2px; font: 12px 'Luckiest Guy'; font-style: normal; color: #e8262b; }
+
+/* ---------- arcade ---------- */
+.site-toonzilla .tz-arc-h { text-align: center; font: 38px 'Luckiest Guy'; color: #fff; letter-spacing: 3px; text-shadow: 0 0 6px #ff3cac, 0 0 16px #ff3cac, 3px 3px 0 #000; line-height: 1; margin: 2px 0 8px; }
+.site-toonzilla .tz-arc-h span { font-size: 28px; }
+.site-toonzilla .tz-arc-h small { display: block; font: 10px 'Press Start 2P'; color: #5fd13b; letter-spacing: 1px; text-shadow: 0 0 6px #5fd13b; margin-top: 6px; }
+.site-toonzilla .tz-cabs { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+.site-toonzilla .tz-cab { background: linear-gradient(#2a2a2a, #000); border: 4px solid var(--c2); border-radius: 18px 18px 6px 6px; padding: 6px; text-align: center; cursor: pointer; box-shadow: 0 0 14px var(--c2); transition: transform .15s; }
+.site-toonzilla .tz-cab:active { transform: scale(1.03); }
+.site-toonzilla .tz-marq { font: 16px 'Luckiest Guy'; background: var(--c2); color: #111; border-radius: 10px; padding: 5px 2px 3px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.site-toonzilla .tz-scr { margin: 6px 0; height: 104px; background: repeating-linear-gradient(rgba(0,0,0,.15) 0 2px, transparent 2px 4px), var(--c1); border: 4px solid #444; border-radius: 12px; box-shadow: inset 0 0 18px rgba(0,0,0,.8); }
+.site-toonzilla .tz-scr svg { width: 100px; height: 100px; margin: 2px auto 0; animation: tz-bob 1.8s ease-in-out infinite; }
+.site-toonzilla .tz-cab p { font-size: 11px; color: #ddd; line-height: 1.25; margin: 0 0 6px; min-height: 42px; }
+.site-toonzilla .tz-hi { font: 8px 'Press Start 2P'; color: #ffe600; margin-bottom: 8px; }
+.site-toonzilla .tz-soon { display: flex; align-items: center; gap: 10px; margin-top: 12px; background: #14204a; border: 3px dashed #ff8a1f; border-radius: 14px; padding: 6px 12px; font-size: 13px; }
+.site-toonzilla .tz-soon b { color: #ff8a1f; font: 16px 'Luckiest Guy'; font-weight: normal; }
+.site-toonzilla .tz-soart svg { width: 64px; height: 64px; }
+
+/* ---------- game page ---------- */
+.site-toonzilla .tz-gp { display: flex; gap: 8px; align-items: flex-start; }
+.site-toonzilla .tz-gside { flex: 0 0 132px; box-sizing: border-box; background: var(--c1); border: 3px solid var(--c2); border-radius: 14px; padding: 6px; text-align: center; display: flex; flex-direction: column; gap: 6px; }
+.site-toonzilla .tz-gsart svg { width: 84px; height: 84px; margin: 0 auto; }
+.site-toonzilla .tz-gside h2 { margin: 0; font: 16px 'Luckiest Guy'; font-weight: normal; color: var(--c2); text-shadow: 2px 2px 0 #000; line-height: 1.05; }
+.site-toonzilla .tz-gside p { margin: 0; font-size: 11px; line-height: 1.25; }
+.site-toonzilla .tz-gbest { font: 7px 'Press Start 2P'; line-height: 1.6; color: #ccc; }
+.site-toonzilla .tz-gbest b { color: #ffe600; font-weight: normal; }
+.site-toonzilla .tz-gmain { flex: 0 0 640px; }
+.site-toonzilla .tz-more { text-align: center; margin-top: 6px; font-size: 13px; }
+.site-toonzilla .tz-more a { color: #ffe600; text-decoration: underline; }
+
+/* ---------- in-game overlay (inside 640x400 stage) ---------- */
+.site-toonzilla .tz-cv { display: block; width: 100%; height: 100%; touch-action: none; }
+.site-toonzilla.tz-stage .tz-ov { position: absolute; inset: 0; display: none; align-items: center; justify-content: center; background: rgba(0,0,0,.35); font-family: 'Fredoka', sans-serif; color: #fff; }
+.site-toonzilla.tz-stage .tz-ov.on { display: flex; }
+.site-toonzilla.tz-stage .tz-ov.dim { background: rgba(0,0,0,.6); }
+.site-toonzilla.tz-stage .tz-panel { display: flex; gap: 16px; background: rgba(10,10,24,.9); border: 4px solid var(--ac); border-radius: 18px; padding: 14px 16px; width: 590px; box-sizing: border-box; box-shadow: 0 0 0 4px #111, 0 0 30px var(--ac); animation: tz-in .35s cubic-bezier(.4, 1.6, .5, 1); }
+@keyframes tz-in { from { transform: scale(.6); opacity: 0; } }
+.site-toonzilla.tz-stage .tz-pl { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: 10px; min-width: 0; }
+.site-toonzilla.tz-stage .tz-gt { font: 38px 'Luckiest Guy', Impact, sans-serif; color: var(--ac); text-shadow: 3px 3px 0 #000, -2px -2px 0 #000, 2px -2px 0 #000, -2px 2px 0 #000; line-height: 1; letter-spacing: 1px; }
+.site-toonzilla.tz-stage .tz-help { font-size: 15px; line-height: 1.4; color: #eee; }
+.site-toonzilla.tz-stage .tz-help b { color: #fff; }
+.site-toonzilla.tz-stage .tz-help .y { color: #ffd23f; } .tz-stage .tz-help .c { color: #38f2ff; } .tz-stage .tz-help .o { color: #ff9a1f; }
+.site-toonzilla.tz-stage .tz-help .p { color: #ff6fb5; } .tz-stage .tz-help .r { color: #ff3b3b; } .tz-stage .tz-help .g { color: #7cff4f; }
+.site-toonzilla.tz-stage .tz-big { font: 26px 'Luckiest Guy', Impact, sans-serif; padding: 10px 28px 6px; background: var(--ac); color: #111; border: 4px solid #fff; border-radius: 16px; box-shadow: 0 5px 0 #000; cursor: pointer; letter-spacing: 1px; }
+.site-toonzilla.tz-stage .tz-go { animation: pulse 1s ease-in-out infinite; }
+.site-toonzilla.tz-stage .tz-big:active { transform: translateY(4px); box-shadow: 0 1px 0 #000; }
+.site-toonzilla.tz-stage .tz-alt { background: #fff; font-size: 20px; padding: 10px 16px 6px; }
+.site-toonzilla.tz-stage .tz-pr { flex: 0 0 196px; background: #000; border: 3px solid #333; border-radius: 12px; padding: 10px 8px; box-sizing: border-box; align-self: center; }
+.site-toonzilla.tz-stage .tz-hst { font: 10px 'Press Start 2P'; color: var(--ac); text-align: center; margin-bottom: 8px; }
+.site-toonzilla.tz-stage table.tz-hs { width: 100%; font: 11px 'Press Start 2P'; border-collapse: collapse; color: #fff; }
+.site-toonzilla.tz-stage .tz-hs td { padding: 5px 2px; }
+.site-toonzilla.tz-stage .tz-hs td:last-child { text-align: right; }
+.site-toonzilla.tz-stage .tz-hs tr:nth-child(1) { color: #ffe600; }
+.site-toonzilla.tz-stage .tz-hs tr.me { color: #5fd13b; animation: blink 0.5s steps(2) infinite alternate; }
+.site-toonzilla.tz-stage .tz-score { font: 15px 'Press Start 2P'; }
+.site-toonzilla.tz-stage .tz-score b { color: var(--ac); font-weight: normal; }
+.site-toonzilla.tz-stage .tz-entry { display: flex; flex-direction: column; align-items: center; gap: 8px; }
+.site-toonzilla.tz-stage .tz-new { font: 10px 'Press Start 2P'; color: #ffe600; line-height: 1.5; }
+.site-toonzilla.tz-stage .tz-ini { display: flex; gap: 8px; align-items: center; }
+.site-toonzilla.tz-stage .tz-slot { display: flex; flex-direction: column; align-items: center; gap: 3px; }
+.site-toonzilla.tz-stage .tz-slot button { width: 54px; height: 40px; font-size: 18px; background: #333; color: #fff; border: 2px solid #888; border-radius: 10px; cursor: pointer; }
+.site-toonzilla.tz-stage .tz-slot button:active { background: var(--ac); color: #111; }
+.site-toonzilla.tz-stage .tz-slot b { font: 28px 'Press Start 2P'; padding: 4px 6px; border-bottom: 4px solid #555; font-weight: normal; cursor: pointer; }
+.site-toonzilla.tz-stage .tz-slot b.cur { border-bottom-color: var(--ac); color: var(--ac); }
+.site-toonzilla.tz-stage .tz-ok { font-size: 22px; padding: 10px 16px 6px; margin-left: 4px; }
+.site-toonzilla.tz-stage .tz-btns { display: flex; gap: 10px; }
+.site-toonzilla.tz-stage .tz-btns .tz-big { white-space: nowrap; font-size: 22px; padding: 10px 16px 6px; }
+
+/* ---------- shows ---------- */
+.site-toonzilla .tz-slist { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.site-toonzilla .tz-scard { display: flex; gap: 8px; align-items: center; background: var(--c1); border: 3px solid var(--c2); border-radius: 14px; padding: 8px; cursor: pointer; box-shadow: 4px 4px 0 var(--c3); }
+.site-toonzilla .tz-scard:active { transform: scale(.98); }
+.site-toonzilla .tz-scart { flex: 0 0 96px; height: 96px; }
+.site-toonzilla .tz-scart svg { width: 100%; height: 100%; }
+.site-toonzilla .tz-scard h2 { margin: 0; font: 20px 'Luckiest Guy'; font-weight: normal; color: var(--c2); text-shadow: 2px 2px 0 #000; }
+.site-toonzilla .tz-scard em { font-size: 12px; color: var(--c3); font-weight: 700; }
+.site-toonzilla .tz-scard p { margin: 2px 0; font-size: 11px; line-height: 1.25; }
+.site-toonzilla .tz-scard small { font: 15px 'VT323'; color: var(--c2); }
+.site-toonzilla .tz-banner { display: flex; align-items: center; gap: 6px; padding: 6px 8px; border: 4px solid var(--c2); border-radius: 16px; box-shadow: 5px 5px 0 var(--c3);
+  background: repeating-conic-gradient(rgba(0,0,0,.12) 0 25%, transparent 0 50%) 0 0 / 30px 30px, var(--c1); }
+.site-toonzilla .tz-bart { flex: 0 0 150px; height: 150px; animation: tz-bob 2s ease-in-out infinite; }
+.site-toonzilla .tz-bart.b2 { flex-basis: 110px; height: 110px; transform: scaleX(-1); animation: none; }
+.site-toonzilla .tz-bart svg { width: 100%; height: 100%; }
+.site-toonzilla .tz-btxt { flex: 1; }
+.site-toonzilla .tz-btxt h1 { margin: 0; font: 34px 'Luckiest Guy'; font-weight: normal; color: var(--c2); text-shadow: 3px 3px 0 #000; line-height: 1; }
+.site-toonzilla .tz-btxt em { font-weight: 700; color: var(--c3); font-size: 14px; }
+.site-toonzilla .tz-btxt p { margin: 3px 0 5px; font-size: 12px; line-height: 1.3; }
+.site-toonzilla .tz-air { font-size: 12px; margin-bottom: 6px; }
+.site-toonzilla .tz-air b { color: var(--c2); }
+.site-toonzilla .tz-cols { display: flex; gap: 10px; margin-top: 10px; }
+.site-toonzilla .tz-chars, .site-toonzilla .tz-eps { flex: 1; background: #fff; color: #111; border: 3px solid #111; border-radius: 14px; padding: 0 0 6px; overflow: hidden; }
+.site-toonzilla .tz-cols h2 { margin: 0 0 4px; padding: 6px 10px 3px; font: 19px 'Luckiest Guy'; font-weight: normal; background: var(--c1); color: var(--c2); letter-spacing: 1px; }
+.site-toonzilla .tz-eps > small { display: block; padding: 0 10px; font-size: 11px; color: #666; }
+.site-toonzilla .tz-char { display: flex; gap: 8px; align-items: center; padding: 4px 10px; }
+.site-toonzilla .tz-cart { flex: 0 0 66px; height: 66px; background: var(--c1); border-radius: 50%; border: 3px solid var(--c2); overflow: hidden; }
+.site-toonzilla .tz-cart svg { width: 100%; height: 100%; }
+.site-toonzilla .tz-char b { font: 16px 'Luckiest Guy'; font-weight: normal; }
+.site-toonzilla .tz-char p { margin: 0; font: 700 12px 'Comic Neue', 'Fredoka'; line-height: 1.2; }
+.site-toonzilla .tz-ep { border-bottom: 1px dashed #bbb; margin: 0 8px; }
+.site-toonzilla .tz-eph { display: flex; align-items: center; gap: 8px; min-height: 36px; cursor: pointer; }
+.site-toonzilla .tz-eph span { font: 9px 'Press Start 2P'; background: var(--c1); color: var(--c2); padding: 4px; border-radius: 4px; }
+.site-toonzilla .tz-eph b { flex: 1; font-size: 13px; }
+.site-toonzilla .tz-eph i { font-style: normal; color: #999; transition: transform .2s; }
+.site-toonzilla .tz-ep p { display: none; margin: 0 0 6px 40px; font: 700 12px 'Comic Neue', 'Fredoka'; color: #444; }
+.site-toonzilla .tz-ep.open p { display: block; animation: tz-in .25s; }
+.site-toonzilla .tz-ep.open i { transform: rotate(180deg); }
+.site-toonzilla .tz-other { text-align: center; margin-top: 8px; font-size: 13px; }
+.site-toonzilla .tz-other a { color: #ffe600; text-decoration: underline; }
+
+/* ---------- toon maker ---------- */
+.site-toonzilla .tz-tm { display: flex; gap: 12px; }
+.site-toonzilla .tz-tml { flex: 0 0 214px; text-align: center; }
+.site-toonzilla .tz-tmprev { width: 214px; height: 214px; border: 5px solid #111; border-radius: 16px; overflow: hidden; background: #fff; box-shadow: 0 0 0 4px #ff3cac, 6px 6px 0 4px #5fd13b; box-sizing: border-box; }
+.site-toonzilla .tz-tmprev svg { width: 100%; height: 100%; }
+.site-toonzilla .tz-tmprev.boing svg { animation: tz-boing .4s; }
+@keyframes tz-boing { 30% { transform: scale(1.08, .92); } 60% { transform: scale(.95, 1.06); } }
+.site-toonzilla .tz-tmgal { display: inline-block; margin-top: 14px; color: #ffe600; text-decoration: underline; font-size: 14px; padding: 4px; }
+.site-toonzilla .tz-tmr { flex: 1; min-width: 0; }
+.site-toonzilla .tz-tmh { margin: 0 0 6px; font: 30px 'Luckiest Guy'; font-weight: normal; color: #ffe600; text-shadow: 3px 3px 0 #ff3cac; line-height: 1; }
+.site-toonzilla .tz-tmh small { font: 13px 'Fredoka'; color: #fff; text-shadow: none; margin-left: 6px; }
+.site-toonzilla .tz-tabs { display: grid; grid-template-columns: repeat(8, 1fr); gap: 4px; margin-bottom: 6px; }
+.site-toonzilla .tz-tabs button { background: #111; color: #fff; border: 2px solid #fff; border-radius: 10px; font: 12px 'Luckiest Guy'; min-height: 44px; padding: 2px 0 0; }
+.site-toonzilla .tz-tabs button span { display: block; font-size: 16px; }
+.site-toonzilla .tz-tabs button.on { background: #ff3cac; border-color: #ffe600; }
+.site-toonzilla .tz-opts { display: grid; grid-template-columns: repeat(8, 1fr); gap: 5px; background: #000; border: 3px solid #333; border-radius: 12px; padding: 6px; min-height: 92px; align-content: start; }
+.site-toonzilla .tz-opt { background: #fff; border: 3px solid #555; border-radius: 10px; padding: 2px; color: #111; }
+.site-toonzilla .tz-opt.on { border-color: #ff3cac; box-shadow: 0 0 0 3px #ffe600; }
+.site-toonzilla .tz-opt svg { width: 100%; height: auto; aspect-ratio: 1; border-radius: 6px; }
+.site-toonzilla .tz-opt small { display: block; font-size: 10px; font-weight: 700; white-space: nowrap; overflow: hidden; }
+.site-toonzilla .tz-sw { height: 44px; border: 3px solid #111; border-radius: 10px; box-shadow: inset 0 -6px 0 rgba(0,0,0,.2); }
+.site-toonzilla .tz-sw.on { box-shadow: 0 0 0 3px #fff, 0 0 0 6px #ff3cac; }
+.site-toonzilla .tz-tmfoot { display: flex; gap: 8px; align-items: center; margin-top: 10px; }
+.site-toonzilla .tz-tmfoot .clr { margin-left: auto; background: #fff; }
+
+/* ---------- gallery ---------- */
+.site-toonzilla .tz-gal { display: grid; grid-template-columns: repeat(6, 1fr); gap: 14px 12px; padding: 4px; }
+.site-toonzilla .tz-frame { background: #fff; color: #111; border: 7px solid #b8792a; outline: 2px solid #5a3510; border-radius: 4px; padding: 4px 4px 3px; text-align: center; cursor: pointer; box-shadow: 4px 5px 0 rgba(0,0,0,.5); transform: rotate(-1.5deg); }
+.site-toonzilla .tz-frame:nth-child(2n) { transform: rotate(1.5deg); }
+.site-toonzilla .tz-frame:active { transform: scale(1.05); }
+.site-toonzilla .tz-frame svg { width: 100%; height: auto; aspect-ratio: 1; }
+.site-toonzilla .tz-frame b { display: block; font: 700 12px 'Comic Neue', 'Fredoka'; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.site-toonzilla .tz-frame small { font-size: 9px; color: #888; }
+.site-toonzilla .tz-empty { display: flex; gap: 16px; align-items: center; background: #fff; color: #111; border: 4px solid #111; border-radius: 16px; padding: 12px 18px; font-size: 15px; box-shadow: 5px 5px 0 #ff3cac; }
+.site-toonzilla .tz-empty span svg { width: 110px; height: 110px; }
+.site-toonzilla .tz-empty b { font: 22px 'Luckiest Guy'; font-weight: normal; color: #e8262b; }
+.site-toonzilla .tz-empty .tz-btn { margin-top: 8px; }
+.site-toonzilla .tz-galex { display: flex; align-items: center; gap: 8px; margin-top: 14px; font-size: 13px; background: rgba(0,0,0,.5); padding: 6px 10px; border-radius: 10px; }
+.site-toonzilla .tz-galex span svg { width: 56px; height: 56px; border: 3px solid #b8792a; border-radius: 3px; }
+.site-toonzilla .tz-galex em { color: #aaa; font-size: 12px; }
+.site-toonzilla.tz-win .tz-gw { text-align: center; padding: 8px; font-family: 'Fredoka', sans-serif; }
+.site-toonzilla.tz-win .tz-gw svg { width: 190px; height: 190px; margin: 0 auto 4px; border: 3px solid #111; border-radius: 10px; display: block; }
+.site-toonzilla.tz-win .tz-gw b { display: block; font-size: 15px; margin-bottom: 6px; }
+
+/* ---------- downloads ---------- */
+.site-toonzilla .tz-wps { display: grid; grid-template-columns: repeat(6, 1fr); gap: 8px; }
+.site-toonzilla .tz-wpb { background: #111; border: 3px solid #fff; border-radius: 8px; padding: 3px; color: #fff; box-shadow: 3px 3px 0 #5fd13b; }
+.site-toonzilla .tz-wpb:active { transform: translateY(2px); }
+.site-toonzilla .tz-wpb svg { width: 100%; height: auto; aspect-ratio: 1.6; border-radius: 4px; }
+.site-toonzilla .tz-wpb small { display: block; font-size: 10px; font-weight: 700; padding-top: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.site-toonzilla .tz-icons { display: grid; grid-template-columns: repeat(12, 1fr); gap: 6px; }
+.site-toonzilla .tz-ic { padding: 0; border: 3px solid #fff; border-radius: 8px; overflow: hidden; background: var(--bg); box-shadow: 2px 2px 0 #ff3cac; }
+.site-toonzilla .tz-ic svg { width: 100%; height: auto; aspect-ratio: 1; }
+.site-toonzilla .tz-ic.bob svg { animation: tz-bob 1s ease-in-out infinite; }
+.site-toonzilla .tz-ic.spin svg { animation: tz-wig 1.4s ease-in-out infinite; }
+.site-toonzilla.tz-win .tz-dl { padding: 10px 12px; font: 12px Tahoma, Verdana, sans-serif; color: #000; text-align: center; }
+.site-toonzilla.tz-win .tz-dlic { font-size: 26px; letter-spacing: 4px; }
+.site-toonzilla.tz-win .tz-dl p { margin: 6px 0; word-break: break-all; }
+.site-toonzilla.tz-win .tz-dlbar { height: 16px; border: 1px solid #888; background: #fff; padding: 1px; margin: 6px 0; }
+.site-toonzilla.tz-win .tz-dlbar i { display: block; height: 100%; width: 0; background: repeating-linear-gradient(90deg, #2bb52b 0 8px, transparent 8px 10px); }
+.site-toonzilla.tz-win .tz-dl small { color: #555; }

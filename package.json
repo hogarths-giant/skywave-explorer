@@ -1,0 +1,10 @@
+{
+  "name": "skywave-explorer",
+  "version": "1.0.0",
+  "private": true,
+  "description": "A nostalgic mock 2003 web browser full of parody kids' websites and Flash-style mini games.",
+  "scripts": {
+    "start": "python3 -m http.server 8080",
+    "shot": "node tools/shot.mjs"
+  }
+}
